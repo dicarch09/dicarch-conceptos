@@ -1,0 +1,34 @@
+{
+  "url": "https://homer.sii.cl/",
+  "medido": "2026-12-09T22:35:17.913Z",
+  "strategy": "mobile",
+  "lcpSeconds": 5,
+  "score": 57,
+  "findings": [
+    {
+      "id": "cls-culprits-insight",
+      "title": "La página se mueve mientras carga",
+      "text": "Algunos elementos cambian de lugar cuando aparecen fotos o avisos, y tus clientes pueden tocar el botón equivocado."
+    },
+    {
+      "id": "image-delivery-insight",
+      "title": "Tus fotos pesan más de lo necesario",
+      "text": "Las imágenes se pueden aligerar en 296 KB sin que se note la diferencia. Hoy el teléfono las descarga completas."
+    },
+    {
+      "id": "render-blocking-insight",
+      "title": "Hay archivos que frenan la primera vista",
+      "text": "El teléfono espera a que lleguen algunos archivos de diseño y código antes de mostrar tu tienda. Sin esa espera, podría mostrarse hasta 0,8 segundos antes."
+    },
+    {
+      "id": "cache-insight",
+      "title": "Los clientes que vuelven descargan todo de nuevo",
+      "text": "Hay 146 KB que el teléfono podría guardar desde la primera visita, pero tu tienda le pide descargarlos otra vez."
+    },
+    {
+      "id": "font-display-insight",
+      "title": "El texto tarda en aparecer por las tipografías",
+      "text": "Mientras cargan las letras de tu tienda, el texto queda invisible hasta 0,7 segundos. Tus clientes ven espacios en blanco."
+    }
+  ]
+}

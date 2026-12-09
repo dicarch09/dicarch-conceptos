@@ -1,0 +1,34 @@
+{
+  "url": "https://www.chileatiende.gob.cl/",
+  "medido": "2026-12-09T22:40:08.175Z",
+  "strategy": "mobile",
+  "lcpSeconds": 1.5,
+  "score": 99,
+  "findings": [
+    {
+      "id": "cache-insight",
+      "title": "Los clientes que vuelven descargan todo de nuevo",
+      "text": "Hay 355 KB que el teléfono podría guardar desde la primera visita, pero tu tienda le pide descargarlos otra vez."
+    },
+    {
+      "id": "unused-javascript",
+      "title": "Tu tienda carga código que no usa",
+      "text": "Son 328 KB de código que el teléfono descarga igual, aunque la portada no los ocupa."
+    },
+    {
+      "id": "render-blocking-insight",
+      "title": "Hay archivos que frenan la primera vista",
+      "text": "El teléfono espera a que lleguen algunos archivos de diseño y código antes de mostrar tu tienda. Sin esa espera, podría mostrarse hasta 0,8 segundos antes."
+    },
+    {
+      "id": "unused-css-rules",
+      "title": "Tu tienda carga estilos que no usa",
+      "text": "Son 51 KB de diseño que el teléfono descarga y revisa antes de mostrar la página, aunque la portada no los ocupa."
+    },
+    {
+      "id": "image-delivery-insight",
+      "title": "Tus fotos pesan más de lo necesario",
+      "text": "Las imágenes se pueden aligerar en 31 KB sin que se note la diferencia. Hoy el teléfono las descarga completas."
+    }
+  ]
+}

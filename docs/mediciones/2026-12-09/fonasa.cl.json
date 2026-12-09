@@ -1,0 +1,34 @@
+{
+  "url": "https://www.fonasa.gob.cl/?%2F",
+  "medido": "2026-12-09T22:38:32.087Z",
+  "strategy": "mobile",
+  "lcpSeconds": 8.4,
+  "score": 57,
+  "findings": [
+    {
+      "id": "cache-insight",
+      "title": "Los clientes que vuelven descargan todo de nuevo",
+      "text": "Hay 1,7 MB que el teléfono podría guardar desde la primera visita, pero tu tienda le pide descargarlos otra vez."
+    },
+    {
+      "id": "image-delivery-insight",
+      "title": "Tus fotos pesan más de lo necesario",
+      "text": "Las imágenes se pueden aligerar en 506 KB sin que se note la diferencia. Hoy el teléfono las descarga completas."
+    },
+    {
+      "id": "unused-javascript",
+      "title": "Tu tienda carga código que no usa",
+      "text": "Son 467 KB de código que el teléfono descarga igual, aunque la portada no los ocupa."
+    },
+    {
+      "id": "render-blocking-insight",
+      "title": "Hay archivos que frenan la primera vista",
+      "text": "El teléfono espera a que lleguen algunos archivos de diseño y código antes de mostrar tu tienda. Sin esa espera, podría mostrarse hasta 1,8 segundos antes."
+    },
+    {
+      "id": "document-latency-insight",
+      "title": "Tu servidor tarda en responder",
+      "text": "El teléfono espera al servidor antes de poder cargar cualquier cosa. Guardar copias listas de tus páginas (caché) suele recortar buena parte de esa espera: hasta 1,6 segundos."
+    }
+  ]
+}
