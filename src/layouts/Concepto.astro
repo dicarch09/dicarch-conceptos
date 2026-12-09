@@ -1,0 +1,20 @@
+---
+// Diseño de cada concepto: franja fija + noindex. Úsalo en src/pages/<slug>.astro:
+//   <Concepto slug="fonasa" description="..."> ... </Concepto>
+import Base from './Base.astro';
+import Franja from '../components/Franja.astro';
+import { conceptos } from '../data/conceptos';
+
+interface Props {
+  slug: string;
+  description: string;
+}
+
+const { slug, description } = Astro.props;
+const concepto = conceptos.find((c) => c.slug === slug);
+if (!concepto) throw new Error(`Concepto desconocido: "${slug}". Agrégalo en src/data/conceptos.ts.`);
+---
+<Base title={`${concepto.nombre}: concepto no oficial · Dicarch`} description={description} noindex>
+  <Franja slot="franja" concepto={concepto} />
+  <slot />
+</Base>

@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { conceptos } from '../data/conceptos';
+---
+<Base
+  title="Dicarch Conceptos: así se podrían ver los sitios del Estado"
+  description="Rediseños conceptuales, no oficiales, de sitios del Estado de Chile: portadas por tareas, livianas y que te dicen qué hacer cuando algo falla."
+>
+  <section class="shell intro">
+    <h1>Así se podrían ver los sitios del Estado</h1>
+    <p class="bajada">
+      Rediseños conceptuales de Dicarch: portadas que parten por lo que vienes a hacer, que cargan rápido y que te
+      dicen qué hacer cuando algo falla.
+    </p>
+    <p class="aviso">
+      Son conceptos no oficiales. No tienen relación con las instituciones, no reciben datos y no reemplazan a los
+      sitios reales. Para hacer un trámite, entra siempre al sitio oficial.
+    </p>
+  </section>
+
+  <section class="shell seccion" aria-labelledby="titulo-conceptos">
+    <h2 id="titulo-conceptos">Conceptos</h2>
+    <ul class="tarjetas">
+      {
+        conceptos.map((c) => (
+          <li class="tarjeta">
+            <h3>{c.publicado ? <a href={`/${c.slug}`}>{c.nombre}</a> : c.nombre}</h3>
+            <p>{c.propuesta}</p>
+            {c.publicado ? (
+              <span class="estado mono" data-publicado>Ver concepto</span>
+            ) : (
+              <span class="estado mono">Próximamente</span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="shell seccion" aria-labelledby="titulo-principios">
+    <h2 id="titulo-principios">Cómo los pensamos</h2>
+    <ul class="principios">
+      <li><strong>Primero lo que vienes a hacer</strong>Los trámites más buscados, a la vista.</li>
+      <li><strong>Decir qué pasa y qué hacer</strong>En cada error y cada caída, un plan B.</li>
+      <li><strong>Liviano</strong>Menos de 1 MB y nada que se mueva mientras carga.</li>
+      <li><strong>Lenguaje de persona</strong>Sin palabras de oficina; lo técnico, explicado al lado.</li>
+    </ul>
+  </section>
+</Base>

@@ -1,0 +1,17 @@
+---
+// Franja obligatoria de cada concepto (regla 1 de CLAUDE.md).
+import type { Concepto } from '../data/conceptos';
+
+interface Props {
+  concepto: Concepto;
+}
+
+const { concepto } = Astro.props;
+const dominio = new URL(concepto.sitioReal).hostname.replace(/^www\./, '');
+---
+<aside class="franja" aria-label="Aviso: concepto no oficial">
+  <div class="shell">
+    <p><strong>Concepto no oficial de Dicarch.</strong> No tiene relación con {concepto.institucion}.</p>
+    <a href={concepto.sitioReal} rel="noopener">Ir al sitio real: {dominio}</a>
+  </div>
+</aside>
