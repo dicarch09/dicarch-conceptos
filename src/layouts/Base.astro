@@ -1,0 +1,59 @@
+---
+// Diseño común a todas las páginas.
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** true en conceptos y en la 404. La portada sí se indexa. */
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const anio = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#05060b" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="preload" href="/fonts/chillax-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content="Dicarch Conceptos" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="fondo" aria-hidden="true"></div>
+    <slot name="franja" />
+    <header class="shell tope">
+      <a class="marca" href="/">Dicarch <span>Conceptos</span></a>
+    </header>
+    <main id="contenido">
+      <slot />
+    </main>
+    <footer class="pie">
+      <div class="shell">
+        <p>
+          Rediseños conceptuales hechos por <a href="https://dicarch.com">Dicarch</a>. Son conceptos no
+          oficiales: no tienen relación con las instituciones, no reciben datos y no reemplazan a los sitios
+          reales.
+        </p>
+        <p>¿Tu tienda online también tarda en cargar? Mídela gratis en <a href="https://binker.dicarch.com">binker.dicarch.com</a>.</p>
+        <p class="mono">© {anio} Dicarch</p>
+      </div>
+    </footer>
+  </body>
+</html>

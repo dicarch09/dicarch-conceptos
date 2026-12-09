@@ -1,0 +1,22 @@
+{
+  "name": "dicarch-conceptos",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rediseños conceptuales, no oficiales, de sitios del Estado de Chile. Hechos por Dicarch.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "start": "node ./server.mjs",
+    "presupuesto": "node scripts/presupuesto.mjs",
+    "test": "node scripts/test-server.mjs",
+    "verificar": "npm run build && npm run presupuesto && npm run reglas && npm test",
+    "reglas": "node scripts/reglas.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  }
+}

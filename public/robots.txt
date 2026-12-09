@@ -1,0 +1,6 @@
+# Los conceptos no se bloquean aquí: llevan "noindex" en la página y en el
+# encabezado X-Robots-Tag, y Google necesita poder leerlos para verlo.
+User-agent: *
+Allow: /
+
+Sitemap: https://conceptos.dicarch.com/sitemap.xml
