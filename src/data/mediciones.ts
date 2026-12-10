@@ -20,7 +20,7 @@ export const medicion = {
 
 /** Mediciones de las maquetas ya publicadas (docs/mediciones/<fecha>/). */
 export const maquetas = {
-  fonasa: { fecha: '10 de diciembre de 2026', herramienta: 'PageSpeed Insights (vía Binker)', segundos: 0.8, puntaje: 100, pesoKB: 31, cls: 0 },
+  fonasa: { fecha: '10 de diciembre de 2026', herramienta: 'PageSpeed Insights (vía Binker)', segundos: 0.8, puntaje: 100, pesoKB: 33, cls: 0 },
 };
 
 /** 8.4 -> "8,4" */
