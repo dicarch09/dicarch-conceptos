@@ -1,14 +1,16 @@
-// Genera las 8 láminas del carrusel de Fonasa (1080×1350, PNG) en
+// Genera las láminas del carrusel de Fonasa (1080×1350, PNG) en
 // docs/instagram/fonasa/. Uso, después de `npm run build`:
 //
 //   node scripts/carrusel-fonasa.mjs
 //
-// 1. Saca la captura del concepto (/fonasa) desde dist/, en tamaño de celular
-//    y modo claro, para la lámina 7: docs/instagram/fonasa/recursos/concepto-fonasa.png.
+// 1. Saca capturas del concepto desde dist/, en tamaño de celular, y las
+//    guarda en docs/instagram/fonasa/recursos/concepto-*.png:
+//    portada, trámites por tema, asistente, sucursales, letra A++ y modo oscuro.
 // 2. Convierte cada <section class="lamina"> de laminas.html en lamina-N.png.
 //
 // Las capturas del sitio real (recursos/fonasa-real-*.webp) las mandó el dueño:
-// la red del entorno no abre fonasa.cl.
+// la red del entorno no abre fonasa.cl. La del "antes y después" de PC sale de
+// public/capturas/ (`npm run capturas`).
 //
 // Necesita Playwright con Chromium (no es dependencia del sitio, para no
 // sumarlo al build de Railway).
@@ -34,22 +36,41 @@ const base = `http://127.0.0.1:${servidor.address().port}`;
 const navegador = await chromium.launch();
 
 try {
-  // 1. Captura del concepto, como se ve en un celular, con la franja arriba.
-  const cel = await navegador.newContext({
-    viewport: { width: 390, height: 690 },
-    deviceScaleFactor: 3,
-    isMobile: true,
-    hasTouch: true,
-    reducedMotion: 'reduce',
-    colorScheme: 'light',
-  });
-  const p = await cel.newPage();
-  await p.goto(`${base}/fonasa`, { waitUntil: 'networkidle' });
-  await p.evaluate(() => document.fonts.ready);
-  // Arriba de todo, en modo claro: la franja, la cabecera y las tareas.
-  await p.waitForTimeout(300);
-  await p.screenshot({ path: path.join(carpeta, 'recursos/concepto-fonasa.png') });
-  await cel.close();
+  // 1. Capturas del concepto, como se ven en un celular, con la franja arriba.
+  // El reloj queda fijo un martes a las 11:00 (hora de Chile) para que la
+  // sucursal de ejemplo salga "Abierta ahora" siempre igual.
+  const capturas = [
+    { nombre: 'concepto-fonasa', ruta: '/fonasa' },
+    { nombre: 'concepto-tramites', ruta: '/fonasa/tramites' },
+    { nombre: 'concepto-asistente', ruta: '/fonasa/asistente' },
+    { nombre: 'concepto-sucursales', ruta: '/fonasa/sucursales/metropolitana/santiago' },
+    { nombre: 'concepto-letra', ruta: '/fonasa/tramite/licencia', letra: '2', bajar: '.tr-volver' },
+    { nombre: 'concepto-oscuro', ruta: '/fonasa', tema: 'oscuro' },
+  ];
+  for (const c of capturas) {
+    const cel = await navegador.newContext({
+      viewport: { width: 390, height: 690 },
+      deviceScaleFactor: 3,
+      isMobile: true,
+      hasTouch: true,
+      reducedMotion: 'reduce',
+      colorScheme: 'light',
+      timezoneId: 'America/Santiago',
+    });
+    await cel.addInitScript(({ tema, letra }) => {
+      localStorage.setItem('tema', tema);
+      if (letra) localStorage.setItem('letra', letra);
+    }, { tema: c.tema ?? 'claro', letra: c.letra });
+    const p = await cel.newPage();
+    await p.clock.setFixedTime(new Date('2026-12-15T11:00:00-03:00'));
+    await p.goto(`${base}${c.ruta}`, { waitUntil: 'networkidle' });
+    await p.evaluate(() => document.fonts.ready);
+    // Con letra A++ la cabecera llena la pantalla: se baja hasta el contenido.
+    if (c.bajar) await p.evaluate((sel) => window.scrollTo(0, document.querySelector(sel).getBoundingClientRect().top + scrollY - document.querySelector('.franja').offsetHeight - 12), c.bajar);
+    await p.waitForTimeout(300);
+    await p.screenshot({ path: path.join(carpeta, `recursos/${c.nombre}.png`) });
+    await cel.close();
+  }
 
   // 2. Láminas.
   const ctx = await navegador.newContext({ viewport: { width: 1160, height: 1430 }, deviceScaleFactor: 1 });
