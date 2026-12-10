@@ -18,6 +18,11 @@ export const medicion = {
   sinMedir: 'El Registro Civil no mostró contenido durante la medición.',
 };
 
+/** Mediciones de las maquetas ya publicadas (docs/mediciones/<fecha>/). */
+export const maquetas = {
+  fonasa: { fecha: '10 de diciembre de 2026', herramienta: 'PageSpeed Insights (vía Binker)', segundos: 0.8, puntaje: 100, pesoKB: 31, cls: 0 },
+};
+
 /** 8.4 -> "8,4" */
 export const coma = (n: number, decimales = 1) =>
   n.toLocaleString('es-CL', { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
