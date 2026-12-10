@@ -10,7 +10,7 @@ export type Perfil = 'personas' | 'prestadores' | 'empleadores';
 export type Canal = 'linea' | 'sucursal' | 'telefono';
 export interface Tramite {
   id: string; perfil: Perfil; tema: string; nombre: string; oficial: string; que: string;
-  sigla?: string; top?: boolean; real?: boolean; demo?: string;
+  sigla?: string; top?: boolean; real?: boolean; demo?: string; demoTexto?: string;
   /** Dato útil extra de fonasa.cl. */ extra?: string;
   /** Lo que ganas con el trámite (lista de fonasa.cl). */ beneficios?: string[];
   canales?: Canal[]; acceso?: string[] | null; quien?: string; necesitas?: string[]; pasos?: string[];
@@ -88,7 +88,7 @@ export const T: Tramite[] = [
   { id: 'protesis', perfil: 'personas', tema: 'plata', nombre: 'Reembolso de prótesis y órtesis', oficial: 'Reembolso de Prótesis y Órtesis', que: 'Te devuelven parte de lo que pagaste por una prótesis u órtesis.' },
   { id: 'prestamos-p', perfil: 'personas', tema: 'plata', nombre: 'Pagar un préstamo médico', oficial: 'Consultar y descarga cupones para el pago de préstamos médicos', que: 'Descarga los cupones para pagar un préstamo de salud.' },
 
-  { id: 'sucursales-p', perfil: 'personas', tema: 'ayuda', top: true, real: true, nombre: 'Buscar una sucursal', oficial: 'Sucursales', que: 'Fonasa tiene sucursales en todas las regiones del país.', canales: ['linea', 'sucursal'] },
+  { id: 'sucursales-p', demo: '/fonasa/sucursales', demoTexto: 'Ver sucursales', perfil: 'personas', tema: 'ayuda', top: true, real: true, nombre: 'Buscar una sucursal', oficial: 'Sucursales', que: 'Fonasa tiene sucursales en todas las regiones del país.', canales: ['linea', 'sucursal'] },
   { id: 'agenda', perfil: 'personas', tema: 'ayuda', nombre: 'Pedir hora en una sucursal', oficial: 'Agenda tu visita', que: 'Reserva una hora para que te atiendan sin esperar.' },
   { id: 'terreno', perfil: 'personas', tema: 'ayuda', nombre: 'Fonasa en mi comuna', oficial: 'Fonasa en terreno', que: 'Cuándo pasa Fonasa por tu barrio o comuna.' },
   { id: 'reclamos-p', perfil: 'personas', tema: 'ayuda', nombre: 'Hacer un reclamo o una consulta', oficial: 'Consultas, sugerencias, denuncias, felicitaciones y reclamos', que: 'Escríbele a Fonasa: reclamos, consultas, sugerencias o felicitaciones.' },
@@ -109,7 +109,7 @@ export const T: Tramite[] = [
   { id: 'cert-previsional', perfil: 'prestadores', tema: 'certificados', nombre: 'Certificado previsional', oficial: 'Certificado previsional para servicios de salud', que: 'Certificado previsional para prestadores.' },
   { id: 'cert-honorarios', perfil: 'prestadores', tema: 'certificados', nombre: 'Certificado de honorarios', sigla: 'MLE', oficial: 'Obtener certificado de honorarios, prestadores Modalidad Libre Elección', que: 'Resumen de honorarios pagados por Fonasa.' },
   { id: 'reclamos-pr', perfil: 'prestadores', tema: 'ayuda', nombre: 'Hacer un reclamo o una consulta', oficial: 'Consultas, sugerencias, denuncias, felicitaciones y reclamos', que: 'Escríbele a Fonasa.' },
-  { id: 'sucursales-pr', perfil: 'prestadores', tema: 'ayuda', nombre: 'Buscar una sucursal', oficial: 'Sucursales', que: 'Direcciones y horarios.' },
+  { id: 'sucursales-pr', demo: '/fonasa/sucursales', demoTexto: 'Ver sucursales', perfil: 'prestadores', tema: 'ayuda', nombre: 'Buscar una sucursal', oficial: 'Sucursales', que: 'Direcciones y horarios.' },
 
   // --- Empleadores ---
   { id: 'pagar-cotiz-e', perfil: 'empleadores', tema: 'cotizaciones', nombre: 'Pagar cotizaciones', oficial: 'Pagar cotizaciones', que: 'Paga las cotizaciones de salud de tus trabajadores.' },
@@ -126,7 +126,7 @@ export const T: Tramite[] = [
   { id: 'exceso-masivo', perfil: 'empleadores', tema: 'devoluciones', nombre: 'Devolución por pago de más (varios trabajadores)', oficial: 'Solicitar a Fonasa devolución cotizaciones de salud pagada en exceso (proceso masivo)', que: 'Lo mismo, para muchos trabajadores a la vez.' },
   { id: 'isapre', perfil: 'empleadores', tema: 'devoluciones', nombre: 'Recuperar cotizaciones pagadas a una Isapre', oficial: 'Solicitar recuperación de cotizaciones mal pagadas en una Isapre', que: 'Cuando se pagó a una Isapre lo que correspondía a Fonasa.' },
   { id: 'reclamos-e', perfil: 'empleadores', tema: 'ayuda', nombre: 'Hacer un reclamo o una consulta', oficial: 'Consultas, sugerencias, denuncias, felicitaciones y reclamos', que: 'Escríbele a Fonasa.' },
-  { id: 'sucursales-e', perfil: 'empleadores', tema: 'ayuda', nombre: 'Buscar una sucursal', oficial: 'Sucursales', que: 'Direcciones y horarios.' },
+  { id: 'sucursales-e', demo: '/fonasa/sucursales', demoTexto: 'Ver sucursales', perfil: 'empleadores', tema: 'ayuda', nombre: 'Buscar una sucursal', oficial: 'Sucursales', que: 'Direcciones y horarios.' },
 ];
 
 // Asistente "No sé qué trámite necesito" (personas). Cada respuesta lleva a

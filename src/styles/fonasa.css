@@ -47,10 +47,12 @@ body.concepto{transition:background-color .25s,color .25s}
 /* barra superior y cabecera: como en fonasa.cl, pero más limpias */
 .fx-util{background:var(--fx-util);font-size:.8125rem;color:var(--fx-suave)}
 .fx-util .shell{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;padding-block:2px}
-.fx-util nav{display:flex;flex-wrap:wrap;gap:0 18px}
+.fx-util nav{display:flex;flex-wrap:wrap;gap:0 16px}
+@media (width<30rem){.fx-util nav{gap:0 12px}}
 .fx .fx-util nav a{display:inline-flex;align-items:center;min-height:36px;color:var(--fx-suave);text-decoration:none}
 .fx .fx-util nav a:hover{color:var(--fx-titulo);text-decoration:underline}
 .fx .fx-util nav a.activo{color:var(--fx-primario);font-weight:600}
+
 /* tamaño de letra: todo el concepto está en rem, así que crece parejo */
 html[data-letra='1']{font-size:118.75%}
 html[data-letra='2']{font-size:137.5%}

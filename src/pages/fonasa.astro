@@ -57,7 +57,7 @@ const tareas = [
             {
               tareas.map((t, i) => (
                 <li class:list={['entrada', { 'en-linea': t.enLinea }]} style={`--i:${i + 3}`}>
-                  <a href={`#${t.id}`}>
+                  <a href={t.id === 'sucursales' ? '/fonasa/sucursales' : `#${t.id}`}>
                     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
                       {t.icono === 'bono' && <path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3zM14 4v16" />}
                       {t.icono === 'doc' && <path d="M6 2h8l4 4v16H6zM14 2v4h4M9 12h6M9 16h6" />}
@@ -149,18 +149,8 @@ const tareas = [
         <section id="sucursales" class="fx-caja revelar" style="--i:1" aria-labelledby="t-suc">
           <p class="fx-tag libre">Sin iniciar sesión</p>
           <h2 id="t-suc">Buscar una sucursal</h2>
-          <div class="fx-campo">
-            <label for="comuna">Tu comuna</label>
-            <input id="comuna" type="text" placeholder="Ej.: Puente Alto" disabled />
-            <span class="nota">Demostración: el buscador no funciona en la maqueta.</span>
-          </div>
-          <p class="nota">Así se vería un resultado (datos de ejemplo):</p>
-          <div class="fx-sucursal">
-            <p class="t">Sucursal de ejemplo</p>
-            <p>Calle de Ejemplo 123</p>
-            <p>Lunes a viernes · horario de ejemplo</p>
-            <p class="abierta">Abierta ahora</p>
-          </div>
+          <p>Eliges tu región y tu comuna con botones grandes. Ves la dirección, el horario, si está abierta ahora y qué puedes hacer en cada una. Sin mapas que demoran en cargar.</p>
+          <p><a class="fx-boton" href="/fonasa/sucursales">Ver sucursales</a></p>
         </section>
       </div>
 
@@ -296,12 +286,6 @@ const tareas = [
   thead th{font-size:.75rem;font-weight:600;color:var(--fx-suave);text-transform:uppercase;letter-spacing:.06em;background:var(--fx-superficie-2)}
   tbody th{font-size:1.125rem;font-weight:700;color:var(--fx-primario);width:4.5rem}
 
-  .fx-campo{display:grid;gap:6px}
-  .fx-campo label{font-weight:500;color:var(--fx-titulo)}
-  .fx-campo input{width:100%;min-width:0;min-height:44px;padding:10px 14px;border-radius:10px;border:1px dashed var(--fx-borde);background:var(--fx-superficie-2);color:var(--fx-texto);font:inherit}
-  .fx-sucursal{display:grid;gap:2px;padding:14px 16px;border-radius:12px;border:1px solid var(--fx-borde);background:var(--fx-superficie-2)}
-  .fx-sucursal .t{font-weight:600;color:var(--fx-titulo);font-size:1.0625rem}
-  .fx-sucursal .abierta{color:var(--fx-primario);font-weight:600;font-size:.875rem;margin-top:4px}
 
   /* notas de Dicarch, dentro del mismo diseño */
   .fx-notas{display:grid;gap:24px;margin-top:40px;padding-top:40px;border-top:1px solid var(--fx-borde)}

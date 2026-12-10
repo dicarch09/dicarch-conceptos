@@ -7,7 +7,7 @@ import type { Perfil } from '../../data/fonasa-tramites';
 import { url } from '../../data/fonasa-tramites';
 
 interface Props {
-  perfil?: Perfil;
+  perfil?: Perfil | 'sucursales';
 }
 const { perfil = 'personas' } = Astro.props;
 const perfiles: { id: Perfil; t: string }[] = [
@@ -20,6 +20,7 @@ const perfiles: { id: Perfil; t: string }[] = [
   <div class="shell">
     <nav aria-label="Trámites por tipo de persona">
       {perfiles.map((p) => <a href={url.perfil(p.id)} class:list={{ activo: p.id === perfil }}>{p.t}</a>)}
+      <a href="/fonasa/sucursales" class:list={['suc', { activo: perfil === 'sucursales' }]}>Sucursales</a>
     </nav>
     <div class="fx-letra" role="group" aria-label="Tamaño de la letra">
       <button type="button" data-letra="0" aria-pressed="true" aria-label="Letra normal">A</button>

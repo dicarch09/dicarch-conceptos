@@ -1,0 +1,29 @@
+---
+// Una sucursal: nombre, si está abierta ahora, dirección, horario, qué se
+// puede hacer ahí y "Cómo llegar". Sin mapa incrustado: en el sitio real,
+// "Cómo llegar" abriría el mapa del celular. Datos de ejemplo.
+import Icono from './Icono.astro';
+import { SERVICIOS, horario, type Sucursal } from '../../data/fonasa-sucursales';
+
+interface Props {
+  s: Sucursal;
+  i?: number;
+}
+const { s, i = 0 } = Astro.props;
+---
+<li class="revelar" style={`--i:${i}`}>
+  <article class="su-tarjeta" data-dias={s.dias.join(',')} data-abre={s.abre} data-cierra={s.cierra}>
+    <h2>{s.nombre}</h2>
+    {s.externa && <p class="su-externa">Ventanilla dentro de un hospital o clínica</p>}
+    <!-- El texto se cambia por "Abierta ahora…" o "Cerrada ahora…" con la hora de Chile. -->
+    <p class="su-estado"><Icono n="reloj" /><span>{horario(s)}</span></p>
+    <p class="su-linea"><Icono n="pin" /><span>{s.direccion}</span></p>
+    <p class="su-linea su-horario"><Icono n="reloj" /><span>{horario(s)}</span></p>
+    <h3>Qué puedes hacer aquí</h3>
+    <ul class="su-servicios">{s.servicios.map((x) => <li><Icono n="check" />{SERVICIOS[x]}</li>)}</ul>
+    <div class="tr-accion">
+      <button type="button" class="boton-falso" disabled>Cómo llegar</button>
+      <span class="nota">Demostración: en el sitio real abriría el mapa de tu celular.</span>
+    </div>
+  </article>
+</li>

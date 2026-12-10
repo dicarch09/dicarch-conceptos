@@ -1,0 +1,49 @@
+---
+// Concepto Fonasa: sucursales. Paso 3: las sucursales de la comuna.
+import MarcoTramites from '../../../../components/fonasa/MarcoTramites.astro';
+import TarjetaSucursal from '../../../../components/fonasa/TarjetaSucursal.astro';
+import { REGIONES, urlSuc } from '../../../../data/fonasa-sucursales';
+
+export function getStaticPaths() {
+  return REGIONES.flatMap((r) => r.comunas.map((c) => ({ params: { region: r.id, comuna: c.id }, props: { r, c } })));
+}
+const { r, c } = Astro.props;
+---
+<MarcoTramites
+  titulo={`Sucursales en ${c.nombre}`}
+  description={`Concepto no oficial de Dicarch: sucursales de Fonasa en ${c.nombre}, con horario y qué puedes hacer en cada una.`}
+  perfil="sucursales"
+  volver={{ href: urlSuc.region(r.id), t: `Volver a las comunas` }}
+>
+  <div class="tr-titulo entrada" style="--i:1">
+    <p class="tr-tag">{r.nombre}</p>
+    <h1>Sucursales en {c.nombre}</h1>
+    <p>Datos de ejemplo: los nombres, direcciones y horarios son inventados.</p>
+  </div>
+  <ul class="su-lista">{c.sucursales.map((s, i) => <TarjetaSucursal s={s} i={i} />)}</ul>
+
+  <!-- "Abierta ahora" / "Cerrada ahora" con la hora de Chile. Sin JS queda el horario. -->
+  <script is:inline>
+    (() => {
+      const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Santiago', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+      const hoy = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday) + 1;
+      const ahora = p.hour + ':' + p.minute;
+      const dia = ['', 'el lunes', 'el martes', 'el miércoles', 'el jueves', 'el viernes', 'el sábado', 'el domingo'];
+      const hora = (h) => h.replace(/^0/, '').replace(':00', '') + ' horas';
+      document.querySelectorAll('.su-tarjeta').forEach((t) => {
+        const dias = t.dataset.dias.split(',').map(Number), abre = t.dataset.abre, cierra = t.dataset.cierra;
+        const abierta = dias.includes(hoy) && ahora >= abre && ahora < cierra;
+        let texto = 'Abierta ahora, hasta las ' + hora(cierra);
+        if (!abierta) {
+          let d = hoy, cuando = '';
+          if (dias.includes(hoy) && ahora < abre) cuando = 'hoy';
+          else { for (let k = 1; k <= 7; k++) { d = ((hoy - 1 + k) % 7) + 1; if (dias.includes(d)) break; } cuando = d === (hoy % 7) + 1 ? 'mañana' : dia[d]; }
+          texto = 'Cerrada ahora. Abre ' + cuando + ' a las ' + hora(abre);
+        }
+        const e = t.querySelector('.su-estado');
+        e.classList.add(abierta ? 'abierta' : 'cerrada');
+        e.querySelector('span').textContent = texto;
+      });
+    })();
+  </script>
+</MarcoTramites>

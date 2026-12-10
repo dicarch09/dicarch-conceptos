@@ -93,7 +93,7 @@ const necesitas = t.necesitas ?? (t.real && t.acceso ? [`Para hacerlo en línea:
     <div class="tr-accion revelar">
       {
         t.demo ? (
-          <a class="fx-boton" href={t.demo}>Probar el recorrido (demostración)</a>
+          <a class="fx-boton" href={t.demo}>{t.demoTexto ?? 'Probar el recorrido (demostración)'}</a>
         ) : (
           <button type="button" class="boton-falso" disabled>Hacer el trámite</button>
         )
