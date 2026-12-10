@@ -10,9 +10,12 @@ Rediseños conceptuales de sitios del Estado de Chile, hechos por Dicarch. Se pu
 
 ## Cómo está hecho
 
-- **Astro estático**, sin JavaScript en el navegador. Estilo de dicarch.com (colores y fuentes de Dicarch), nunca los de las instituciones.
-- **`server.mjs`**: servidor sin dependencias para Railway. Comprime con Brotli/gzip, pone la caché, agrega `X-Robots-Tag: noindex` a toda página que no sea la portada, usa la 404 propia y solo acepta GET/HEAD. Su política de seguridad incluye `form-action 'none'`: ningún formulario puede enviar datos.
+- **Astro estático.** Estilo de dicarch.com (colores y fuentes de Dicarch), nunca los de las instituciones. La portada es el prototipo A, "Espacio" (ver `prototipos/`).
+- **Animaciones livianas:** la entrada y el fondo son solo CSS. Un script de menos de 1 KB, dentro del HTML, revela las secciones al bajar y hace correr las cifras. Sin JavaScript, o con "reducir movimiento" activado, todo se ve completo y quieto.
+- **`server.mjs`**: servidor sin dependencias para Railway. Comprime con Brotli/gzip, pone la caché, agrega `X-Robots-Tag: noindex` a toda página que no sea la portada, usa la 404 propia y solo acepta GET/HEAD. Su política de seguridad incluye `form-action 'none'`: ningún formulario puede enviar datos. Al arrancar calcula la huella de cada script escrito dentro del HTML y solo permite esos.
 - **`src/data/conceptos.ts`**: la lista de conceptos y su orden. `publicado: false` muestra la tarjeta como "Próximamente".
+- **`src/data/mediciones.ts`**: las cifras de la portada, con su fecha. Al volver a medir, se cambian ahí (y los `medido` de `conceptos.ts`).
+- **`src/components/VistaPrevia.astro`**: el dibujo de cada concepto en las tarjetas. Es decorativo: no tiene campos ni datos.
 - **`src/layouts/Concepto.astro`**: diseño de cada concepto, con la franja "Concepto no oficial de Dicarch" y `noindex`.
 - `robots.txt` no bloquea nada (así Google ve el `noindex`). `sitemap.xml` solo trae la portada.
 

@@ -1,49 +1,120 @@
 ---
 import Base from '../layouts/Base.astro';
+import VistaPrevia from '../components/VistaPrevia.astro';
 import { conceptos } from '../data/conceptos';
+import { medicion, coma } from '../data/mediciones';
+
+const nn = (i: number) => String(i + 1).padStart(2, '0');
+// Retraso de la cascada: la tarjeta grande primero, luego de a dos.
+const retraso = (i: number) => (i === 0 ? 0 : ((i - 1) % 2) + 1);
 ---
 <Base
   title="Dicarch Conceptos: así se podrían ver los sitios del Estado"
   description="Rediseños conceptuales, no oficiales, de sitios del Estado de Chile: portadas por tareas, livianas y que te dicen qué hacer cuando algo falla."
+  animarEntrada
 >
-  <section class="shell intro">
-    <h1>Así se podrían ver los sitios del Estado</h1>
-    <p class="bajada">
-      Rediseños conceptuales de Dicarch: portadas que parten por lo que vienes a hacer, que cargan rápido y que te
-      dicen qué hacer cuando algo falla.
-    </p>
-    <p class="aviso">
-      Son conceptos no oficiales. No tienen relación con las instituciones, no reciben datos y no reemplazan a los
-      sitios reales. Para hacer un trámite, entra siempre al sitio oficial.
+  <section class="shell heroe">
+    <div class="heroe-texto">
+      <p class="mono etiqueta entrada" style="--i:1">Rediseños conceptuales · no oficiales</p>
+      <h1 class="entrada" style="--i:1">Así se podrían ver los sitios <em>del Estado</em></h1>
+      <p class="bajada entrada" style="--i:2">
+        Portadas que parten por lo que vienes a hacer, que cargan rápido y que te dicen qué hacer cuando algo falla.
+      </p>
+      <div class="acciones entrada" style="--i:3">
+        <a class="boton lleno" href="#conceptos">Ver los conceptos</a>
+        <a class="boton borde" href="#binker">Mide tu sitio gratis</a>
+      </div>
+      <p class="aviso entrada" style="--i:4">
+        Son conceptos no oficiales. No tienen relación con las instituciones, no reciben datos y no reemplazan a los
+        sitios reales. Para hacer un trámite, entra siempre al sitio oficial.
+      </p>
+    </div>
+    <div class="escena" aria-hidden="true">
+      <div class="orbita"></div>
+      <div class="orbita o2"></div>
+      <div class="tel t1"><VistaPrevia slug="sii" /></div>
+      <div class="tel t2"><VistaPrevia slug="fonasa" /></div>
+      <div class="tel t3"><VistaPrevia slug="claveunica" /></div>
+    </div>
+  </section>
+
+  <section class="shell cifras revelar" aria-labelledby="t-cifras">
+    <h2 id="t-cifras" class="visually-hidden">Lo que medimos</h2>
+    <ul class="cifras-lista">
+      {
+        medicion.sitios.map((s) => (
+          <li>
+            <span class="valor num">
+              <b data-contar={s.segundos} data-dec="1">{coma(s.segundos)}</b> s
+            </span>
+            <span>{s.nombre}</span>
+          </li>
+        ))
+      }
+      <li class="meta">
+        <span class="valor num">≤ {coma(medicion.recomendado)} s</span>
+        <span>Lo recomendado</span>
+      </li>
+    </ul>
+    <p class="nota">
+      Tiempo que tardó cada portada en mostrar su contenido principal, en una simulación de teléfono móvil. Medido el
+      {medicion.fecha} con {medicion.herramienta}; una medición por sitio, los resultados pueden variar.
+      {medicion.sinMedir}
     </p>
   </section>
 
-  <section class="shell seccion" aria-labelledby="titulo-conceptos">
-    <h2 id="titulo-conceptos">Conceptos</h2>
-    <ul class="tarjetas">
+  <section class="shell seccion" id="conceptos" aria-labelledby="t-conceptos">
+    <div class="titulo-seccion revelar">
+      <p class="mono etiqueta">{conceptos.length} conceptos</p>
+      <h2 id="t-conceptos">Uno por semana en Instagram</h2>
+    </div>
+    <ul class="bento">
       {
-        conceptos.map((c) => (
-          <li class="tarjeta">
-            <h3>{c.publicado ? <a href={`/${c.slug}`}>{c.nombre}</a> : c.nombre}</h3>
-            <p>{c.propuesta}</p>
-            {c.publicado ? (
-              <span class="estado mono" data-publicado>Ver concepto</span>
-            ) : (
-              <span class="estado mono">Próximamente</span>
-            )}
+        conceptos.map((c, i) => (
+          <li class:list={['tarjeta revelar', { grande: i === 0 }]} style={`--i:${retraso(i)}`}>
+            <div class="t-texto">
+              <p class="mono n">{nn(i)}</p>
+              <h3>{c.publicado ? <a href={`/${c.slug}`}>{c.nombre}</a> : c.nombre}</h3>
+              <p>{c.propuesta}</p>
+              <p class="chips">
+                {c.medido && <span class="chip">{c.medido}</span>}
+                {c.publicado ? (
+                  <span class="estado" data-publicado>Ver concepto</span>
+                ) : (
+                  <span class="estado">Próximamente</span>
+                )}
+              </p>
+            </div>
+            <div class="t-prev">
+              <VistaPrevia slug={c.slug} />
+            </div>
           </li>
         ))
       }
     </ul>
   </section>
 
-  <section class="shell seccion" aria-labelledby="titulo-principios">
-    <h2 id="titulo-principios">Cómo los pensamos</h2>
-    <ul class="principios">
-      <li><strong>Primero lo que vienes a hacer</strong>Los trámites más buscados, a la vista.</li>
-      <li><strong>Decir qué pasa y qué hacer</strong>En cada error y cada caída, un plan B.</li>
-      <li><strong>Liviano</strong>Menos de 1 MB y nada que se mueva mientras carga.</li>
-      <li><strong>Lenguaje de persona</strong>Sin palabras de oficina; lo técnico, explicado al lado.</li>
-    </ul>
+  <section class="shell seccion" id="como" aria-labelledby="t-como">
+    <div class="titulo-seccion revelar">
+      <p class="mono etiqueta">Cómo trabajamos</p>
+      <h2 id="t-como">Cuatro reglas para cada concepto</h2>
+    </div>
+    <ol class="principios">
+      <li class="revelar" style="--i:0"><span class="mono">01</span><h3>Primero lo que vienes a hacer</h3><p>Los trámites más buscados, a la vista desde la portada.</p></li>
+      <li class="revelar" style="--i:1"><span class="mono">02</span><h3>Decir qué pasa y qué hacer</h3><p>Cada error y cada caída trae un plan B.</p></li>
+      <li class="revelar" style="--i:2"><span class="mono">03</span><h3>Liviano</h3><p>Menos de 1 MB y nada que se mueva mientras carga.</p></li>
+      <li class="revelar" style="--i:3"><span class="mono">04</span><h3>Lenguaje de persona</h3><p>Sin palabras de oficina; lo técnico, explicado al lado.</p></li>
+    </ol>
+  </section>
+
+  <section class="shell" id="binker" aria-labelledby="t-binker">
+    <div class="binker revelar">
+      <div>
+        <p class="mono etiqueta">Binker, de Dicarch</p>
+        <h2 id="t-binker">¿Tu tienda online también tarda en cargar?</h2>
+        <p>Mídela gratis y recibe qué arreglar primero, en palabras simples.</p>
+      </div>
+      <a class="boton lleno" href="https://binker.dicarch.com">Medir en binker.dicarch.com</a>
+    </div>
   </section>
 </Base>

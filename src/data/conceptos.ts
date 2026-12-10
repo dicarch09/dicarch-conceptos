@@ -13,6 +13,8 @@ export interface Concepto {
   sitioReal: string;
   /** Qué propone el concepto, en una frase. */
   propuesta: string;
+  /** Dato medido del sitio real para la tarjeta (ver mediciones.ts). Opcional. */
+  medido?: string;
   publicado: boolean;
 }
 
@@ -23,6 +25,7 @@ export const conceptos: Concepto[] = [
     institucion: 'Fonasa',
     sitioReal: 'https://www.fonasa.cl',
     propuesta: 'Los trámites más buscados a la vista y un plan B claro cuando el sistema falla.',
+    medido: 'Medido: 8,4 s · 2,9 MB',
     publicado: false,
   },
   {
@@ -31,6 +34,7 @@ export const conceptos: Concepto[] = [
     institucion: 'el Servicio de Impuestos Internos (SII)',
     sitioReal: 'https://www.sii.cl',
     propuesta: 'Una portada por tareas que no se mueve al cargar y guías paso a paso en la página.',
+    medido: 'Medido: se mueve 0,43',
     publicado: false,
   },
   {

@@ -1,0 +1,54 @@
+---
+// Dibujo (solo CSS) de cómo podría verse cada concepto. Es decorativo:
+// no tiene campos ni datos reales, y va oculto para lectores de pantalla.
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+---
+<div class="mini" aria-hidden="true">
+  <p class="m-sello">Concepto no oficial</p>
+  {slug === 'fonasa' && (
+    <>
+      <p class="m-t">¿Qué necesitas hacer?</p>
+      <p class="m-alerta">Si el sistema falla: ve a una sucursal o llama al 600 360 3000.</p>
+      <div class="m-grid"><span>Comprar un bono</span><span>Certificado de afiliación</span><span>Saber mi tramo</span><span>Buscar sucursal</span></div>
+    </>
+  )}
+  {slug === 'sii' && (
+    <>
+      <p class="m-t">¿Qué necesitas hacer?</p>
+      <p class="m-ok">Servicio normal. Si se pone lento, aquí te avisamos.</p>
+      <div class="m-lista"><span>Declarar renta</span><span>Boleta de honorarios</span><span>Mi situación tributaria</span><span>Recuperar mi clave</span></div>
+    </>
+  )}
+  {slug === 'demre' && (
+    <>
+      <p class="m-t">Hoy se publican los locales</p>
+      <p class="m-ok">Hay mucha gente entrando. Te guardamos el lugar.</p>
+      <p>Tu lugar en la fila</p>
+      <div class="m-barra"><i></i></div>
+      <p>Faltan unos 3 minutos</p>
+      <p class="m-alerta m-sep">Plan B: mesa de ayuda, publicada desde ayer.</p>
+    </>
+  )}
+  {slug === 'claveunica' && (
+    <>
+      <p class="m-t">Recuperar tu clave</p>
+      <p>¿Tienes acceso a tu correo o teléfono registrado?</p>
+      <div class="m-chips"><span>Sí</span><span>No</span></div>
+      <div class="m-paso"><b>1</b>Si es sí: en línea, en 2 minutos.</div>
+      <div class="m-paso"><b>2</b>Si es no: Registro Civil con tu carnet.</div>
+      <p class="m-alerta m-sep">Fonasa no responde. Tu clave está bien.</p>
+    </>
+  )}
+  {slug === 'registro-civil' && (
+    <>
+      <p class="m-t">Certificados</p>
+      <p class="m-ok">El precio, o si es gratis, se ve antes de pedir.</p>
+      <div class="m-fila">Nacimiento <b>Ver precio</b></div>
+      <div class="m-fila">Matrimonio <b>Ver precio</b></div>
+      <p class="m-recibo">Comprobante N.º 0000-0000<br />Si la página se corta, te llega por correo.</p>
+    </>
+  )}
+</div>
