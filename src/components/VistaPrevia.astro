@@ -6,7 +6,7 @@ interface Props {
 }
 const { slug } = Astro.props;
 ---
-<div class="mini" aria-hidden="true">
+<div class:list={['mini', `m-${slug}`]} aria-hidden="true">
   <p class="m-sello">Concepto no oficial</p>
   {slug === 'fonasa' && (
     <>

@@ -5,6 +5,9 @@
   `node scripts/carrusel-fonasa.mjs`.
 
   Cifras del 9 de diciembre de 2026 (docs/mediciones/2026-12-09/).
+  Capturas del sitio real (recursos/fonasa-real-*.webp): las mandó el dueño
+  el 10 de diciembre de 2026, desde su PC. Ahí sí aparece el logo oficial:
+  es la captura del "antes" (regla 3).
   HAY QUE VOLVER A MEDIR EL DÍA QUE SE PUBLIQUE y cambiar aquí los números
   y la fecha (busca "data-dato").
   Reglas: solo cifras medidas, con fecha y "en una simulación de teléfono
@@ -46,6 +49,7 @@ h1,h2,.display{font-family:"Chillax",sans-serif;font-weight:500;color:var(--star
 .etiqueta{font-size:28px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
 .enorme{font-size:280px;line-height:.9;color:var(--rose)}
 .enorme small{font-size:.42em;color:var(--star)}
+.enorme.chica{font-size:200px}
 h1{font-size:112px}
 h2{font-size:92px}
 .texto{font-size:46px;line-height:1.3;color:var(--star)}
@@ -53,12 +57,22 @@ h2{font-size:92px}
 .suave{font-size:38px;line-height:1.35;color:var(--ink)}
 .desliza{font-size:28px;color:var(--cyan);letter-spacing:.06em}
 
-/* 1: cronómetro */
-.crono{position:relative;width:560px;height:560px;align-self:center;display:grid;place-items:center}
+/* 1: captura real con el cronómetro encima */
+.l1 .cuerpo{gap:40px}
+.antes{position:relative;margin-right:120px}
+.navegador{display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:22px 22px 0 0;background:#1a1e2c;border:2px solid var(--borde);border-bottom:0}
+.navegador i{width:14px;height:14px;border-radius:50%;background:rgb(255 255 255 / .18)}
+.navegador span{margin-left:14px;font-size:20px;color:var(--ink)}
+.antes img{display:block;width:100%;border:2px solid var(--borde);border-top:0;border-radius:0 0 22px 22px}
+.rotulo{margin-top:12px;font-size:22px;color:var(--ink);letter-spacing:.04em}
+.crono{position:absolute;right:-130px;bottom:-40px;width:330px;height:330px;display:grid;place-items:center;filter:drop-shadow(0 20px 50px rgb(0 0 0 / .6))}
 .crono svg{position:absolute;inset:0;transform:rotate(-90deg)}
-.crono .num{font-size:230px;color:var(--star);line-height:1}
-.crono .num small{font-size:.4em;color:var(--rose)}
+.crono .num{position:relative;font-size:124px;color:var(--star);line-height:1}
+.crono .num small{font-size:.42em;color:var(--rose)}
 
+.foto{display:grid;gap:12px}
+.foto img{display:block;width:100%;border-radius:22px;border:2px solid var(--borde)}
+.foto figcaption{font-size:22px;color:var(--ink);letter-spacing:.02em}
 /* 2 y 3: barras */
 .barras{display:grid;gap:34px}
 .barra{display:grid;gap:12px}
@@ -108,18 +122,23 @@ h2{font-size:92px}
 <body>
 
 <!-- 1. Portada -->
-<section class="lamina" id="l1">
+<section class="lamina l1" id="l1">
   <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>1/8</span></p>
   <div class="cuerpo">
-    <div class="crono">
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="46" fill="none" stroke="rgb(255 255 255 / .08)" stroke-width="3"/>
-        <!-- 8,4 s sobre una vuelta de 10 s -->
-        <circle cx="50" cy="50" r="46" fill="none" stroke="#ff5fa8" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="84 100"/>
-        <!-- marca de 2,5 s, lo recomendado -->
-        <circle cx="50" cy="50" r="46" fill="none" stroke="#6fe3ff" stroke-width="6" pathLength="100" stroke-dasharray="0.8 100" stroke-dashoffset="-24.6"/>
-      </svg>
-      <p class="num display"><span data-dato>8,4</span><small> s</small></p>
+    <div class="antes">
+      <div class="navegador"><i></i><i></i><i></i><span class="mono">fonasa.cl</span></div>
+      <img src="recursos/fonasa-real-pc.webp" alt="Captura de la portada de fonasa.cl">
+      <p class="rotulo mono">Sitio real · captura del 10 dic 2026</p>
+      <div class="crono">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="44" fill="#05060b" stroke="rgb(255 255 255 / .1)" stroke-width="4"/>
+          <!-- 8,4 s sobre una vuelta de 10 s -->
+          <circle cx="50" cy="50" r="44" fill="none" stroke="#ff5fa8" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="84 100"/>
+          <!-- marca de 2,5 s, lo recomendado -->
+          <circle cx="50" cy="50" r="44" fill="none" stroke="#6fe3ff" stroke-width="8" pathLength="100" stroke-dasharray="0.8 100" stroke-dashoffset="-24.6"/>
+        </svg>
+        <p class="num display"><span data-dato>8,4</span><small> s</small></p>
+      </div>
     </div>
     <h1>8,4 segundos.</h1>
     <p class="texto">Eso tardó la portada de Fonasa en mostrar su contenido principal, <em>en una simulación de teléfono móvil.</em></p>
@@ -162,9 +181,13 @@ h2{font-size:92px}
   <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>4/8</span></p>
   <div class="cuerpo">
     <p class="etiqueta mono">Las fotos</p>
-    <p class="enorme display" data-dato>506<small> KB</small></p>
+    <p class="enorme display chica" data-dato>506<small> KB</small></p>
     <p class="texto">Las imágenes podrían pesar <em>506 KB menos</em> sin que se note la diferencia.</p>
-    <p class="suave">Hoy el teléfono las descarga completas. Un formato más liviano las achica sin perder calidad a la vista.</p>
+    <figure class="foto">
+      <img src="recursos/fonasa-real-foto.webp" alt="La foto grande de la portada de fonasa.cl">
+      <figcaption class="mono">La portada abre con una foto a todo el ancho · sitio real, captura del 10 dic 2026</figcaption>
+    </figure>
+    <p class="suave">Un formato más liviano las achica sin perder calidad a la vista.</p>
   </div>
   <p class="pie mono">Estimación de PageSpeed Insights, en una simulación de teléfono móvil, <strong data-dato>9 dic 2026</strong>.</p>
 </section>

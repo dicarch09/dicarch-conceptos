@@ -28,4 +28,5 @@ Las 8 láminas están en `docs/instagram/fonasa/lamina-1.png` a `lamina-8.png` (
 - El diseño de las láminas está en `docs/instagram/fonasa/laminas.html`.
 - Para regenerarlas, después de cambiar cifras o textos: `npm run build && npm run carrusel`.
 - **El día que se publique:** volver a medir Fonasa, ClaveÚnica y ChileAtiende y cambiar en `laminas.html` todo lo marcado con `data-dato`: cifras y fecha.
-- La lámina 1 no lleva la captura del sitio real: la red del entorno no permite abrir fonasa.cl. Si se quiere, se agrega una captura tomada desde el celular.
+- Las capturas del sitio real (láminas 1 y 4) son del 10 de diciembre de 2026, tomadas por el dueño desde su PC: la red del entorno no abre fonasa.cl. Están en `docs/instagram/fonasa/recursos/`. Ahí sí se ve el logo oficial, porque es la captura del "antes".
+- La lámina 7 muestra el concepto en modo claro.

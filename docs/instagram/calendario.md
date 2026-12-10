@@ -14,7 +14,7 @@ Una publicación por semana. Por cada dos publicaciones del Estado va una de com
 
 - Llevar visible: "Concepto no oficial. No tiene relación con [institución]".
 - Ningún formulario que pida RUT, claves o datos, ni siquiera de mentira.
-- Sin logos ni colores oficiales en el concepto; el logo solo aparece en la captura del "antes".
+- Identidad inspirada en la institución, sin logo oficial; el logo solo aparece en la captura del "antes".
 - Cada cifra se mide el mismo día, "en una simulación de teléfono móvil", con fecha.
 - Nunca decir "X veces más rápido".
 - Se critica el sitio, no a las personas.

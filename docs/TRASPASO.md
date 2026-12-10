@@ -27,7 +27,11 @@ Este repositorio es el punto 1: `conceptos.dicarch.com`, un sitio con todos los 
 - **Subdominio:** `conceptos.dicarch.com`, en un repositorio propio (este). Hosting en **Railway**, como Binker. Netlify no se usa.
 - **Estructura de rutas:** `/` es la portada con una tarjeta por concepto. Cada concepto va en `/fonasa`, `/sii`, `/claveunica`, `/demre`, `/registro-civil`.
 - **Reglas de seguridad y honestidad:** ver `CLAUDE.md`. Son obligatorias.
-- **Estilo visual:** el de Dicarch, tomado de dicarch.com (repo `dicarch09/dicarch-website`), nunca la identidad visual del Gobierno. Sí se pueden seguir los criterios de usabilidad del kit de diseño de Gobierno Digital.
+- **Estilo visual:**
+  - La portada de conceptos usa el estilo de Dicarch, tomado de dicarch.com (repo `dicarch09/dicarch-website`).
+  - Cada concepto toma una identidad **inspirada** en su institución, para que se reconozca a simple vista, con modo claro y oscuro (ver regla 3 de `CLAUDE.md`). Se decidió el 10 de diciembre de 2026.
+  - Sin logos oficiales ni la identidad del Gobierno de Chile. Sí se pueden seguir los criterios de usabilidad del kit de diseño de Gobierno Digital.
+  - Para tomar los colores, el dueño manda capturas desde su equipo: la red del entorno no abre los sitios del Estado.
 - **Orden de los conceptos:** según el calendario de Instagram (`docs/instagram/calendario.md`). Fonasa va primero.
 
 ## 3. Fases propuestas (detenerse al final de cada una)

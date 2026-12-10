@@ -3,9 +3,12 @@
 //
 //   node scripts/carrusel-fonasa.mjs
 //
-// 1. Saca la captura del concepto (/fonasa) desde dist/, en tamaño de celular,
-//    para la lámina 7: docs/instagram/fonasa/recursos/concepto-fonasa.png.
+// 1. Saca la captura del concepto (/fonasa) desde dist/, en tamaño de celular
+//    y modo claro, para la lámina 7: docs/instagram/fonasa/recursos/concepto-fonasa.png.
 // 2. Convierte cada <section class="lamina"> de laminas.html en lamina-N.png.
+//
+// Las capturas del sitio real (recursos/fonasa-real-*.webp) las mandó el dueño:
+// la red del entorno no abre fonasa.cl.
 //
 // Necesita Playwright con Chromium (no es dependencia del sitio, para no
 // sumarlo al build de Railway).
@@ -38,15 +41,12 @@ try {
     isMobile: true,
     hasTouch: true,
     reducedMotion: 'reduce',
+    colorScheme: 'light',
   });
   const p = await cel.newPage();
   await p.goto(`${base}/fonasa`, { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
-  await p.evaluate(() => {
-    const franja = document.querySelector('.franja').getBoundingClientRect().height;
-    const maqueta = document.querySelector('#maqueta').getBoundingClientRect().top + scrollY;
-    scrollTo(0, maqueta - franja - 12);
-  });
+  // Arriba de todo, en modo claro: la franja, la cabecera y las tareas.
   await p.waitForTimeout(300);
   await p.screenshot({ path: path.join(carpeta, 'recursos/concepto-fonasa.png') });
   await cel.close();
