@@ -217,9 +217,7 @@ main{flex:1}
 .ad-etq{position:absolute;right:14px;bottom:14px;display:grid;font:400 .75rem/1.6 var(--font-mono)}
 .ad-etq>span{grid-area:1/1;justify-self:end;padding:3px 10px;border-radius:999px;background:rgb(5 7 15 / .82);border:1px solid var(--borde-vivo);color:var(--star);transition:opacity .5s var(--out-quint)}
 .ad-etq .e-despues{opacity:0;color:var(--cyan)}
-.ad-pista{display:none}
 @media (hover:hover){
-  .ad-pista{display:inline}
   .tarjeta:is(:hover,:focus-within) .ad-despues{opacity:1;transform:none}
   .tarjeta:is(:hover,:focus-within) .ad-antes{transform:scale(1.03)}
   .tarjeta:is(:hover,:focus-within) .e-antes{opacity:0}
