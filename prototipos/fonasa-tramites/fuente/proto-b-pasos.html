@@ -1,0 +1,75 @@
+<!-- Prototipo B: "Paso a paso". Una pregunta por pantalla hasta llegar a la
+     ficha. Para quien ya sabe el nombre: índice de la A a la Z. -->
+<main class="shell"><div id="vista"></div></main>
+<script>
+const TITULO = 'B · Paso a paso';
+// Pregunta de qué rama sale cada paso, para "Tus respuestas" y "Volver".
+const PADRE = {};
+for (const [k, v] of Object.entries(ASISTENTE)) for (const r of v.r) if (r.ir) PADRE[r.ir] = { desde: k, t: r.t };
+
+function respuestas(paso) {
+  const cadena = [];
+  let k = paso;
+  while (PADRE[k]) { cadena.unshift({ t: PADRE[k].t, volver: PADRE[k].desde }); k = PADRE[k].desde; }
+  if (!cadena.length) return '';
+  return `<div class="resp"><p>Tus respuestas:</p><ul>${cadena.map((c) => `<li><span>${esc(c.t)}</span> <a href="#/p/${c.volver}">Cambiar</a></li>`).join('')}</ul></div>`;
+}
+
+function pintar(p) {
+  const [a, b] = p;
+  if (a === 'ficha') return ficha(porId(b), 'javascript:history.back()', 'Volver');
+  if (a === 'r') {
+    const ts = b.split(',').map(porId);
+    if (ts.length === 1) return ficha(ts[0], 'javascript:history.back()', 'Volver');
+    return `<p class="miga"><a href="javascript:history.back()">${ico('volver')}Volver</a></p>
+      <div class="titulo"><p class="tag">Listo</p><h1>Estos trámites te sirven</h1><p>Toca uno para ver qué necesitas y cómo hacerlo.</p></div>
+      <ul class="filas">${ts.map((t) => filaTramite(t, '#/ficha/' + t.id)).join('')}</ul>`;
+  }
+  if (a === 'az') {
+    const quien = b || 'personas';
+    const limpio = (t) => t.nombre.replace(/^¿/, '');
+    const lista = T.filter((t) => t.perfil === quien).sort((x, y) => limpio(x).localeCompare(limpio(y), 'es'));
+    const grupos = {};
+    for (const t of lista) (grupos[limpio(t)[0].normalize('NFD')[0].toUpperCase()] ||= []).push(t);
+    return `<p class="miga"><a href="#/">${ico('volver')}Volver a las preguntas</a></p>
+      <div class="titulo"><p class="tag">Índice</p><h1>Todos los trámites de la A a la Z</h1></div>
+      <div class="seg" role="list">${PERFILES.map((x) => `<a role="listitem" href="#/az/${x.id}" aria-current="${x.id === quien}">${esc(x.titulo)}</a>`).join('')}</div>
+      <div class="az">${Object.entries(grupos).map(([l, ts]) => `<section><h2>${l}</h2><ul class="filas">${ts.map((t) => `<li><a class="fila" href="#/ficha/${t.id}"><span class="fila-t">${nombre(t)}</span><span class="fila-s">En fonasa.cl: ${esc(t.oficial)}</span>${ico('flecha', 'ico flecha')}</a></li>`).join('')}</ul></section>`).join('')}</div>`;
+  }
+  const k = a === 'p' && b ? b : 'inicio';
+  const paso = ASISTENTE[k];
+  let n = 1;
+  for (let x = k; PADRE[x]; x = PADRE[x].desde) n++;
+  return `
+    ${k === 'inicio' ? '' : `<p class="miga"><a href="#/p/${PADRE[k].desde}">${ico('volver')}Volver</a></p>`}
+    <p class="progreso">Pregunta ${n}</p>
+    ${respuestas(k)}
+    <div class="titulo"><h1>${esc(paso.p)}</h1><p>Toca la opción que más se parece. Puedes volver cuando quieras.</p></div>
+    <div class="respuestas">${paso.r.map((r) => `<a class="grande" href="${r.ir ? '#/p/' + r.ir : '#/r/' + r.a.join(',')}"><span><b>${esc(r.t)}</b></span>${ico('flecha', 'ico flecha')}</a>`).join('')}</div>
+    ${k === 'inicio' ? `
+      <div class="otros">
+        <a class="grande chica" href="#/az/prestadores">${ico('estetoscopio')}<span><b>Atiendo pacientes</b><small>Trámites para prestadores</small></span></a>
+        <a class="grande chica" href="#/az/empleadores">${ico('maletin')}<span><b>Tengo trabajadores</b><small>Trámites para empleadores</small></span></a>
+        <a class="grande chica" href="#/az/personas">${ico('lupa')}<span><b>Ya sé cómo se llama</b><small>Ver todos de la A a la Z</small></span></a>
+      </div>
+      <p class="nota-proto">Prototipo de Dicarch con los ${T.length} trámites de las capturas de fonasa.cl. Los nombres simples y los resúmenes son propuestas a confirmar.</p>` : ''}`;
+}
+</script>
+<style>
+.respuestas{display:grid;gap:12px}
+.respuestas .grande{min-height:72px}
+.respuestas .grande b{font-size:1.15rem}
+.progreso{font-size:.85rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fx-primario);margin-bottom:8px}
+.resp{margin-bottom:16px;padding:12px 16px;border-radius:12px;background:var(--fx-primario-tenue)}
+.resp p{font-size:.85rem;color:var(--fx-suave)}
+.resp li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-weight:600;color:var(--fx-titulo)}
+.resp a{font-weight:600}
+.otros{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin-top:32px;padding-top:20px;border-top:1px solid var(--fx-borde)}
+.grande.chica{min-height:64px;box-shadow:none}
+.grande.chica .ico{width:38px;height:38px;padding:7px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.seg a{display:inline-flex;align-items:center;min-height:48px;padding:8px 16px;border-radius:999px;border:2px solid var(--fx-borde);text-decoration:none;font-weight:600;color:var(--fx-texto)}
+.seg a[aria-current='true']{border-color:var(--fx-primario);background:var(--fx-primario);color:var(--fx-sobre-primario)}
+.az{display:grid;gap:20px}
+.az h2{font-size:1.4rem;color:var(--fx-primario);margin-bottom:8px}
+</style>

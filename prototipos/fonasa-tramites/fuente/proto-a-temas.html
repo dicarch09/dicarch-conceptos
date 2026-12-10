@@ -1,0 +1,53 @@
+<!-- Prototipo A: "Por temas". Quién eres → tema → trámite → ficha.
+     Atajos: los más usados arriba y "No sé qué trámite necesito". -->
+<main class="shell"><div id="vista"></div></main>
+<script>
+const TITULO = 'A · Por temas';
+function pintar(p) {
+  const [a, b, c] = p;
+  // #/ficha/<id>
+  if (a === 'ficha') {
+    const t = porId(b);
+    return ficha(t, `#/${t.perfil}/${t.tema}`, 'Volver a ' + TEMAS[t.perfil].find((x) => x.id === t.tema).titulo);
+  }
+  // #/asistente/<paso>
+  if (a === 'asistente') {
+    const paso = ASISTENTE[b || 'inicio'];
+    return `<p class="miga"><a href="${b && b !== 'inicio' ? '#/asistente' : '#/'}">${ico('volver')}Volver</a></p>
+      <div class="titulo"><p class="tag">Te ayudamos a encontrarlo</p><h1>${esc(paso.p)}</h1><p>Toca la opción que más se parece.</p></div>
+      <div class="grandes">${paso.r.map((r) => `<a class="grande" href="${r.ir ? '#/asistente/' + r.ir : '#/resultado/' + r.a.join(',')}"><span><b>${esc(r.t)}</b></span>${ico('flecha', 'ico flecha')}</a>`).join('')}</div>`;
+  }
+  if (a === 'resultado') {
+    const ts = b.split(',').map(porId);
+    return `<p class="miga"><a href="#/asistente">${ico('volver')}Empezar de nuevo</a></p>
+      <div class="titulo"><p class="tag">Esto es lo que buscas</p><h1>${ts.length === 1 ? 'Este es tu trámite' : 'Estos son tus trámites'}</h1></div>
+      <ul class="filas">${ts.map((t) => filaTramite(t, '#/ficha/' + t.id)).join('')}</ul>`;
+  }
+  const perfil = PERFILES.find((x) => x.id === (a || 'personas'));
+  // #/<perfil>/<tema>
+  if (b) {
+    const tema = TEMAS[perfil.id].find((x) => x.id === b);
+    const ts = T.filter((t) => t.perfil === perfil.id && t.tema === b);
+    return `<p class="miga"><a href="#/${perfil.id}">${ico('volver')}Volver a todos los temas</a></p>
+      <div class="titulo"><p class="tag">${esc(perfil.titulo)}</p><h1>${esc(tema.titulo)}</h1><p>${ts.length} trámites</p></div>
+      <ul class="filas">${ts.map((t) => filaTramite(t, '#/ficha/' + t.id)).join('')}</ul>`;
+  }
+  // #/<perfil> (inicio)
+  const top = T.filter((t) => t.perfil === perfil.id && t.top);
+  return `
+    <div class="titulo"><h1>¿Qué necesitas hacer?</h1><p>Primero, dinos quién eres.</p></div>
+    <div class="grandes perfiles" role="list">${PERFILES.map((x) => `<a role="listitem" class="grande" href="#/${x.id}" aria-current="${x.id === perfil.id}">${ico(x.icono)}<span><b>${esc(x.titulo)}</b><small>${esc(x.sub)}</small></span></a>`).join('')}</div>
+    ${perfil.id === 'personas' ? `
+      <a class="grande ayuda" href="#/asistente" style="margin-top:14px">${ico('pregunta')}<span><b>No sé qué trámite necesito</b><small>Te hacemos 2 o 3 preguntas simples</small></span>${ico('flecha', 'ico flecha')}</a>
+      <h2 class="sub">Lo más usado</h2>
+      <ul class="filas">${top.map((t) => filaTramite(t, '#/ficha/' + t.id)).join('')}</ul>` : ''}
+    <h2 class="sub">Todos los trámites, por tema</h2>
+    <div class="grandes">${TEMAS[perfil.id].map((x) => `<a class="grande" href="#/${perfil.id}/${x.id}">${ico(x.icono)}<span><b>${esc(x.titulo)}</b><small>${esc(x.sub)} · ${T.filter((t) => t.perfil === perfil.id && t.tema === x.id).length} trámites</small></span>${ico('flecha', 'ico flecha')}</a>`).join('')}</div>
+    <p class="nota-proto">Prototipo de Dicarch con los ${T.length} trámites de las capturas de fonasa.cl. Los nombres simples y los resúmenes son propuestas a confirmar.</p>`;
+}
+</script>
+<style>
+.sub{font-size:1.25rem;margin:28px 0 12px}
+.perfiles .grande{min-height:88px}
+.ayuda{border-style:dashed;border-color:var(--fx-primario)}
+</style>
