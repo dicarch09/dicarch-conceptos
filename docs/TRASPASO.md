@@ -76,7 +76,7 @@ NODE_USE_ENV_PROXY=1 node scripts/batch-audit.mjs dominios.txt \
 
   El Registro Civil no se pudo medir: no mostró contenido.
 - `docs/investigacion-sitios-estado.md`: opiniones, problemas y propuestas por sitio, con fuentes. También está como Claude Doc en https://claude.ai/artifact/5gsziZnGaM6hFEMtyC477H.
-- `docs/instagram/carrusel-fonasa.md`: guion de las 8 láminas y el texto de la publicación.
+- `docs/instagram/carrusel-fonasa.md`: guion de las 11 láminas y el texto de la publicación.
 - `docs/instagram/calendario.md`: calendario de publicaciones.
 
 ## 6. Pendientes fuera de este repo
