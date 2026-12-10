@@ -1,415 +1,201 @@
-/* Identidad de Dicarch (tomada de dicarch.com), versión estática y sin JS.
-   Nunca colores ni logos de las instituciones. */
+/* conceptos.dicarch.com: identidad de Dicarch (dicarch.com), nunca colores
+   ni logos de las instituciones. Diseño: prototipo A "Espacio". */
 
-@font-face {
-  font-family: "Chillax";
-  src: url("/fonts/chillax-500.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  /* optional: si la fuente no llegó al pintar, se queda la del sistema.
-     Así el texto nunca salta (CLS 0). Van precargadas en <head>. */
-  font-display: optional;
-}
+@font-face{font-family:"Chillax";src:url("/fonts/chillax-500.woff2") format("woff2");font-weight:500;font-style:normal;
+  /* optional: si la fuente no llegó al pintar, se queda la del sistema y el
+     texto nunca salta (CLS 0). Van precargadas en <head>. */
+  font-display:optional}
+@font-face{font-family:"Satoshi";src:url("/fonts/satoshi-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:optional}
+@font-face{font-family:"JetBrains Mono";src:url("/fonts/jetbrains-mono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:optional}
 
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: optional;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("/fonts/jetbrains-mono-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: optional;
-}
-
-:root {
-  --void: #05060b;
-  --deep: #0b0e1a;
-  --surface: rgb(16 19 32 / 0.72);
-  --cyan: #6fe3ff;
-  --rose: #ff5fa8;
-  --violet: #8b6bff; /* solo en el fondo, nunca en texto */
-  --star: #ffffff;
-  --muted: #7a8199;
+:root{
+  --void:#05060b;--deep:#0b0e1a;--surface:rgb(16 19 32 / .72);
+  --cyan:#6fe3ff;--rose:#ff5fa8;--violet:#8b6bff; /* violeta: solo en el fondo */
+  --star:#fff;--muted:#7a8199;
   /* Texto de cuerpo: 8,4:1 sobre --void (medido en dicarch.com). */
-  --ink: color-mix(in oklab, var(--muted) 70%, var(--star));
-
-  --borde: color-mix(in oklab, var(--star) 12%, transparent);
-  --borde-vivo: color-mix(in oklab, var(--cyan) 38%, transparent);
-
-  --font-display: "Chillax", ui-rounded, "Segoe UI Variable Display", system-ui, sans-serif;
-  --font-body: "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Mono", monospace;
-
-  --fs-h1: clamp(1.75rem, 1.1rem + 2.9vw, 3.25rem);
-  --fs-h2: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
-  --fs-h3: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
-  --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
-  --fs-small: 0.875rem;
-  --fs-mono: 0.8125rem;
-
-  --s1: 4px;
-  --s2: 8px;
-  --s3: 12px;
-  --s4: 16px;
-  --s5: 24px;
-  --s6: 40px;
-  --s7: 64px;
-  --s8: 104px;
-
-  --r: 10px;
-  --page: 1180px;
-  --gutter: clamp(var(--s4), 4vw, var(--s7));
-  --out-quint: cubic-bezier(0.22, 1, 0.36, 1);
-  --t-hover: 150ms;
+  --ink:color-mix(in oklab,var(--muted) 70%,var(--star));
+  --borde:color-mix(in oklab,var(--star) 12%,transparent);
+  --borde-vivo:color-mix(in oklab,var(--cyan) 38%,transparent);
+  --font-display:"Chillax",ui-rounded,"Segoe UI Variable Display",system-ui,sans-serif;
+  --font-body:"Satoshi",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SF Mono","Cascadia Mono",monospace;
+  --r:12px;--page:1240px;--gutter:clamp(16px,4vw,56px);
+  --out-quint:cubic-bezier(.22,1,.36,1);
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--void);color:var(--ink);font-family:var(--font-body);font-size:clamp(1rem,.96rem + .2vw,1.0625rem);line-height:1.55;font-synthesis-weight:none;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;color:var(--star);letter-spacing:-.015em;line-height:1.1;text-wrap:balance}
+a{color:var(--cyan);text-underline-offset:.18em}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:3px}
+::selection{background:var(--cyan);color:var(--void)}
+main{flex:1}
 
-html {
-  -webkit-text-size-adjust: 100%;
-  scrollbar-gutter: stable;
-}
+.shell{width:100%;max-width:var(--page);margin-inline:auto;padding-inline:var(--gutter)}
+.mono{font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.01em}
+.num{font-variant-numeric:tabular-nums}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip-link{position:absolute;inset-block-start:12px;inset-inline-start:12px;z-index:20;padding:8px 16px;background:var(--deep);color:var(--star);border:1px solid var(--borde);border-radius:var(--r);transform:translateY(-300%)}
+.skip-link:focus-visible{transform:none}
 
-body {
-  margin: 0;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  background: var(--void);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: var(--fs-body);
-  line-height: 1.55;
-  font-synthesis-weight: none;
-  -webkit-font-smoothing: antialiased;
-}
+/* --- encabezado --- */
+.tope{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
+.marca{font-family:var(--font-display);font-weight:500;font-size:1.0625rem;color:var(--star);text-decoration:none}
+.marca span{color:var(--cyan)}
+.nav{display:flex;gap:clamp(12px,2.4vw,28px);font-size:.9375rem}
+.nav a{color:var(--ink);text-decoration:none;display:inline-block;min-block-size:24px}
+.nav a:hover{color:var(--star)}
+@media (width<40rem){.nav a:not(:last-child){display:none}}
 
-h1,
-h2,
-h3,
-p,
-ul,
-ol {
-  margin: 0;
-}
+.boton{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;text-decoration:none;transition:background .15s,border-color .15s,transform .15s var(--out-quint)}
+.boton:hover{transform:translateY(-1px)}
+.boton.lleno{background:var(--cyan);color:var(--void)}
+.boton.borde{border:1px solid var(--borde-vivo);color:var(--star)}
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  font-weight: 500;
-  color: var(--star);
-  letter-spacing: -0.01em;
-  line-height: 1.15;
-  text-wrap: balance;
-}
+.aviso{border:1px solid var(--borde);border-inline-start:3px solid var(--rose);background:var(--surface);border-radius:var(--r);padding:14px 18px;color:var(--star);font-size:.9375rem}
+.nota{font-size:.8125rem;color:var(--ink)}
+.estado{display:inline-block;padding:2px 10px;border:1px solid var(--borde);border-radius:999px;font:400 .75rem/1.6 var(--font-mono);color:var(--ink)}
+.estado[data-publicado]{border-color:var(--borde-vivo);color:var(--cyan)}
 
-a {
-  color: var(--cyan);
-  text-underline-offset: 0.18em;
-}
+/* --- pie --- */
+.pie{border-top:1px solid var(--borde);padding-block:40px;margin-top:96px;font-size:.875rem}
+.pie .shell{display:grid;gap:10px}
+.pie a{color:var(--star)}
 
-img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 3px;
-  border-radius: 3px;
-}
-
-::selection {
-  background: var(--cyan);
-  color: var(--void);
-}
-
-/* Fondo fijo: la misma nebulosa de dicarch.com, en CSS puro. */
-.fondo {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(62% 44% at 18% 12%, color-mix(in oklab, var(--cyan) 14%, transparent), transparent 70%),
-    radial-gradient(54% 40% at 78% 30%, color-mix(in oklab, var(--violet) 16%, transparent), transparent 68%),
-    radial-gradient(58% 42% at 62% 78%, color-mix(in oklab, var(--rose) 11%, transparent), transparent 66%),
-    var(--void);
-}
-
-.shell {
-  width: 100%;
-  max-width: var(--page);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.skip-link {
-  position: absolute;
-  inset-block-start: var(--s3);
-  inset-inline-start: var(--s3);
-  z-index: 20;
-  padding: var(--s2) var(--s4);
-  background: var(--deep);
-  color: var(--star);
-  border: 1px solid var(--borde);
-  border-radius: var(--r);
-  transform: translateY(-300%);
-}
-
-.skip-link:focus-visible {
-  transform: none;
-}
-
-.mono {
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  letter-spacing: 0.01em;
-}
-
-/* --- encabezado y pie --- */
-
-.tope {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s4);
-  padding-block: var(--s5);
-}
-
-.marca {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.0625rem;
-  color: var(--star);
-  text-decoration: none;
-}
-
-.marca span {
-  color: var(--cyan);
-}
-
-main {
-  flex: 1;
-}
-
-.pie {
-  border-block-start: 1px solid var(--borde);
-  padding-block: var(--s6);
-  margin-block-start: var(--s8);
-  font-size: var(--fs-small);
-}
-
-.pie .shell {
-  display: grid;
-  gap: var(--s3);
-}
-
-.pie a {
-  color: var(--star);
-}
-
-/* --- franja "Concepto no oficial" --- */
-
-/* Fija arriba y siempre visible. Va en el flujo (sticky, no fixed), así
-   que ocupa su espacio desde el primer pintado y no mueve nada. */
-.franja {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 10;
-  background: var(--deep);
-  border-block-end: 2px solid var(--rose);
-  color: var(--star);
-  font-size: var(--fs-small);
-  line-height: 1.4;
-}
-
-.franja .shell {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--s1) var(--s3);
-  padding-block: var(--s2);
-}
-
-.franja strong {
-  font-weight: 400;
-  color: var(--rose);
-}
-
-.franja a {
-  color: var(--cyan);
-  /* Área táctil de 24 px como mínimo (WCAG 2.5.8). */
-  display: inline-block;
-  min-block-size: 24px;
-}
-
-/* --- aviso general --- */
-
-.aviso {
-  border: 1px solid var(--borde);
-  border-inline-start: 3px solid var(--rose);
-  background: var(--surface);
-  border-radius: var(--r);
-  padding: var(--s4) var(--s5);
-  color: var(--star);
-}
-
-/* --- portada --- */
-
-.intro {
-  display: grid;
-  gap: var(--s5);
-  padding-block: var(--s7) var(--s6);
-  max-width: 46rem;
-}
-
-.intro h1 {
-  font-size: var(--fs-h1);
-  line-height: 1.06;
-}
-
-.intro .bajada {
-  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
-}
-
-.seccion {
-  padding-block: var(--s6);
-}
-
-.seccion > h2 {
-  font-size: var(--fs-h2);
-  margin-block-end: var(--s5);
-}
-
-.tarjetas {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  gap: var(--s5);
-}
-
-.tarjeta {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: var(--s3);
-  min-block-size: 11rem;
-  padding: var(--s5);
-  background: var(--surface);
-  border: 1px solid var(--borde);
-  border-radius: var(--r);
-  transition:
-    border-color var(--t-hover) var(--out-quint),
-    box-shadow var(--t-hover) var(--out-quint);
-}
-
-.tarjeta h3 {
-  font-size: var(--fs-h3);
-}
-
-/* El enlace cubre toda la tarjeta, pero solo el nombre es el texto del enlace. */
-.tarjeta h3 a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.tarjeta h3 a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: var(--r);
-}
-
-.tarjeta:has(a:is(:hover, :focus-visible)) {
-  border-color: var(--borde-vivo);
-  box-shadow: 0 12px 40px color-mix(in oklab, var(--cyan) 12%, transparent);
-}
-
-.tarjeta:has(a:focus-visible) {
-  outline: 2px solid var(--cyan);
-  outline-offset: 3px;
-}
-
-.tarjeta h3 a:focus-visible {
-  outline: none;
-}
-
-.estado {
-  justify-self: start;
-  padding: 2px var(--s3);
-  border: 1px solid var(--borde);
-  border-radius: 999px;
-  color: var(--ink);
-}
-
-.estado[data-publicado] {
-  border-color: var(--borde-vivo);
-  color: var(--cyan);
-}
-
-.principios {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-  gap: var(--s4) var(--s5);
-}
-
-.principios li {
-  border-block-start: 1px solid var(--borde);
-  padding-block-start: var(--s3);
-}
-
-.principios strong {
-  display: block;
-  color: var(--star);
-  font-weight: 400;
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-}
+/* --- franja "Concepto no oficial" (regla 1) --- */
+/* Fija arriba y siempre visible. Va en el flujo (sticky, no fixed): ocupa su
+   espacio desde el primer pintado y no mueve nada. */
+.franja{position:sticky;inset-block-start:0;z-index:10;background:var(--deep);border-block-end:2px solid var(--rose);color:var(--star);font-size:.875rem;line-height:1.4}
+.franja .shell{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding-block:8px}
+.franja strong{font-weight:400;color:var(--rose)}
+.franja a{color:var(--cyan);display:inline-block;min-block-size:24px}
 
 /* --- 404 --- */
+.error{display:grid;gap:16px;padding-block:104px;max-width:40rem}
+.error h1{font-size:clamp(1.75rem,1.1rem + 2.9vw,3.25rem)}
 
-.error {
-  display: grid;
-  gap: var(--s4);
-  padding-block: var(--s8);
-  max-width: 40rem;
+/* --- tarjeta enlazada: el enlace cubre toda la tarjeta, pero solo el nombre
+   es el texto del enlace --- */
+.tarjeta h3 a{color:inherit;text-decoration:none}
+.tarjeta h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
+.tarjeta:has(a:focus-visible){outline:2px solid var(--cyan);outline-offset:3px}
+.tarjeta h3 a:focus-visible{outline:none}
+
+/* ===== Vistas previas dibujadas (solo CSS, decorativas) =====
+   Todo en em: la letra sale del ancho del contenedor (cqi), así la vista
+   previa se ve completa en cualquier tamaño. */
+.tel,.t-prev{container-type:inline-size}
+.mini{position:relative;aspect-ratio:4/5;width:100%;border-radius:1.8em;padding:1em;background:linear-gradient(180deg,#10142a,#090b16);border:1px solid var(--borde);box-shadow:0 2em 6em rgb(0 0 0 / .45),inset 0 1px 0 rgb(255 255 255 / .06);overflow:hidden;font-size:4.6cqi;line-height:1.3;color:var(--ink)}
+.mini::before{content:"";display:block;width:34%;height:0.5em;margin:0 auto 0.9em;border-radius:0.9em;background:rgb(255 255 255 / .12)}
+.mini .m-sello{font:400 0.8em/1 var(--font-mono);color:var(--rose);letter-spacing:.06em;text-transform:uppercase;margin-bottom:0.7em}
+.mini .m-t{font-family:var(--font-display);color:var(--star);font-size:1.25em;margin-bottom:0.7em}
+.mini .m-alerta{border-radius:0.8em;padding:0.6em 0.8em;margin-bottom:0.8em;background:color-mix(in oklab,var(--rose) 16%,transparent);border:1px solid color-mix(in oklab,var(--rose) 40%,transparent);color:var(--star)}
+.mini .m-ok{border-radius:0.8em;padding:0.6em 0.8em;margin-bottom:0.8em;background:color-mix(in oklab,var(--cyan) 12%,transparent);border:1px solid color-mix(in oklab,var(--cyan) 35%,transparent);color:var(--star)}
+.mini .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.6em}
+.mini .m-grid span{display:grid;align-content:end;min-height:4.4em;padding:0.7em;border-radius:0.9em;background:rgb(255 255 255 / .05);border:1px solid var(--borde);color:var(--star)}
+.mini .m-grid span::before{content:"";width:1.4em;height:1.4em;border-radius:0.5em;background:var(--cyan);opacity:.75;margin-bottom:0.6em}
+.mini .m-lista span{display:flex;justify-content:space-between;padding:0.7em 0.8em;margin-bottom:0.5em;border-radius:0.8em;background:rgb(255 255 255 / .05);border:1px solid var(--borde);color:var(--star)}
+.mini .m-lista span::after{content:"→";color:var(--cyan)}
+.mini .m-paso{display:flex;gap:0.6em;align-items:center;margin-bottom:0.5em}
+.mini .m-paso b{display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--cyan);color:var(--void);font-weight:400;font-size:0.85em;flex:none}
+.mini .m-chips{display:flex;gap:0.6em;margin:0.6em 0 0.8em}
+.mini .m-chips span{flex:1;text-align:center;padding:0.6em;border-radius:99.9em;border:1px solid var(--borde-vivo);color:var(--star)}
+.mini .m-barra{height:0.6em;border-radius:0.9em;background:rgb(255 255 255 / .08);overflow:hidden;margin:0.6em 0 0.4em}
+.mini .m-barra i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--cyan),var(--rose))}
+.mini .m-fila{display:flex;justify-content:space-between;padding:0.6em 0;border-bottom:1px dashed var(--borde)}
+.mini .m-fila b{font-weight:400;color:var(--cyan)}
+.mini .m-recibo{margin-top:0.8em;padding:0.7em 0.8em;border-radius:0.8em;border:1px dashed var(--borde-vivo);font-family:var(--font-mono);font-size:0.85em;color:var(--star)}
+
+.mini .m-sep{margin-top:.8em}
+
+/* ===== Animaciones ===== */
+/* Parte en .01 y no en 0: Chrome no registra el contenido principal (LCP)
+   de un elemento con opacidad 0, y PageSpeed puede fallar sin ese dato. */
+@keyframes subir{from{opacity:.01;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes flotar{50%{transform:translateY(-10px)}}
+@keyframes deriva{0%{transform:translate3d(-3%,-2%,0) scale(1)}100%{transform:translate3d(3%,2%,0) scale(1.08)}}
+@keyframes titilar{50%{opacity:.35}}
+.entrada{animation:subir .9s var(--out-quint) both;animation-delay:calc(var(--i,0) * 90ms)}
+.js .revelar{opacity:.01;transform:translateY(24px);transition:opacity .8s var(--out-quint),transform .8s var(--out-quint);transition-delay:calc(var(--i,0) * 80ms)}
+.js .revelar.visible{opacity:1;transform:none}
+
+/* Fondo vivo: capa fija, solo transform (no repinta ni mueve nada). */
+.fondo{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--void)}
+.fondo::before{content:"";position:absolute;inset:-20%;background:
+  radial-gradient(40% 32% at 22% 18%,color-mix(in oklab,var(--cyan) 16%,transparent),transparent 70%),
+  radial-gradient(36% 30% at 78% 34%,color-mix(in oklab,var(--violet) 18%,transparent),transparent 68%),
+  radial-gradient(40% 30% at 58% 82%,color-mix(in oklab,var(--rose) 12%,transparent),transparent 66%);
+  animation:deriva 38s ease-in-out infinite alternate;will-change:transform}
+.fondo::after{content:"";position:absolute;inset:0;opacity:.7;animation:titilar 6s ease-in-out infinite;background-image:
+  radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 68% 12%,#fff,transparent),
+  radial-gradient(1.5px 1.5px at 84% 58%,#fff,transparent),radial-gradient(1px 1px at 32% 74%,#fff,transparent),
+  radial-gradient(1px 1px at 52% 38%,#fff,transparent),radial-gradient(1.5px 1.5px at 22% 92%,#fff,transparent),
+  radial-gradient(1px 1px at 92% 86%,#fff,transparent),radial-gradient(1px 1px at 6% 52%,#fff,transparent);
+  background-size:520px 520px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .revelar{opacity:1;transform:none}
 }
 
-.error h1 {
-  font-size: var(--fs-h1);
-}
+/* ===== Portada (prototipo A) ===== */
+.etiqueta{color:var(--cyan);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
+.heroe{display:grid;gap:48px;align-items:center;padding-block:48px 72px;grid-template-columns:1fr}
+@media (width>=60rem){.heroe{grid-template-columns:1.05fr .95fr;min-height:calc(100svh - 90px);padding-block:24px 64px}}
+.heroe-texto{display:grid;gap:22px;max-width:40rem}
+.heroe h1{font-size:clamp(2.25rem,1.2rem + 4vw,4.5rem);line-height:1.02}
+.heroe h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bajada{font-size:clamp(1.0625rem,1rem + .4vw,1.3125rem);color:var(--star);opacity:.85}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-  }
-}
+.escena{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center;animation:subir 1.2s var(--out-quint) .3s both}
+.orbita{position:absolute;inset:6%;border-radius:50%;border:1px solid color-mix(in oklab,var(--cyan) 22%,transparent);transform:rotate(-18deg) scaleY(.42)}
+.orbita.o2{inset:-2%;border-color:color-mix(in oklab,var(--rose) 18%,transparent);transform:rotate(14deg) scaleY(.36)}
+.tel{position:absolute;width:42%;animation:flotar 7s ease-in-out infinite}
+
+.t1{left:2%;top:16%;transform:rotate(-8deg);opacity:.75;animation-delay:-2s}
+.t2{left:29%;top:6%;width:44%;z-index:2;animation-delay:-4s}
+.t2 .mini{box-shadow:0 30px 90px rgb(111 227 255 / .18),0 0 0 1px var(--borde-vivo)}
+.t3{right:2%;top:22%;opacity:.75;animation-delay:-1s}
+.t1 .mini{transform:rotate(-7deg)}.t3 .mini{transform:rotate(7deg)}
+
+.cifras{display:grid;gap:16px;padding-block:28px;border-block:1px solid var(--borde)}
+.cifras-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:12px}
+.cifras-lista li{display:grid;gap:2px;padding:6px 0}
+.valor{font-family:var(--font-display);color:var(--star);font-size:clamp(2rem,1.4rem + 2vw,3rem);line-height:1}
+.valor b{font-weight:500}
+.cifras-lista li:first-child .valor{color:var(--rose)}
+.cifras-lista .meta .valor{color:var(--cyan)}
+
+.seccion{padding-block:88px 0}
+.titulo-seccion{display:grid;gap:8px;margin-bottom:32px}
+.titulo-seccion h2{font-size:clamp(1.75rem,1.2rem + 2vw,2.75rem)}
+
+.bento{display:grid;gap:20px;grid-template-columns:1fr}
+@media (width>=44rem){.bento{grid-template-columns:repeat(2,1fr)}.grande{grid-column:1/-1}}
+@media (width>=68rem){.bento{grid-template-columns:repeat(6,1fr)}.bento>li{grid-column:span 2}.bento>.grande{grid-column:span 4;grid-row:span 1}.bento>li:nth-child(2){grid-column:span 2}}
+.tarjeta{position:relative;display:grid;grid-template-columns:1fr;gap:18px;padding:22px;border-radius:18px;background:var(--surface);border:1px solid var(--borde);overflow:hidden;transition:border-color .2s,box-shadow .3s var(--out-quint),transform .3s var(--out-quint)}
+.tarjeta:hover{border-color:var(--borde-vivo);box-shadow:0 18px 60px color-mix(in oklab,var(--cyan) 12%,transparent)}
+.tarjeta .t-texto{display:grid;gap:10px;align-content:start}
+.tarjeta h3{font-size:1.5rem}
+.tarjeta .n{color:var(--muted)}
+.tarjeta .t-prev{max-width:200px;justify-self:center;width:100%;transition:transform .5s var(--out-quint)}
+.tarjeta:hover .t-prev{transform:translateY(-6px)}
+.grande{grid-template-columns:1fr}
+@media (width>=44rem){.grande{grid-template-columns:1.2fr .8fr;align-items:center}.grande h3{font-size:2.25rem}.grande .t-prev{max-width:240px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font:400 .75rem/1.6 var(--font-mono);color:var(--rose);border:1px solid color-mix(in oklab,var(--rose) 45%,transparent)}
+
+.principios{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.principios li{display:grid;gap:10px;align-content:start;padding:22px;border-radius:18px;border:1px solid var(--borde);background:linear-gradient(180deg,rgb(255 255 255 / .03),transparent)}
+.principios span{color:var(--cyan)}
+.principios h3{font-size:1.25rem}
+
+.binker{margin-top:88px;display:grid;gap:24px;align-items:center;padding:clamp(24px,4vw,48px);border-radius:24px;border:1px solid var(--borde-vivo);
+  background:radial-gradient(60% 120% at 0% 0%,color-mix(in oklab,var(--cyan) 16%,transparent),transparent 60%),radial-gradient(60% 120% at 100% 100%,color-mix(in oklab,var(--rose) 14%,transparent),transparent 60%),var(--deep)}
+@media (width>=52rem){.binker{grid-template-columns:1fr auto}}
+.binker h2{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.25rem);margin:6px 0 10px}

@@ -10,6 +10,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const DIST = fileURLToPath(new URL(process.env.DIST_DIR || './dist', import.meta.url));
@@ -38,13 +39,34 @@ const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.json', '.svg', '.txt', '
 // Solo la portada se indexa. Todo lo demás en HTML lleva noindex.
 const INDEXABLES = new Set(['/', '/index.html']);
 
+// Huellas (sha256) de los <script> escritos dentro del HTML de dist/. La
+// política de seguridad permite exactamente esos y ningún otro script en línea.
+function huellasDeScripts(dir) {
+  const huellas = new Set();
+  const recorrer = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) recorrer(p);
+      else if (e.name.endsWith('.html')) {
+        const html = fs.readFileSync(p, 'utf8');
+        for (const [, atributos, cuerpo] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+          if (/\bsrc=/.test(atributos) || !cuerpo.trim()) continue;
+          huellas.add(`'sha256-${crypto.createHash('sha256').update(cuerpo).digest('base64')}'`);
+        }
+      }
+    }
+  };
+  if (fs.existsSync(dir)) recorrer(dir);
+  return [...huellas];
+}
+
 const SECURITY_HEADERS = {
   'Content-Security-Policy': [
     "default-src 'self'",
     "img-src 'self' data:",
     // Astro deja el CSS dentro del HTML.
     "style-src 'self' 'unsafe-inline'",
-    "script-src 'self'",
+    ["script-src 'self'", ...huellasDeScripts(DIST)].join(' '),
     "font-src 'self'",
     "connect-src 'self'",
     "form-action 'none'",

@@ -87,6 +87,18 @@ await prueba('encabezados de seguridad, con form-action \'none\'', async () => {
   assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
 });
 
+await prueba('la política de seguridad permite el script de la portada y nada más', async () => {
+  const csp = (await pedir('/')).headers.get('content-security-policy');
+  const html = fs.readFileSync(path.join(copia, 'index.html'), 'utf8');
+  const crypto = await import('node:crypto');
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter(([, a, c]) => !/src=/.test(a) && c.trim());
+  for (const [, , cuerpo] of scripts) {
+    const huella = crypto.createHash('sha256').update(cuerpo).digest('base64');
+    assert.ok(csp.includes(`'sha256-${huella}'`), 'falta la huella de un script en línea');
+  }
+  assert.doesNotMatch(csp, /unsafe-inline'[^;]*;?\s*$|script-src[^;]*unsafe-inline/);
+});
+
 await prueba('comprime con Brotli el HTML', async () => {
   // fetch descomprime solo; se pide sin descomprimir con http crudo.
   const http = await import('node:http');

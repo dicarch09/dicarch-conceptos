@@ -7,9 +7,11 @@ interface Props {
   description: string;
   /** true en conceptos y en la 404. La portada sí se indexa. */
   noindex?: boolean;
+  /** Animación de entrada del encabezado (solo en la portada). */
+  animarEntrada?: boolean;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, animarEntrada = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const anio = new Date().getFullYear();
 ---
@@ -33,13 +35,55 @@ const anio = new Date().getFullYear();
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <!--
+      Animaciones: revela secciones al entrar en pantalla y hace correr las
+      cifras. Va dentro del HTML (sin petición extra) y antes del contenido,
+      para marcar <html class="js"> antes del primer pintado. server.mjs
+      calcula su hash y lo permite en la política de seguridad.
+      Sin JS, todo se ve completo y con sus valores finales.
+    -->
+    <script is:inline>
+      (() => {
+        document.documentElement.classList.add('js');
+        const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const fmt = (v, d) => v.toLocaleString('es-CL', { minimumFractionDigits: d, maximumFractionDigits: d });
+        const contar = (el) => {
+          const fin = parseFloat(el.dataset.contar), dec = +(el.dataset.dec || 0), t0 = performance.now();
+          // Reserva el ancho del valor final: los dígitos de la fuente no miden
+          // todos lo mismo y, sin esto, el texto de al lado se correría.
+          el.style.cssText = `display:inline-block;text-align:right;min-width:${el.getBoundingClientRect().width}px`;
+          const paso = (t) => {
+            const k = Math.min(1, (t - t0) / 1600);
+            el.textContent = fmt(fin * (1 - Math.pow(1 - k, 3)), dec);
+            if (k < 1) requestAnimationFrame(paso);
+          };
+          requestAnimationFrame(paso);
+        };
+        addEventListener('DOMContentLoaded', () => {
+          const io = new IntersectionObserver((entradas) => {
+            for (const e of entradas) {
+              if (!e.isIntersecting) continue;
+              io.unobserve(e.target);
+              e.target.classList.add('visible');
+              if (!quieto) e.target.querySelectorAll('[data-contar]').forEach(contar);
+            }
+          }, { threshold: 0.15 });
+          document.querySelectorAll('.revelar').forEach((el) => io.observe(el));
+        });
+      })();
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <div class="fondo" aria-hidden="true"></div>
     <slot name="franja" />
-    <header class="shell tope">
+    <header class:list={['shell tope', { entrada: animarEntrada }]} style="--i:0">
       <a class="marca" href="/">Dicarch <span>Conceptos</span></a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="/#conceptos">Conceptos</a>
+        <a href="/#como">Cómo trabajamos</a>
+        <a href="/#binker">Mide tu sitio</a>
+      </nav>
     </header>
     <main id="contenido">
       <slot />
