@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import VistaPrevia from '../components/VistaPrevia.astro';
+import AntesDespues from '../components/AntesDespues.astro';
 import { conceptos } from '../data/conceptos';
 import { medicion, coma } from '../data/mediciones';
 
@@ -71,7 +72,7 @@ const retraso = (i: number) => (i === 0 ? 0 : ((i - 1) % 2) + 1);
     <ul class="bento">
       {
         conceptos.map((c, i) => (
-          <li class:list={['tarjeta revelar', { grande: i === 0 }]} style={`--i:${retraso(i)}`}>
+          <li class:list={['tarjeta revelar', { grande: i === 0, 'con-ad': c.publicado }]} style={`--i:${retraso(i)}`}>
             <div class="t-texto">
               <p class="mono n">{nn(i)}</p>
               <h3>{c.publicado ? <a href={`/${c.slug}`}>{c.nombre}</a> : c.nombre}</h3>
@@ -85,9 +86,13 @@ const retraso = (i: number) => (i === 0 ? 0 : ((i - 1) % 2) + 1);
                 )}
               </p>
             </div>
-            <div class="t-prev">
-              <VistaPrevia slug={c.slug} captura={c.publicado} />
-            </div>
+            {c.publicado ? (
+              <AntesDespues slug={c.slug} institucion={c.institucion} />
+            ) : (
+              <div class="t-prev">
+                <VistaPrevia slug={c.slug} />
+              </div>
+            )}
           </li>
         ))
       }

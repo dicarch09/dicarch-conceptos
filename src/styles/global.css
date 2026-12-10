@@ -113,18 +113,7 @@ main{flex:1}
 .mini .m-sep{margin-top:.8em}
 /* degradado de la "pantalla" (las de Fonasa y demás con identidad lo cambian) */
 .mini:not(.m-fonasa){background:radial-gradient(90% 45% at 15% 0%,color-mix(in oklab,var(--cyan) 16%,transparent),transparent 70%),radial-gradient(70% 40% at 100% 100%,color-mix(in oklab,var(--rose) 12%,transparent),transparent 70%),linear-gradient(180deg,#10142a,#090b16)}
-/* captura real del concepto: entra suave sobre el dibujo */
-.mini .m-captura{position:absolute;inset:2.1em .55em .55em;width:calc(100% - 1.1em);height:calc(100% - 2.65em);object-fit:cover;object-position:top;border-radius:.9em .9em 1.4em 1.4em;opacity:0;transform:scale(1.04);transition:opacity .6s var(--out-quint),transform .9s var(--out-quint);pointer-events:none;box-shadow:0 0 0 1px rgb(0 0 0 / .08)}
-.mini.con-captura>:not(.m-captura){transition:opacity .5s var(--out-quint),filter .5s var(--out-quint)}
-@media (hover:hover){
-  .tarjeta:is(:hover,:focus-within) .m-captura{opacity:1;transform:none}
-  .tarjeta:is(:hover,:focus-within) .mini.con-captura>:not(.m-captura){opacity:.15;filter:blur(3px)}
-}
-/* en el celular no hay mouse: cambia sola cuando la tarjeta aparece */
-@media (hover:none){
-  .tarjeta.visible .m-captura{opacity:1;transform:none;transition-delay:1.2s}
-  .tarjeta.visible .mini.con-captura>:not(.m-captura){opacity:.15;transition-delay:1.2s}
-}
+
 /* Fonasa: identidad inspirada (verde azulado, tarjetas blancas), como el concepto. */
 .mini.m-fonasa{background:radial-gradient(90% 45% at 10% 0%,#bfe0e1,transparent 70%),radial-gradient(70% 40% at 100% 18%,#d2ebe8,transparent 70%),linear-gradient(180deg,#e3f0f0,#f5f8f7 55%);color:#4f5d62;font-family:Roboto,system-ui,sans-serif}
 .mini.m-fonasa::before{background:rgb(0 0 0 / .12)}
@@ -210,6 +199,40 @@ main{flex:1}
 .tarjeta:hover .t-prev{transform:translateY(-6px)}
 .grande{grid-template-columns:1fr}
 @media (width>=44rem){.grande{grid-template-columns:1.2fr .8fr;align-items:center}.grande h3{font-size:2.25rem}.grande .t-prev{max-width:240px}}
+/* Antes y después: mitad texto, mitad captura fundida con la tarjeta */
+.con-ad{padding:0;gap:0;align-items:stretch}
+.con-ad .t-texto{padding:22px;position:relative;z-index:1}
+.ad{position:relative;aspect-ratio:16/10;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 28%);mask-image:linear-gradient(180deg,transparent,#000 28%)}
+@media (width>=44rem){
+  .grande.con-ad{grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr)}
+  .grande.con-ad .t-texto{align-content:center;padding:32px 0 32px 32px}
+  .grande .ad{aspect-ratio:auto;min-height:340px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%);mask-image:linear-gradient(90deg,transparent,#000 32%)}
+}
+.ad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;transition:opacity .7s var(--out-quint),transform 1.2s var(--out-quint)}
+.ad-despues{opacity:0;transform:scale(1.03)}
+.ad-etq{position:absolute;right:14px;bottom:14px;display:grid;font:400 .75rem/1.6 var(--font-mono)}
+.ad-etq>span{grid-area:1/1;justify-self:end;padding:3px 10px;border-radius:999px;background:rgb(5 7 15 / .82);border:1px solid var(--borde-vivo);color:var(--star);transition:opacity .5s var(--out-quint)}
+.ad-etq .e-despues{opacity:0;color:var(--cyan)}
+.ad-pista{display:none}
+@media (hover:hover){
+  .ad-pista{display:inline}
+  .tarjeta:is(:hover,:focus-within) .ad-despues{opacity:1;transform:none}
+  .tarjeta:is(:hover,:focus-within) .ad-antes{transform:scale(1.03)}
+  .tarjeta:is(:hover,:focus-within) .e-antes{opacity:0}
+  .tarjeta:is(:hover,:focus-within) .e-despues{opacity:1}
+}
+/* celular: sin mouse, el antes y el después se turnan solos cuando la tarjeta aparece */
+@keyframes ad-ciclo{0%,30%{opacity:0}42%,88%{opacity:1}100%{opacity:0}}
+@keyframes ad-ciclo-antes{0%,30%{opacity:1}42%,88%{opacity:0}100%{opacity:1}}
+@media (hover:none){
+  .tarjeta.visible :is(.ad-despues,.e-despues){animation:ad-ciclo 8s var(--out-quint) 1s infinite}
+  .tarjeta.visible .e-antes{animation:ad-ciclo-antes 8s var(--out-quint) 1s infinite}
+}
+/* con "reducir movimiento" no hay ciclo: en el celular queda el después */
+@media (hover:none) and (prefers-reduced-motion:reduce){
+  .tarjeta.visible :is(.ad-despues,.e-despues){opacity:1;transform:none}
+  .tarjeta.visible .e-antes{opacity:0}
+}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .chip{display:inline-block;padding:2px 10px;border-radius:999px;font:400 .75rem/1.6 var(--font-mono);color:var(--rose);border:1px solid color-mix(in oklab,var(--rose) 45%,transparent)}
 

@@ -1,16 +1,12 @@
 ---
 // Dibujo (solo CSS) de cómo podría verse cada concepto. Es decorativo:
 // no tiene campos ni datos reales, y va oculto para lectores de pantalla.
-// Si el concepto está publicado, encima va su captura real
-// (npm run capturas): aparece al pasar el mouse por la tarjeta, o sola en el
-// celular cuando la tarjeta se ve en pantalla.
 interface Props {
   slug: string;
-  captura?: boolean;
 }
-const { slug, captura = false } = Astro.props;
+const { slug } = Astro.props;
 ---
-<div class:list={['mini', `m-${slug}`, { 'con-captura': captura }]} aria-hidden="true">
+<div class:list={['mini', `m-${slug}`]} aria-hidden="true">
   <p class="m-sello">Concepto no oficial</p>
   {slug === 'fonasa' && (
     <>
@@ -55,5 +51,4 @@ const { slug, captura = false } = Astro.props;
       <p class="m-recibo">Comprobante N.º 0000-0000<br />Si la página se corta, te llega por correo.</p>
     </>
   )}
-  {captura && <img class="m-captura" src={`/capturas/${slug}.webp`} alt="" width="488" height="580" loading="lazy" decoding="async" />}
 </div>
