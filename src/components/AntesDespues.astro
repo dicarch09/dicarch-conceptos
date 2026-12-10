@@ -1,0 +1,22 @@
+---
+// Mitad derecha de la tarjeta de un concepto publicado: "antes" (la página
+// oficial, captura del sitio real) y "después" (nuestro concepto). Al pasar
+// el mouse cambia suave al después; en el celular lo hace solo, en ciclo,
+// cuando la tarjeta se ve en pantalla. El logo oficial solo aparece aquí,
+// en la captura del antes (regla 3). Capturas: npm run capturas.
+// Es decorativo: la tarjeta ya dice todo en texto, así que va oculto para
+// lectores de pantalla.
+interface Props {
+  slug: string;
+  institucion: string;
+}
+const { slug, institucion } = Astro.props;
+---
+<div class="ad" aria-hidden="true">
+  <img class="ad-antes" src={`/capturas/${slug}-antes.webp`} alt="" width="1040" height="580" loading="lazy" decoding="async" />
+  <img class="ad-despues" src={`/capturas/${slug}-despues.webp`} alt="" width="1040" height="580" loading="lazy" decoding="async" />
+  <p class="ad-etq">
+    <span class="e-antes">Antes · sitio oficial de {institucion}</span>
+    <span class="e-despues">Después · concepto de Dicarch</span>
+  </p>
+</div>
