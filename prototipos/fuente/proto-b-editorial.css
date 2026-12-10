@@ -1,0 +1,60 @@
+/* Fondo más quieto: la nebulosa solo asoma arriba. */
+.fondo::before{inset:-20% -20% 40% -20%;opacity:.8}
+.fondo::after{opacity:.35}
+.volanta{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;border-bottom:1px solid var(--borde);padding-bottom:14px}
+.portada{padding-block:28px 56px}
+.titular{font-size:clamp(3rem,1rem + 9vw,9.5rem);line-height:.94;letter-spacing:-.035em;margin:28px 0 36px}
+.titular .linea{display:block;overflow:hidden;padding-bottom:.06em}
+.titular .linea>span{display:inline-block;animation:subir-linea 1s var(--out-quint) both;animation-delay:calc(var(--i) * 110ms)}
+.titular .acento{color:var(--rose)}
+@keyframes subir-linea{from{transform:translateY(105%)}to{transform:none}}
+.portada-pie{display:grid;gap:20px;align-items:start}
+@media (width>=56rem){.portada-pie{grid-template-columns:1.2fr 1fr auto;gap:36px}}
+.bajada{font-size:clamp(1.0625rem,1rem + .4vw,1.25rem);color:var(--star)}
+
+.cinta{border-block:1px solid var(--borde);overflow:hidden;padding-block:14px;background:color-mix(in oklab,var(--deep) 70%,transparent)}
+.cinta-pista{display:flex;gap:48px;width:max-content;animation:cinta 32s linear infinite;font-family:var(--font-display);font-size:clamp(1.25rem,1rem + 1vw,1.75rem);color:var(--star);white-space:nowrap}
+.cinta-pista span::after{content:"✦";color:var(--rose);margin-left:48px;font-size:.7em}
+.cinta-pista .c{color:var(--cyan)}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+.cita{display:grid;gap:24px;padding-block:80px 0;align-items:end}
+@media (width>=56rem){.cita{grid-template-columns:auto 1fr;gap:48px}}
+.grande{font-family:var(--font-display);color:var(--star);font-size:clamp(4.5rem,2rem + 10vw,11rem);line-height:.85;letter-spacing:-.04em}
+.grande b{font-weight:500;color:var(--rose)}
+.grande span{font-size:.28em;letter-spacing:-.01em;color:var(--star)}
+.cita-texto{display:grid;gap:14px;max-width:34rem;font-size:1.125rem;color:var(--star)}
+
+.seccion{padding-block:96px 0}
+.cabeza{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:2px solid var(--star);padding-bottom:12px}
+.cabeza h2{font-size:clamp(2rem,1.2rem + 3vw,3.75rem);letter-spacing:-.03em}
+
+.indice{counter-reset:none}
+.fila{display:grid;gap:8px 24px;padding-block:26px;border-bottom:1px solid var(--borde);grid-template-columns:2.5rem 1fr;align-items:center;position:relative}
+.fila h3{font-size:clamp(1.75rem,1.2rem + 2.2vw,3.25rem);letter-spacing:-.03em;transition:color .2s,transform .4s var(--out-quint)}
+.fila p,.fila .estado,.fila .dato{grid-column:2}
+.fila .n{color:var(--muted)}
+.fila .dato{color:var(--rose)}
+.fila .estado{justify-self:start}
+.f-prev{grid-column:2;width:150px}
+.fila:hover h3{color:var(--cyan);transform:translateX(8px)}
+@media (width>=64rem){
+  .fila{grid-template-columns:2.5rem minmax(17rem,1.1fr) 1.4fr 11rem 8rem 130px;padding-block:22px}
+  .fila h3{font-size:clamp(1.75rem,1rem + 1.6vw,2.75rem)}
+  .fila h3,.fila p,.fila .estado,.fila .dato,.f-prev{grid-column:auto}
+  .fila .estado{justify-self:end}
+  .f-prev{width:130px;transition:transform .5s var(--out-quint)}
+  .fila:hover .f-prev{transform:scale(1.35) rotate(-3deg);z-index:2}
+}
+
+.reglas{display:grid;grid-template-columns:1fr;border-left:1px solid var(--borde)}
+@media (width>=48rem){.reglas{grid-template-columns:1fr 1fr}}
+.reglas li{display:grid;gap:10px;padding:32px clamp(20px,3vw,40px);border-bottom:1px solid var(--borde);border-right:1px solid var(--borde)}
+.reglas span{font-family:var(--font-display);font-size:4rem;line-height:.9;color:transparent;-webkit-text-stroke:1px var(--cyan)}
+.reglas h3{font-size:clamp(1.5rem,1.1rem + 1.4vw,2.25rem);letter-spacing:-.02em}
+
+.cierre{display:grid;gap:16px;padding-block:48px;border-block:2px solid var(--star);text-decoration:none;color:var(--star)}
+.cierre strong{font-family:var(--font-display);font-weight:500;font-size:clamp(2.25rem,1rem + 5vw,6rem);line-height:.98;letter-spacing:-.035em}
+.cierre .mono{color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.cierre .ir{font-size:1.25rem;color:var(--cyan);transition:transform .3s var(--out-quint)}
+.cierre:hover .ir{transform:translateX(10px)}

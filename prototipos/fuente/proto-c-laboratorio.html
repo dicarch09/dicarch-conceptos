@@ -1,0 +1,87 @@
+<!--titulo:Prototipo C · Laboratorio de datos-->
+<div class="fondo" aria-hidden="true"></div><div class="reticula" aria-hidden="true"></div>
+<p class="proto">Prototipo C · Laboratorio</p>
+<header class="shell tope entrada" style="--i:0">
+  <a class="marca" href="#">Dicarch <span>Conceptos</span></a>
+  <nav class="nav" aria-label="Secciones"><a href="#medicion">Medición</a><a href="#conceptos">Conceptos</a><a href="#binker">Mide tu sitio</a></nav>
+</header>
+
+<main>
+  <section class="shell heroe revelar">
+    <div class="heroe-texto">
+      <p class="mono etiqueta entrada" style="--i:1"><span class="punto"></span>Rediseños conceptuales · no oficiales</p>
+      <h1 class="entrada" style="--i:2">Primero medimos. <span>Después rediseñamos.</span></h1>
+      <p class="bajada entrada" style="--i:3">Tomamos los sitios del Estado más usados, medimos dónde se traban y proponemos una portada que parte por lo que vienes a hacer.</p>
+      <div class="acciones entrada" style="--i:4"><a class="boton lleno" href="#conceptos">Ver los conceptos</a><a class="boton borde" href="#medicion">Ver la medición</a></div>
+      <p class="aviso entrada" style="--i:5">Son conceptos no oficiales. No tienen relación con las instituciones, no reciben datos y no reemplazan a los sitios reales.</p>
+    </div>
+    <figure class="panel entrada" style="--i:3" aria-labelledby="t-panel">
+      <figcaption id="t-panel" class="mono panel-cab"><span>Fonasa · portada</span><span>9 dic 2026</span></figcaption>
+      <div class="reloj"><div class="anillo"></div><p class="num"><b data-contar="8.4" data-dec="1" data-dur="2200">8,4</b><span>s</span></p><p class="mono sub">en mostrarse</p></div>
+      <div class="regla" aria-hidden="true"><i class="zona"></i><i class="marca-fonasa"></i><span class="mono r0">0 s</span><span class="mono r25">2,5 s</span><span class="mono r10">10 s</span></div>
+      <dl class="panel-datos mono"><div><dt>Peso</dt><dd class="num"><span data-contar="2.9" data-dec="1">2,9</span> MB</dd></div><div><dt>Puntaje</dt><dd class="num"><span data-contar="57">57</span>/100</dd></div><div><dt>Recomendado</dt><dd>≤ 2,5 s</dd></div></dl>
+    </figure>
+  </section>
+
+  <section class="shell seccion" id="medicion" aria-labelledby="t-med">
+    <div class="titulo-seccion revelar"><p class="mono etiqueta">01 · Medición</p><h2 id="t-med">Cuánto tarda cada portada en mostrarse</h2></div>
+    <div class="grafico revelar" role="img" aria-label="Fonasa 8,4 segundos; SII 5,0; DEMRE 1,8; ClaveÚnica 1,7; ChileAtiende 1,5; Registro Civil sin medir. Lo recomendado es 2,5 segundos o menos.">
+      <div class="linea-meta" style="--x:.25"><span class="mono">Recomendado ≤ 2,5 s</span></div>
+      <div class="barra mala" style="--v:.84"><span>Fonasa</span><i></i><b class="num mono"><em data-contar="8.4" data-dec="1">8,4</em> s</b></div>
+      <div class="barra mala" style="--v:.50"><span>SII</span><i></i><b class="num mono"><em data-contar="5.0" data-dec="1">5,0</em> s</b></div>
+      <div class="barra" style="--v:.18"><span>DEMRE</span><i></i><b class="num mono"><em data-contar="1.8" data-dec="1">1,8</em> s</b></div>
+      <div class="barra" style="--v:.17"><span>ClaveÚnica</span><i></i><b class="num mono"><em data-contar="1.7" data-dec="1">1,7</em> s</b></div>
+      <div class="barra" style="--v:.15"><span>ChileAtiende</span><i></i><b class="num mono"><em data-contar="1.5" data-dec="1">1,5</em> s</b></div>
+      <div class="barra vacia" style="--v:0"><span>Registro Civil</span><i></i><b class="mono">Sin medir</b></div>
+    </div>
+    <p class="nota revelar">Tiempo hasta mostrar el contenido principal, en una simulación de teléfono móvil. Medido el 9 de diciembre de 2026 con PageSpeed Insights; una medición por portada, los resultados pueden variar. El Registro Civil no mostró contenido durante la medición.</p>
+  </section>
+
+  <section class="shell seccion" id="conceptos" aria-labelledby="t-con">
+    <div class="titulo-seccion revelar"><p class="mono etiqueta">02 · Conceptos</p><h2 id="t-con">Lo medido hoy y lo que buscamos</h2></div>
+    <ul class="fichas">
+      <li class="ficha destacada revelar"><div class="f-cab"><h3>Fonasa</h3><span class="estado">Próximamente</span></div>
+        <p>Los trámites más buscados a la vista y un plan B claro cuando el sistema falla.</p>
+        <div class="comparar mono"><dl class="antes"><dt>Medido hoy</dt><dd>8,4 s</dd><dd>2,9 MB</dd><dd>Puntaje 57</dd></dl><dl class="meta"><dt>Meta del concepto</dt><dd>≤ 2,5 s</dd><dd>&lt; 1 MB</dd><dd>Sin movimiento</dd></dl></div>
+        <div class="f-prev">%%fonasa%%</div></li>
+      <li class="ficha revelar" style="--i:1"><div class="f-cab"><h3>SII</h3><span class="estado">Próximamente</span></div>
+        <p>Portada por tareas que no se mueve al cargar y guías en la página.</p>
+        <div class="comparar mono"><dl class="antes"><dt>Medido hoy</dt><dd>5,0 s</dd><dd>Se mueve 0,43</dd></dl><dl class="meta"><dt>Meta</dt><dd>≤ 2,5 s</dd><dd>&lt; 0,1</dd></dl></div>
+        <div class="f-prev">%%sii%%</div></li>
+      <li class="ficha revelar" style="--i:2"><div class="f-cab"><h3>DEMRE</h3><span class="estado">Próximamente</span></div>
+        <p>Página mínima para días de alta demanda y avisos que dicen qué hacer.</p>
+        <div class="comparar mono"><dl class="antes"><dt>Medido hoy</dt><dd>1,8 s</dd><dd>Puntaje 95</dd></dl><dl class="meta"><dt>Foco</dt><dd>Aguantar</dd><dd>a todos</dd></dl></div>
+        <div class="f-prev">%%demre%%</div></li>
+      <li class="ficha revelar" style="--i:1"><div class="f-cab"><h3>ClaveÚnica</h3><span class="estado">Próximamente</span></div>
+        <p>Recuperar la clave con preguntas simples y errores que explican qué pasó.</p>
+        <div class="comparar mono"><dl class="antes"><dt>Medido hoy</dt><dd>1,7 s</dd><dd>1,8 MB</dd></dl><dl class="meta"><dt>Foco</dt><dd>Recuperar</dd><dd>la clave</dd></dl></div>
+        <div class="f-prev">%%claveunica%%</div></li>
+      <li class="ficha revelar" style="--i:2"><div class="f-cab"><h3>Registro Civil</h3><span class="estado">Próximamente</span></div>
+        <p>El precio o "gratis" a la vista y un comprobante que no se pierde.</p>
+        <div class="comparar mono"><dl class="antes"><dt>Medido hoy</dt><dd>Sin medir</dd></dl><dl class="meta"><dt>Foco</dt><dd>Comprobante</dd></dl></div>
+        <div class="f-prev">%%registro-civil%%</div></li>
+    </ul>
+  </section>
+
+  <section class="shell seccion" aria-labelledby="t-como">
+    <div class="titulo-seccion revelar"><p class="mono etiqueta">03 · Cómo trabajamos</p><h2 id="t-como">La lista que revisa cada concepto</h2></div>
+    <ul class="lista">
+      <li class="revelar" style="--i:0"><b>✓</b><div><h3>Primero lo que vienes a hacer</h3><p>Los trámites más buscados, a la vista desde la portada.</p></div></li>
+      <li class="revelar" style="--i:1"><b>✓</b><div><h3>Decir qué pasa y qué hacer</h3><p>Cada error y cada caída trae un plan B.</p></div></li>
+      <li class="revelar" style="--i:2"><b>✓</b><div><h3>Liviano</h3><p>Menos de 1 MB y nada que se mueva mientras carga.</p></div></li>
+      <li class="revelar" style="--i:3"><b>✓</b><div><h3>Lenguaje de persona</h3><p>Sin palabras de oficina; lo técnico, explicado al lado.</p></div></li>
+    </ul>
+  </section>
+
+  <section class="shell seccion" id="binker">
+    <div class="consola revelar">
+      <div class="consola-cab mono"><i></i><i></i><i></i><span>binker.dicarch.com</span></div>
+      <div class="consola-cuerpo">
+        <p class="mono linea-c"><span>›</span> ¿Tu tienda online también tarda en cargar?</p>
+        <p class="mono linea-c tenue">Mídela gratis. En 30 segundos sabes qué arreglar primero, en palabras simples.</p>
+        <a class="boton lleno" href="#">Medir mi tienda gratis</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="pie"><div class="shell"><p>Rediseños conceptuales hechos por <a href="#">Dicarch</a>. Son conceptos no oficiales: no tienen relación con las instituciones, no reciben datos y no reemplazan a los sitios reales.</p><p class="mono">© 2026 Dicarch</p></div></footer>

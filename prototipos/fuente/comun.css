@@ -1,0 +1,103 @@
+/* ===== Común a los tres prototipos ===== */
+:root{
+  --void:#05060b;--deep:#0b0e1a;--surface:rgb(16 19 32 / .72);
+  --cyan:#6fe3ff;--rose:#ff5fa8;--violet:#8b6bff;--star:#fff;--muted:#7a8199;
+  --ink:color-mix(in oklab,var(--muted) 70%,var(--star));
+  --borde:color-mix(in oklab,var(--star) 12%,transparent);
+  --borde-vivo:color-mix(in oklab,var(--cyan) 38%,transparent);
+  --font-display:"Chillax",ui-rounded,system-ui,sans-serif;
+  --font-body:"Satoshi",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --r:12px;--page:1240px;--gutter:clamp(16px,4vw,56px);
+  --out-quint:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;background:var(--void);color:var(--ink);font-family:var(--font-body);font-size:clamp(1rem,.96rem + .2vw,1.0625rem);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;color:var(--star);letter-spacing:-.015em;line-height:1.1;text-wrap:balance}
+a{color:var(--cyan);text-underline-offset:.18em}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:3px}
+.shell{width:100%;max-width:var(--page);margin-inline:auto;padding-inline:var(--gutter)}
+.mono{font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.01em}
+.num{font-variant-numeric:tabular-nums}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Etiqueta del prototipo (no va en la versión final) */
+.proto{position:fixed;right:12px;bottom:12px;z-index:50;background:var(--rose);color:var(--void);font:500 12px/1 var(--font-mono);padding:8px 10px;border-radius:999px}
+
+/* --- encabezado --- */
+.tope{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
+.marca{font-family:var(--font-display);font-weight:500;font-size:1.0625rem;color:var(--star);text-decoration:none}
+.marca span{color:var(--cyan)}
+.nav{display:flex;gap:clamp(12px,2.4vw,28px);font-size:.9375rem}
+.nav a{color:var(--ink);text-decoration:none}
+.nav a:hover{color:var(--star)}
+@media (width<40rem){.nav a:not(:last-child){display:none}}
+
+.boton{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:400;text-decoration:none;transition:background .15s,border-color .15s,transform .15s var(--out-quint)}
+.boton:hover{transform:translateY(-1px)}
+.boton.lleno{background:var(--cyan);color:var(--void)}
+.boton.borde{border:1px solid var(--borde-vivo);color:var(--star)}
+
+.aviso{border:1px solid var(--borde);border-inline-start:3px solid var(--rose);background:var(--surface);border-radius:var(--r);padding:14px 18px;color:var(--star);font-size:.9375rem}
+.nota{font-size:.8125rem;color:var(--ink)}
+.estado{display:inline-block;padding:2px 10px;border:1px solid var(--borde);border-radius:999px;font:400 .75rem/1.6 var(--font-mono);color:var(--ink)}
+
+.pie{border-top:1px solid var(--borde);padding-block:40px;margin-top:96px;font-size:.875rem}
+.pie .shell{display:grid;gap:10px}
+.pie a{color:var(--star)}
+
+/* ===== Vistas previas dibujadas (solo CSS, decorativas) =====
+   Todo en em: la letra sale del ancho del contenedor (cqi), así la vista
+   previa se ve completa en cualquier tamaño. */
+.tel,.t-prev,.f-prev{container-type:inline-size}
+.mini{position:relative;aspect-ratio:4/5;width:100%;border-radius:1.8em;padding:1em;background:linear-gradient(180deg,#10142a,#090b16);border:1px solid var(--borde);box-shadow:0 2em 6em rgb(0 0 0 / .45),inset 0 1px 0 rgb(255 255 255 / .06);overflow:hidden;font-size:4.6cqi;line-height:1.3;color:var(--ink)}
+.mini::before{content:"";display:block;width:34%;height:0.5em;margin:0 auto 0.9em;border-radius:0.9em;background:rgb(255 255 255 / .12)}
+.mini .m-sello{font:400 0.8em/1 var(--font-mono);color:var(--rose);letter-spacing:.06em;text-transform:uppercase;margin-bottom:0.7em}
+.mini .m-t{font-family:var(--font-display);color:var(--star);font-size:1.25em;margin-bottom:0.7em}
+.mini .m-alerta{border-radius:0.8em;padding:0.6em 0.8em;margin-bottom:0.8em;background:color-mix(in oklab,var(--rose) 16%,transparent);border:1px solid color-mix(in oklab,var(--rose) 40%,transparent);color:var(--star)}
+.mini .m-ok{border-radius:0.8em;padding:0.6em 0.8em;margin-bottom:0.8em;background:color-mix(in oklab,var(--cyan) 12%,transparent);border:1px solid color-mix(in oklab,var(--cyan) 35%,transparent);color:var(--star)}
+.mini .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.6em}
+.mini .m-grid span{display:grid;align-content:end;min-height:4.4em;padding:0.7em;border-radius:0.9em;background:rgb(255 255 255 / .05);border:1px solid var(--borde);color:var(--star)}
+.mini .m-grid span::before{content:"";width:1.4em;height:1.4em;border-radius:0.5em;background:var(--cyan);opacity:.75;margin-bottom:0.6em}
+.mini .m-lista span{display:flex;justify-content:space-between;padding:0.7em 0.8em;margin-bottom:0.5em;border-radius:0.8em;background:rgb(255 255 255 / .05);border:1px solid var(--borde);color:var(--star)}
+.mini .m-lista span::after{content:"→";color:var(--cyan)}
+.mini .m-paso{display:flex;gap:0.6em;align-items:center;margin-bottom:0.5em}
+.mini .m-paso b{display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--cyan);color:var(--void);font-weight:400;font-size:0.85em;flex:none}
+.mini .m-chips{display:flex;gap:0.6em;margin:0.6em 0 0.8em}
+.mini .m-chips span{flex:1;text-align:center;padding:0.6em;border-radius:99.9em;border:1px solid var(--borde-vivo);color:var(--star)}
+.mini .m-barra{height:0.6em;border-radius:0.9em;background:rgb(255 255 255 / .08);overflow:hidden;margin:0.6em 0 0.4em}
+.mini .m-barra i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--cyan),var(--rose))}
+.mini .m-fila{display:flex;justify-content:space-between;padding:0.6em 0;border-bottom:1px dashed var(--borde)}
+.mini .m-fila b{font-weight:400;color:var(--cyan)}
+.mini .m-recibo{margin-top:0.8em;padding:0.7em 0.8em;border-radius:0.8em;border:1px dashed var(--borde-vivo);font-family:var(--font-mono);font-size:0.85em;color:var(--star)}
+
+/* ===== Animaciones ===== */
+@keyframes subir{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes flotar{50%{transform:translateY(-10px)}}
+@keyframes deriva{0%{transform:translate3d(-3%,-2%,0) scale(1)}100%{transform:translate3d(3%,2%,0) scale(1.08)}}
+@keyframes titilar{50%{opacity:.35}}
+.entrada{animation:subir .9s var(--out-quint) both;animation-delay:calc(var(--i,0) * 90ms)}
+.js .revelar{opacity:0;transform:translateY(24px);transition:opacity .8s var(--out-quint),transform .8s var(--out-quint);transition-delay:calc(var(--i,0) * 80ms)}
+.js .revelar.visible{opacity:1;transform:none}
+
+/* Fondo vivo: capa fija, solo transform (no repinta ni mueve nada). */
+.fondo{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--void)}
+.fondo::before{content:"";position:absolute;inset:-20%;background:
+  radial-gradient(40% 32% at 22% 18%,color-mix(in oklab,var(--cyan) 16%,transparent),transparent 70%),
+  radial-gradient(36% 30% at 78% 34%,color-mix(in oklab,var(--violet) 18%,transparent),transparent 68%),
+  radial-gradient(40% 30% at 58% 82%,color-mix(in oklab,var(--rose) 12%,transparent),transparent 66%);
+  animation:deriva 38s ease-in-out infinite alternate;will-change:transform}
+.fondo::after{content:"";position:absolute;inset:0;opacity:.7;animation:titilar 6s ease-in-out infinite;background-image:
+  radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 68% 12%,#fff,transparent),
+  radial-gradient(1.5px 1.5px at 84% 58%,#fff,transparent),radial-gradient(1px 1px at 32% 74%,#fff,transparent),
+  radial-gradient(1px 1px at 52% 38%,#fff,transparent),radial-gradient(1.5px 1.5px at 22% 92%,#fff,transparent),
+  radial-gradient(1px 1px at 92% 86%,#fff,transparent),radial-gradient(1px 1px at 6% 52%,#fff,transparent);
+  background-size:520px 520px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .revelar{opacity:1;transform:none}
+}
