@@ -1,0 +1,12 @@
+---
+// Concepto Fonasa: inicio de trámites para empleadores y prestadores.
+// (Personas está en /fonasa/tramites.)
+import InicioPerfil from '../../../components/fonasa/InicioPerfil.astro';
+import type { Perfil } from '../../../data/fonasa-tramites';
+
+export function getStaticPaths() {
+  return (['empleadores', 'prestadores'] as const).map((perfil) => ({ params: { perfil } }));
+}
+const perfil = Astro.params.perfil as Perfil;
+---
+<InicioPerfil perfil={perfil} />

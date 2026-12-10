@@ -1,0 +1,34 @@
+---
+// Concepto Fonasa: los trámites de un tema ("Voy al médico", "Deudas y multas"…).
+import MarcoTramites from '../../../../components/fonasa/MarcoTramites.astro';
+import FilaTramite from '../../../../components/fonasa/FilaTramite.astro';
+import { PERFILES, TEMAS, T, url, type Perfil } from '../../../../data/fonasa-tramites';
+
+export function getStaticPaths() {
+  return PERFILES.flatMap((p) => TEMAS[p.id].map((tema) => ({ params: { perfil: p.id, tema: tema.id } })));
+}
+const perfil = Astro.params.perfil as Perfil;
+const p = PERFILES.find((x) => x.id === perfil)!;
+const tema = TEMAS[perfil].find((x) => x.id === Astro.params.tema)!;
+const lista = T.filter((t) => t.perfil === perfil && t.tema === tema.id);
+const otros = TEMAS[perfil].filter((x) => x.id !== tema.id);
+---
+<MarcoTramites
+  titulo={tema.titulo}
+  description={`Concepto no oficial de Dicarch: trámites de Fonasa sobre "${tema.titulo}", con nombres simples.`}
+  perfil={perfil}
+  volver={{ href: url.perfil(perfil), t: 'Volver a todos los temas' }}
+>
+  <div class="tr-titulo entrada" style="--i:1">
+    <p class="tr-tag">{p.titulo}</p>
+    <h1>{tema.titulo}</h1>
+    <p>{lista.length} trámites. Toca uno para ver qué necesitas y cómo hacerlo.</p>
+  </div>
+
+  <ul class="tr-filas">{lista.map((t, i) => <FilaTramite t={t} i={i} />)}</ul>
+
+  <h2 class="tr-sub revelar">¿No está aquí? Mira otro tema</h2>
+  <ul class="tr-chips revelar">
+    {otros.map((x) => <li><a href={url.tema(perfil, x.id)}>{x.titulo}</a></li>)}
+  </ul>
+</MarcoTramites>

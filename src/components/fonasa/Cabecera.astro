@@ -1,10 +1,32 @@
 ---
 // Barra superior y cabecera del concepto Fonasa, como en fonasa.cl pero más
 // limpias. Sin logo oficial (regla 3): el nombre va en texto. Incluye el botón
-// de modo claro/oscuro; el modo guardado se aplica en <head> (Concepto.astro).
+// de modo claro/oscuro y el tamaño de letra (A, A+, A++); lo guardado se
+// aplica en <head> (Concepto.astro) para que nada salte al cargar.
+import type { Perfil } from '../../data/fonasa-tramites';
+import { url } from '../../data/fonasa-tramites';
+
+interface Props {
+  perfil?: Perfil;
+}
+const { perfil = 'personas' } = Astro.props;
+const perfiles: { id: Perfil; t: string }[] = [
+  { id: 'personas', t: 'Personas' },
+  { id: 'empleadores', t: 'Empleadores' },
+  { id: 'prestadores', t: 'Prestadores' },
+];
 ---
 <div class="fx-util">
-  <div class="shell"><span class="activo">Personas</span><span>Empleadores</span><span>Prestadores</span></div>
+  <div class="shell">
+    <nav aria-label="Trámites por tipo de persona">
+      {perfiles.map((p) => <a href={url.perfil(p.id)} class:list={{ activo: p.id === perfil }}>{p.t}</a>)}
+    </nav>
+    <div class="fx-letra" role="group" aria-label="Tamaño de la letra">
+      <button type="button" data-letra="0" aria-pressed="true" aria-label="Letra normal">A</button>
+      <button type="button" data-letra="1" aria-pressed="false" aria-label="Letra grande">A+</button>
+      <button type="button" data-letra="2" aria-pressed="false" aria-label="Letra muy grande">A++</button>
+    </div>
+  </div>
 </div>
 
 <div class="fx-cab">
@@ -23,6 +45,7 @@
 <script is:inline>
   (() => {
     const raiz = document.documentElement;
+    const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
     const tema = document.querySelector('.fx-tema');
     const oscuro = () => (raiz.dataset.tema || (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro')) === 'oscuro';
     const rotular = () => tema.setAttribute('aria-label', oscuro() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
@@ -30,8 +53,17 @@
     tema.addEventListener('click', () => {
       const nuevo = oscuro() ? 'claro' : 'oscuro';
       raiz.dataset.tema = nuevo;
-      try { localStorage.setItem('tema', nuevo); } catch {}
+      guardar('tema', nuevo);
       rotular();
     });
+    const botones = document.querySelectorAll('[data-letra]');
+    const marcar = (v) => botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.letra === v)));
+    marcar(raiz.dataset.letra || '0');
+    botones.forEach((b) => b.addEventListener('click', () => {
+      const v = b.dataset.letra;
+      if (v === '0') delete raiz.dataset.letra; else raiz.dataset.letra = v;
+      guardar('letra', v);
+      marcar(v);
+    }));
   })();
 </script>
