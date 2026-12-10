@@ -1,0 +1,42 @@
+---
+// Marco de las páginas de trámites del concepto Fonasa. Pensado para que un
+// adulto mayor no se pierda: letra más grande, un "Volver" claro arriba,
+// botones de 48 px o más, nada escondido y el teléfono siempre a la vista.
+import Concepto from '../../layouts/Concepto.astro';
+import Cabecera from './Cabecera.astro';
+import Icono from './Icono.astro';
+import type { Perfil } from '../../data/fonasa-tramites';
+import '../../styles/fonasa.css';
+import '../../styles/fonasa-tramites.css';
+
+interface Props {
+  titulo: string;
+  description: string;
+  perfil?: Perfil;
+  volver?: { href: string; t: string };
+}
+const { titulo, description, perfil, volver } = Astro.props;
+---
+<Concepto slug="fonasa" titulo={titulo} description={description}>
+  <div class="fx fx-tr">
+    <Cabecera perfil={perfil} />
+    <div class="fx-vivo tr-fondo">
+      <div class="shell tr-cuerpo">
+        {
+          volver && (
+            <p class="tr-volver entrada" style="--i:0">
+              <a href={volver.href}><Icono n="volver" />{volver.t}</a>
+            </p>
+          )
+        }
+        <slot />
+      </div>
+    </div>
+    <aside class="tr-ayuda" aria-label="Ayuda por teléfono">
+      <div class="shell">
+        <span>¿Necesitas ayuda?</span>
+        <a href="tel:6003603000"><Icono n="telefono" />Llama al 600 360 3000</a>
+      </div>
+    </aside>
+  </div>
+</Concepto>

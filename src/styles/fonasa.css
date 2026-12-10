@@ -41,15 +41,28 @@ html[data-tema='oscuro']{
 html{scroll-padding-top:64px}
 body.concepto{transition:background-color .25s,color .25s}
 
-.fx{display:grid}
+.fx{display:grid;grid-template-columns:minmax(0,1fr)}
 .fx :is(h1,h2,h3){line-height:1.2}
 
 /* barra superior y cabecera: como en fonasa.cl, pero más limpias */
 .fx-util{background:var(--fx-util);font-size:.8125rem;color:var(--fx-suave)}
-.fx-util .shell{display:flex;gap:20px;padding-block:6px}
-.fx-util .activo{color:var(--fx-primario);font-weight:600}
+.fx-util .shell{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;padding-block:2px}
+.fx-util nav{display:flex;flex-wrap:wrap;gap:0 18px}
+.fx .fx-util nav a{display:inline-flex;align-items:center;min-height:36px;color:var(--fx-suave);text-decoration:none}
+.fx .fx-util nav a:hover{color:var(--fx-titulo);text-decoration:underline}
+.fx .fx-util nav a.activo{color:var(--fx-primario);font-weight:600}
+/* tamaño de letra: todo el concepto está en rem, así que crece parejo */
+html[data-letra='1']{font-size:118.75%}
+html[data-letra='2']{font-size:137.5%}
+.fx-letra{display:none;align-items:center;gap:2px}
+.js .fx-letra{display:flex}
+.fx-letra::before{content:"Letra";margin-right:6px}
+.fx-letra button{min-width:40px;min-height:36px;padding:0 6px;border:1px solid transparent;border-radius:8px;background:none;color:var(--fx-texto);font:inherit;font-weight:700;cursor:pointer}
+.fx-letra [data-letra='1']{font-size:1.0625rem}.fx-letra [data-letra='2']{font-size:1.25rem}
+.fx-letra button:hover{border-color:var(--fx-borde)}
+.fx-letra button[aria-pressed='true']{background:var(--fx-primario);color:var(--fx-sobre-primario)}
 .fx-cab{background:var(--fx-superficie);border-bottom:1px solid var(--fx-borde)}
-.fx-cab .shell{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.fx-cab .shell{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
 .fx-cab .fx-marca{text-decoration:none;white-space:nowrap;font-size:1.625rem;font-weight:700;color:var(--fx-primario);letter-spacing:-.02em}
 .fx-cab .fx-marca span{font-size:.6875rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--fx-alerta);border:1px solid currentColor;border-radius:999px;padding:2px 8px;vertical-align:middle;margin-left:8px}
 .fx-cab-acciones{display:flex;gap:10px;align-items:center}
@@ -78,7 +91,7 @@ html[data-tema='oscuro'] .fx-tema .luna{display:none}
 .fx-estado strong{font-weight:600;color:var(--fx-titulo)}
 .punto{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--fx-primario);margin-right:.5em;box-shadow:0 0 0 4px color-mix(in oklab,var(--fx-primario) 22%,transparent)}
 .fx-demo{font-size:.6875rem;color:var(--fx-suave);text-transform:uppercase;letter-spacing:.06em}
-.fx-caja{display:grid;gap:12px;align-content:start;padding:clamp(18px,2.6vw,26px);border-radius:16px;background:var(--fx-superficie);border:1px solid var(--fx-borde);box-shadow:var(--fx-sombra);scroll-margin-top:60px}
+.fx-caja{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;padding:clamp(18px,2.6vw,26px);border-radius:16px;background:var(--fx-superficie);border:1px solid var(--fx-borde);box-shadow:var(--fx-sombra);scroll-margin-top:60px}
 .fx-caja h2{font-size:1.375rem}
 .fx-tag{font-size:.75rem;font-weight:600;color:var(--fx-primario);text-transform:uppercase;letter-spacing:.06em}
 .fx-tag.libre{color:var(--fx-alerta)}
@@ -87,7 +100,7 @@ html[data-tema='oscuro'] .fx-tema .luna{display:none}
 .fx-pasos li{counter-increment:paso;display:flex;gap:10px}
 .fx-pasos li::before{content:counter(paso);flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--fx-primario-tenue);color:var(--fx-primario);font-size:.8125rem;font-weight:600}
 .boton-falso{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:color-mix(in oklab,var(--fx-primario) 55%,var(--fx-superficie));color:var(--fx-sobre-primario);font:inherit;font-weight:500;cursor:not-allowed}
-@media (width<40rem){.fx-cab .fx-marca{font-size:1.375rem}.fx-cab .fx-marca span{margin-left:6px;padding:1px 6px}.fx-cab-acciones{gap:8px}}
+@media (width<40rem){.fx-cab .shell{gap:8px}.fx-mi{padding-inline:12px}.fx-cab .fx-marca{font-size:1.375rem}.fx-cab .fx-marca span{margin-left:6px;padding:1px 6px}.fx-cab-acciones{gap:8px}}
 
 /* ===== Toques modernos (como la portada de conceptos) =====
    Solo transform y opacidad: nada se mueve de lugar (CLS 0). Con "reducir

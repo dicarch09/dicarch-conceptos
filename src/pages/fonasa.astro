@@ -77,6 +77,10 @@ const tareas = [
             <input id="buscar" type="search" placeholder="¿Otra cosa? Escribe lo que buscas" disabled />
             <span>Demostración: el buscador no funciona en la maqueta.</span>
           </div>
+          <p class="fx-todos">
+            <a href="/fonasa/tramites">Ver todos los trámites, por tema <span aria-hidden="true">→</span></a>
+            <a href="/fonasa/asistente">No sé qué trámite necesito <span aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </section>
@@ -268,8 +272,11 @@ const tareas = [
   .fx-buscar input{width:100%;min-height:48px;padding:10px 16px;border-radius:10px;border:0;background:var(--fx-tarjeta);opacity:.92;color:var(--fx-texto);font:inherit}
   .fx-buscar input::placeholder{color:var(--fx-suave)}
   .fx-buscar span{font-size:.8125rem;opacity:.9}
+  .fx-todos{display:flex;flex-wrap:wrap;gap:4px 24px}
+  .fx-panel .fx-todos a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--fx-sobre-panel);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+  .fx-panel .fx-todos a:hover{text-decoration-thickness:2px}
 
-  .fx-cuerpo{display:grid;gap:20px;padding-block:20px 64px}
+  .fx-cuerpo{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-block:20px 64px}
   .fx-planb{display:grid;gap:14px;padding:clamp(18px,2.6vw,26px);border-radius:16px;background:var(--fx-superficie);border:1px solid var(--fx-borde);border-inline-start:5px solid var(--fx-alerta);box-shadow:var(--fx-sombra);transition:box-shadow .3s}
   .fx[data-estado='caido'] .fx-planb{box-shadow:0 0 0 4px color-mix(in oklab,var(--fx-alerta) 25%,transparent),var(--fx-sombra)}
   .fx-planb h2{font-size:1.375rem}
@@ -278,7 +285,7 @@ const tareas = [
   .fx-planb li strong{font-weight:600;color:var(--fx-titulo)}
   .fx-planb b{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--fx-alerta);color:var(--fx-superficie);font-size:.875rem}
 
-  .fx-detalle{display:grid;gap:20px;grid-template-columns:1fr}
+  .fx-detalle{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
   @media (width>=52rem){.fx-detalle{grid-template-columns:1fr 1fr}}
   .fx-accion{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:4px}
 
@@ -291,7 +298,7 @@ const tareas = [
 
   .fx-campo{display:grid;gap:6px}
   .fx-campo label{font-weight:500;color:var(--fx-titulo)}
-  .fx-campo input{min-height:44px;padding:10px 14px;border-radius:10px;border:1px dashed var(--fx-borde);background:var(--fx-superficie-2);color:var(--fx-texto);font:inherit}
+  .fx-campo input{width:100%;min-width:0;min-height:44px;padding:10px 14px;border-radius:10px;border:1px dashed var(--fx-borde);background:var(--fx-superficie-2);color:var(--fx-texto);font:inherit}
   .fx-sucursal{display:grid;gap:2px;padding:14px 16px;border-radius:12px;border:1px solid var(--fx-borde);background:var(--fx-superficie-2)}
   .fx-sucursal .t{font-weight:600;color:var(--fx-titulo);font-size:1.0625rem}
   .fx-sucursal .abierta{color:var(--fx-primario);font-weight:600;font-size:.875rem;margin-top:4px}

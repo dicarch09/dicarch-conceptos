@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Prototipo B · Paso a paso · Trámites Fonasa · Dicarch</title>
+<style>/* Concepto Fonasa: identidad inspirada en fonasa.cl (regla 3). Verde azulado
+   de la misma familia, no el exacto; letra Roboto del sistema (sin descargas).
+   Modo claro y oscuro. Lo usan /fonasa y /fonasa/bono. */
+/* --- colores: familia del verde azulado de Fonasa, no el exacto --- */
+html{
+  --fx-font:Roboto,system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --fx-esquema:light;
+  --fx-fondo:#f5f8f7;--fx-superficie:#fff;--fx-superficie-2:#eef4f3;
+  --fx-texto:#1f2a2c;--fx-titulo:#14211f;--fx-suave:#4f5d62;--fx-borde:#d5e0df;
+  --fx-primario:#1b6b78;--fx-sobre-primario:#fff;--fx-primario-tenue:#e3f0f0;
+  --fx-panel:#1d6672;--fx-panel-2:#2a7d88;--fx-tarjeta:#fff;--fx-sobre-panel:#fff;
+  --fx-enlace:#14606c;--fx-foco:#0d4f59;
+  --fx-alerta:#b3343f;--fx-alerta-tenue:#fbeced;
+  --fx-sombra:0 1px 2px rgb(20 40 44 / .06),0 8px 24px rgb(20 40 44 / .08);
+  --fx-util:#eef2f1;
+}
+@media (prefers-color-scheme:dark){
+  html:not([data-tema='claro']){
+    --fx-esquema:dark;
+    --fx-fondo:#0d1719;--fx-superficie:#142226;--fx-superficie-2:#182a2e;
+    --fx-texto:#dbe7e6;--fx-titulo:#f1f7f6;--fx-suave:#a2b4b5;--fx-borde:#26393d;
+    --fx-primario:#5ec2cd;--fx-sobre-primario:#06262b;--fx-primario-tenue:#173a40;
+    --fx-panel:#123f46;--fx-panel-2:#185159;--fx-tarjeta:#16272b;--fx-sobre-panel:#f1f7f6;
+    --fx-enlace:#7ad3dc;--fx-foco:#9be6ee;
+    --fx-alerta:#ff8f96;--fx-alerta-tenue:#3a1d21;
+    --fx-sombra:0 1px 2px rgb(0 0 0 / .3),0 10px 30px rgb(0 0 0 / .35);
+    --fx-util:#0a1214;
+  }
+}
+html[data-tema='oscuro']{
+  --fx-esquema:dark;
+  --fx-fondo:#0d1719;--fx-superficie:#142226;--fx-superficie-2:#182a2e;
+  --fx-texto:#dbe7e6;--fx-titulo:#f1f7f6;--fx-suave:#a2b4b5;--fx-borde:#26393d;
+  --fx-primario:#5ec2cd;--fx-sobre-primario:#06262b;--fx-primario-tenue:#173a40;
+  --fx-panel:#123f46;--fx-panel-2:#185159;--fx-tarjeta:#16272b;--fx-sobre-panel:#f1f7f6;
+  --fx-enlace:#7ad3dc;--fx-foco:#9be6ee;
+  --fx-alerta:#ff8f96;--fx-alerta-tenue:#3a1d21;
+  --fx-sombra:0 1px 2px rgb(0 0 0 / .3),0 10px 30px rgb(0 0 0 / .35);
+  --fx-util:#0a1214;
+}
+/* Prototipos de trámites de Fonasa. Los colores (--fx-*) se copian de
+   src/styles/fonasa.css al armar. Pensado para adultos mayores: letra grande,
+   botones de 48 px o más, siempre ícono + texto, nada escondido. */
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:112.5%;-webkit-text-size-adjust:100%}
+html[data-letra='1']{font-size:125%}
+html[data-letra='2']{font-size:143.75%}
+body{margin:0;background:var(--fx-fondo);color:var(--fx-texto);font-family:var(--fx-font);line-height:1.55;color-scheme:var(--fx-esquema)}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{color:var(--fx-titulo);line-height:1.2;letter-spacing:-.01em}
+a{color:var(--fx-enlace)}
+:focus-visible{outline:3px solid var(--fx-foco);outline-offset:3px;border-radius:6px}
+.shell{width:100%;max-width:60rem;margin-inline:auto;padding-inline:clamp(14px,4vw,32px)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.franja{background:#0b0e1a;color:#fff;font-size:.8rem;border-bottom:2px solid #ff5fa8}
+.franja .shell{padding-block:6px}
+.franja strong{color:#ff5fa8;font-weight:400}
+
+.cab{background:var(--fx-superficie);border-bottom:1px solid var(--fx-borde);position:sticky;top:0;z-index:5}
+.cab .shell{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-block:10px}
+.marca{display:inline-flex;align-items:center;min-height:44px;font-size:1.35rem;font-weight:700;color:var(--fx-primario);text-decoration:none;letter-spacing:-.02em}
+.marca span{font-size:.6rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--fx-alerta);border:1px solid currentColor;border-radius:999px;padding:1px 7px;vertical-align:middle;margin-left:6px}
+.herr{display:flex;align-items:center;gap:6px}
+.letra{display:flex;border:1px solid var(--fx-borde);border-radius:10px;overflow:hidden}
+.letra button{min-width:44px;min-height:44px;border:0;background:var(--fx-superficie);color:var(--fx-texto);font:inherit;font-weight:700;cursor:pointer}
+.letra button+button{border-left:1px solid var(--fx-borde)}
+.letra button[aria-pressed='true']{background:var(--fx-primario);color:var(--fx-sobre-primario)}
+.letra .a1{font-size:.85rem}.letra .a2{font-size:1rem}.letra .a3{font-size:1.15rem}
+.tema{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--fx-borde);border-radius:10px;background:var(--fx-superficie);color:var(--fx-texto);cursor:pointer}
+.tema .ico{width:22px;height:22px}
+.fono{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--fx-titulo);text-decoration:none;font-size:.9rem}
+
+.ico{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{padding-block:20px 60px}
+#vista.entra{animation:entra .35s cubic-bezier(.22,1,.36,1) both}
+@keyframes entra{from{opacity:.01;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.titulo{display:grid;gap:6px;margin-bottom:18px}
+.titulo h1{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.2rem)}
+.titulo p{color:var(--fx-suave)}
+.miga a{display:inline-flex;align-items:center;gap:4px;min-height:48px;font-weight:600;text-decoration:none}
+.miga .ico{width:24px;height:24px}
+.tag{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fx-primario)}
+.sigla{font-weight:400;color:var(--fx-suave)}
+
+/* tarjetas grandes (perfil, tema, respuesta) */
+.grandes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.grande{display:flex;align-items:center;gap:14px;min-height:76px;padding:16px 18px;border-radius:14px;border:2px solid var(--fx-borde);background:var(--fx-superficie);color:var(--fx-texto);text-decoration:none;font:inherit;text-align:left;cursor:pointer;box-shadow:var(--fx-sombra);transition:border-color .2s,transform .25s}
+.grande:hover{border-color:var(--fx-primario);transform:translateY(-2px)}
+.grande .ico{width:44px;height:44px;padding:9px;border-radius:12px;background:var(--fx-primario-tenue);color:var(--fx-primario)}
+.grande b{display:block;font-size:1.1rem;color:var(--fx-titulo)}
+.grande small{display:block;font-size:.9rem;color:var(--fx-suave)}
+.grande .flecha{margin-left:auto;width:24px;height:24px;color:var(--fx-primario)}
+.grande[aria-current='true']{border-color:var(--fx-primario);background:var(--fx-primario-tenue)}
+
+/* lista de trámites: una fila por trámite, entera clicable */
+.filas{display:grid;gap:10px}
+.fila{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;min-height:64px;padding:14px 16px;border-radius:12px;border:1px solid var(--fx-borde);background:var(--fx-superficie);text-decoration:none;color:var(--fx-texto)}
+.fila:hover{border-color:var(--fx-primario)}
+.fila-t{font-weight:700;font-size:1.05rem;color:var(--fx-titulo)}
+.fila-s{grid-column:1;font-size:.92rem;color:var(--fx-suave)}
+.fila .flecha{grid-column:2;grid-row:1/3;width:24px;height:24px;color:var(--fx-primario)}
+
+/* ficha */
+.ficha{display:grid;gap:18px;max-width:44rem}
+.ficha h1{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.2rem)}
+.oficial{font-size:.9rem;color:var(--fx-suave)}
+.ficha section{display:grid;gap:8px;padding:16px 18px;border-radius:14px;background:var(--fx-superficie);border:1px solid var(--fx-borde)}
+.ficha h2{font-size:1.15rem}
+.puntos{display:grid;gap:6px;padding-left:1.2em;list-style:disc}
+.pasos{display:grid;gap:10px;counter-reset:p}
+.pasos li{counter-increment:p;display:flex;gap:12px}
+.pasos li::before{content:counter(p);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--fx-primario);color:var(--fx-sobre-primario);font-weight:700}
+.canales{display:flex;flex-wrap:wrap;gap:10px}
+.canales li{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:var(--fx-primario-tenue);color:var(--fx-titulo);font-weight:600}
+.canales .ico{color:var(--fx-primario)}
+.canales .falta{background:var(--fx-superficie-2);color:var(--fx-suave);font-weight:400}
+.ejemplo,.aviso-proto{color:var(--fx-alerta);font-size:.92rem}
+.aviso-proto{padding:10px 14px;border-radius:10px;background:var(--fx-alerta-tenue);color:var(--fx-texto)}
+.accion{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.boton{min-height:52px;padding:12px 24px;border-radius:12px;border:0;background:var(--fx-primario);color:var(--fx-sobre-primario);font:inherit;font-weight:700;font-size:1.05rem}
+.boton[disabled]{opacity:.6;cursor:not-allowed}
+.nota{font-size:.9rem;color:var(--fx-suave)}
+.planb{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:14px;border-left:5px solid var(--fx-alerta);background:var(--fx-alerta-tenue)}
+.planb .ico{color:var(--fx-alerta)}
+
+.ayuda-fija{position:sticky;bottom:0;z-index:4;background:var(--fx-superficie);border-top:1px solid var(--fx-borde)}
+.ayuda-fija .shell{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-block:8px;font-size:.9rem}
+.ayuda-fija a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-decoration:none}
+.ayuda-fija .ico{width:22px;height:22px}
+.nota-proto{margin-top:28px;font-size:.85rem;color:var(--fx-suave)}
+h1[tabindex='-1']:focus{outline:none}
+.grande .flecha{padding:0;background:none;border-radius:0}
+@media (max-width:30rem){.ayuda-fija .shell{flex-wrap:nowrap;font-size:.85rem}}
+</style>
+</head>
+<body>
+<p class="franja"><span class="shell" style="display:block"><strong>Prototipo no oficial de Dicarch.</strong> No tiene relación con Fonasa. Prototipo B · Paso a paso.</span></p>
+<header class="cab"><div class="shell">
+  <a class="marca" href="#/">Fonasa <span>prototipo</span></a>
+  <div class="herr">
+    <div class="letra" role="group" aria-label="Tamaño de la letra">
+      <button type="button" class="a1" data-letra-btn="0" aria-label="Letra normal">A</button>
+      <button type="button" class="a2" data-letra-btn="1" aria-label="Letra grande">A+</button>
+      <button type="button" class="a3" data-letra-btn="2" aria-label="Letra muy grande">A++</button>
+    </div>
+    <button type="button" class="tema"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+  </div>
+</div></header>
+<script>// Trámites de fonasa.cl, tomados de las capturas que mandó el dueño el
+// 10 de diciembre de 2026 (pestañas Beneficiarios, Prestadores y Empleadores).
+// `nombre`: nombre simple propuesto. `oficial`: nombre en fonasa.cl.
+// `que`: resumen en una frase PARA EL PROTOTIPO (a confirmar con fonasa.cl).
+// `canales` y `acceso` solo están donde la captura los mostraba; si no, null.
+// `real: true`: la ficha usa el texto real de la captura (resumido).
+
+const PERFILES = [
+  { id: 'personas', titulo: 'Me atiendo en Fonasa', sub: 'Personas y sus familias', icono: 'persona' },
+  { id: 'prestadores', titulo: 'Atiendo pacientes', sub: 'Médicos, clínicas y centros', icono: 'estetoscopio' },
+  { id: 'empleadores', titulo: 'Tengo trabajadores', sub: 'Empleadores', icono: 'maletin' },
+];
+
+const TEMAS = {
+  personas: [
+    { id: 'medico', titulo: 'Voy al médico', sub: 'Bonos, precios y dónde atenderte', icono: 'bono' },
+    { id: 'papeles', titulo: 'Necesito un certificado', sub: 'Afiliación y cotizaciones', icono: 'doc' },
+    { id: 'familia', titulo: 'Mi afiliación y mi familia', sub: 'Afiliarme, cargas y cotizaciones', icono: 'familia' },
+    { id: 'ges', titulo: 'Enfermedad GES o licencia', sub: 'Garantías, deudas GES y licencias', icono: 'corazon' },
+    { id: 'plata', titulo: 'Devoluciones y préstamos', sub: 'Plata que te devuelven o que debes', icono: 'plata' },
+    { id: 'ayuda', titulo: 'Ayuda en persona', sub: 'Sucursales, visitas y reclamos', icono: 'pin' },
+  ],
+  prestadores: [
+    { id: 'pagos', titulo: 'Pagos que te hace Fonasa', sub: 'Cuenta, cartola y bonos', icono: 'plata' },
+    { id: 'convenio', titulo: 'Convenio con Fonasa', sub: 'Inscribirte, actualizar o renunciar', icono: 'doc' },
+    { id: 'certificados', titulo: 'Certificados', sub: 'Previsional y de honorarios', icono: 'doc' },
+    { id: 'ayuda', titulo: 'Ayuda', sub: 'Sucursales y reclamos', icono: 'pin' },
+  ],
+  empleadores: [
+    { id: 'cotizaciones', titulo: 'Cotizaciones de tus trabajadores', sub: 'Pagar, regularizar y aclarar', icono: 'plata' },
+    { id: 'deudas', titulo: 'Deudas y multas', sub: 'Boletín laboral, condonación y préstamos', icono: 'doc' },
+    { id: 'devoluciones', titulo: 'Devoluciones', sub: 'Cotizaciones pagadas de más', icono: 'bono' },
+    { id: 'ayuda', titulo: 'Ayuda', sub: 'Sucursales y reclamos', icono: 'pin' },
+  ],
+};
+
+const T = [
+  // --- Personas ---
+  { id: 'bono-mle', perfil: 'personas', tema: 'medico', top: true, nombre: 'Comprar un bono para el médico', sigla: 'MLE', oficial: 'Comprar bono consulta médica MLE (Modalidad Libre Elección)', que: 'Para atenderte con un médico o centro particular que tiene convenio con Fonasa.' },
+  { id: 'valor-bono', perfil: 'personas', tema: 'medico', nombre: '¿Cuánto me va a costar el bono?', sigla: 'MLE', oficial: 'Conoce el valor de tu bono en la MLE', que: 'Ves el precio antes de comprar, según el médico o centro.' },
+  { id: 'tipos-bono', perfil: 'personas', tema: 'medico', nombre: 'Tipos de bonos', oficial: 'Cotiza tu bono / Tipos de bonos', que: 'Qué bono sirve para cada atención.' },
+  { id: 'pad', perfil: 'personas', tema: 'medico', nombre: 'Cirugía o atención con precio fijo', sigla: 'Bono PAD', oficial: 'Compra tu Bono PAD (Pago Asociado a Diagnóstico)', que: 'Un solo precio, conocido antes, para ciertas cirugías y tratamientos.' },
+  { id: 'red', perfil: 'personas', tema: 'medico', nombre: 'Dónde me puedo atender', oficial: 'Red de prestadores', que: 'Médicos, clínicas y centros con convenio.' },
+
+  { id: 'cert-afiliacion', perfil: 'personas', tema: 'papeles', top: true, nombre: 'Certificado de afiliación', oficial: 'Certificado de afiliación a Fonasa', que: 'Papel que dice que estás en Fonasa.' },
+  { id: 'cert-cotizaciones', perfil: 'personas', tema: 'papeles', nombre: 'Certificado de cotizaciones', oficial: 'Emitir certificados de cotizaciones', que: 'Papel con las cotizaciones de salud pagadas a tu nombre.' },
+  { id: 'cert-rut-provisorio', perfil: 'personas', tema: 'papeles', nombre: 'Certificado si tienes RUT provisorio', oficial: 'Emitir certificados para RUT provisorio', que: 'Certificados para personas que aún no tienen RUT definitivo.' },
+
+  { id: 'afiliate', perfil: 'personas', tema: 'familia', real: true, nombre: 'Afiliarme a Fonasa', oficial: 'Afíliate a Fonasa', que: 'Pides entrar a Fonasa. También sirve para actualizar tus datos.', canales: ['linea', 'sucursal'], acceso: ['ClaveÚnica', 'RUT'],
+    quien: 'Trabajadores dependientes e independientes, personas jubiladas y personas sin recursos. Tus cargas legales (cónyuge, hijos u otras que cumplan los requisitos) también quedan cubiertas.',
+    necesitas: ['En línea: tu ClaveÚnica.', 'En una sucursal: tu cédula de identidad, o tu pasaporte si tienes RUT provisorio.'],
+    pasos: ['Entra a Mi Fonasa con tu ClaveÚnica, o ve a una sucursal.', 'Pide la afiliación.', 'Tú y tus cargas quedan con acceso a la red pública y privada en convenio.'] },
+  { id: 'cargas', perfil: 'personas', tema: 'familia', nombre: 'Agregar a mi familia (cargas)', oficial: 'Cargas afiliadas', que: 'Ver o sumar a tu cónyuge, hijos u otras cargas.' },
+  { id: 'pagar-cotiz-p', perfil: 'personas', tema: 'familia', nombre: 'Pagar mis cotizaciones', oficial: 'Pagar cotizaciones', que: 'Para quienes pagan su propia cotización de salud.' },
+  { id: 'mal-enteradas-p', perfil: 'personas', tema: 'familia', nombre: 'Revisar cotizaciones mal pagadas', sigla: 'mal enteradas', oficial: 'Cotizaciones mal enteradas en Fonasa', que: 'Cuando tus cotizaciones se pagaron mal.' },
+
+  { id: 'ges-estado', perfil: 'personas', tema: 'ges', nombre: '¿Cuándo me tienen que atender?', sigla: 'garantía GES', oficial: 'Consultar estado de garantía de oportunidad AUGE/GES', que: 'Revisa el plazo máximo de tu atención GES.' },
+  { id: 'ges-deuda', perfil: 'personas', tema: 'ges', nombre: 'Ver y pagar mi deuda GES', oficial: 'Consultar y pagar deuda GES', que: 'Lo que debes por atenciones GES y cómo pagarlo.' },
+  { id: 'ges-condonacion', perfil: 'personas', tema: 'ges', nombre: 'Pedir que me perdonen una deuda GES', sigla: 'condonación', oficial: 'Condonación de deuda de Atención Institucional GES', que: 'Solicitud para que se anule una deuda GES de la red pública.' },
+  { id: 'licencia', perfil: 'personas', tema: 'ges', top: true, nombre: '¿En qué va mi licencia médica?', oficial: 'Consultar estado de licencia médica', que: 'Revisa si tu licencia está en trámite, aprobada o rechazada.' },
+
+  { id: 'devolucion-bono', perfil: 'personas', tema: 'plata', nombre: 'Devolver un bono que no usé', oficial: 'Devolución de bono de atención de salud', que: 'Pides que te devuelvan la plata de un bono.' },
+  { id: 'protesis', perfil: 'personas', tema: 'plata', nombre: 'Reembolso de prótesis y órtesis', oficial: 'Reembolso de Prótesis y Órtesis', que: 'Te devuelven parte de lo que pagaste por una prótesis u órtesis.' },
+  { id: 'prestamos-p', perfil: 'personas', tema: 'plata', nombre: 'Pagar un préstamo médico', oficial: 'Consultar y descarga cupones para el pago de préstamos médicos', que: 'Descarga los cupones para pagar un préstamo de salud.' },
+
+  { id: 'sucursales-p', perfil: 'personas', tema: 'ayuda', top: true, nombre: 'Buscar una sucursal', oficial: 'Sucursales', que: 'Direcciones y horarios.' },
+  { id: 'agenda', perfil: 'personas', tema: 'ayuda', nombre: 'Pedir hora en una sucursal', oficial: 'Agenda tu visita', que: 'Reserva una hora para que te atiendan sin esperar.' },
+  { id: 'terreno', perfil: 'personas', tema: 'ayuda', nombre: 'Fonasa en mi comuna', oficial: 'Fonasa en terreno', que: 'Cuándo pasa Fonasa por tu barrio o comuna.' },
+  { id: 'reclamos-p', perfil: 'personas', tema: 'ayuda', nombre: 'Hacer un reclamo o una consulta', oficial: 'Consultas, sugerencias, denuncias, felicitaciones y reclamos', que: 'Escríbele a Fonasa: reclamos, consultas, sugerencias o felicitaciones.' },
+
+  // --- Prestadores ---
+  { id: 'cuenta-bancaria', perfil: 'prestadores', tema: 'pagos', real: true, nombre: 'Cambiar la cuenta donde recibo los pagos', oficial: 'Actualizar cuenta bancaria para pagos', que: 'Para prestadores privados en convenio MLE, de primera o segunda categoría.', canales: ['linea', 'sucursal'], acceso: ['ClaveÚnica'],
+    quien: 'Prestadores privados en convenio Modalidad Libre Elección (MLE), de primera o segunda categoría tributaria.',
+    necesitas: ['El Mandato de Pago Fonasa, llenado con letra imprenta y firmado por ti o tu representante legal.', 'Tu cédula de identidad escaneada (sociedades: rol y RUT del representante legal).', 'Una cuenta a nombre del mismo RUT del prestador: corriente, vista, cuenta RUT o chequera electrónica.'],
+    pasos: ['Llena y firma el Mandato de Pago.', 'Escanéalo junto a tu cédula.', 'Envíalo al correo de pagos a prestadores que indica fonasa.cl, o hazlo en línea con ClaveÚnica.'] },
+  { id: 'modalidad-pago', perfil: 'prestadores', tema: 'pagos', nombre: 'Cambiar cómo me paga Fonasa', oficial: 'Cambio en la modalidad de pago', que: 'Modifica la forma en que recibes los pagos.' },
+  { id: 'consulta-pago', perfil: 'prestadores', tema: 'pagos', nombre: '¿Cuándo me pagan?', oficial: 'Consulta pago prestadores', que: 'Revisa el estado de tus pagos.' },
+  { id: 'cartola', perfil: 'prestadores', tema: 'pagos', nombre: 'Cartola de pagos', sigla: 'MLE', oficial: 'Obtener cartola de pagos, prestadores Modalidad Libre Elección', que: 'Detalle de lo que Fonasa te ha pagado.' },
+  { id: 'liquidar', perfil: 'prestadores', tema: 'pagos', nombre: 'Cobrar los bonos que atendí', sigla: 'liquidar', oficial: 'Liquidar bonos de atención de salud Fonasa', que: 'Presentas los bonos para que Fonasa te los pague.' },
+  { id: 'rechazados', perfil: 'prestadores', tema: 'pagos', nombre: 'Revisar bonos rechazados', oficial: 'Solicitar revisión de bonos de atención de salud rechazados', que: 'Pides que revisen un bono que no te pagaron.' },
+  { id: 'convenio-natural', perfil: 'prestadores', tema: 'convenio', nombre: 'Convenio como persona', oficial: 'Solicitar Inscripción, Actualización o Renuncia a Convenio Libre Elección para prestadores naturales', que: 'Inscribirte, actualizar o renunciar al convenio MLE como persona natural.' },
+  { id: 'convenio-juridico', perfil: 'prestadores', tema: 'convenio', nombre: 'Convenio como empresa', oficial: 'Solicitar Inscripción, Actualización o Renuncia a Convenio Libre Elección, Prestador Jurídico', que: 'Lo mismo, para clínicas, centros y sociedades.' },
+  { id: 'emision-electronica', perfil: 'prestadores', tema: 'convenio', nombre: 'Emitir bonos electrónicos', oficial: 'Solicitar convenio para emisión electrónica de bonos', que: 'Convenio para vender bonos en tu consulta.' },
+  { id: 'cert-previsional', perfil: 'prestadores', tema: 'certificados', nombre: 'Certificado previsional', oficial: 'Certificado previsional para servicios de salud', que: 'Certificado previsional para prestadores.' },
+  { id: 'cert-honorarios', perfil: 'prestadores', tema: 'certificados', nombre: 'Certificado de honorarios', sigla: 'MLE', oficial: 'Obtener certificado de honorarios, prestadores Modalidad Libre Elección', que: 'Resumen de honorarios pagados por Fonasa.' },
+  { id: 'reclamos-pr', perfil: 'prestadores', tema: 'ayuda', nombre: 'Hacer un reclamo o una consulta', oficial: 'Consultas, sugerencias, denuncias, felicitaciones y reclamos', que: 'Escríbele a Fonasa.' },
+  { id: 'sucursales-pr', perfil: 'prestadores', tema: 'ayuda', nombre: 'Buscar una sucursal', oficial: 'Sucursales', que: 'Direcciones y horarios.' },
+
+  // --- Empleadores ---
+  { id: 'pagar-cotiz-e', perfil: 'empleadores', tema: 'cotizaciones', nombre: 'Pagar cotizaciones', oficial: 'Pagar cotizaciones', que: 'Paga las cotizaciones de salud de tus trabajadores.' },
+  { id: 'regularizar', perfil: 'empleadores', tema: 'cotizaciones', nombre: 'Ponerme al día con cotizaciones', sigla: 'regularización', oficial: 'Solicitar regularización de cotizaciones', que: 'Corrige cotizaciones pendientes o mal declaradas.' },
+  { id: 'mora', perfil: 'empleadores', tema: 'cotizaciones', nombre: 'Aclarar una deuda presunta', sigla: 'mora presunta', oficial: 'Mora presunta', que: 'Cuando aparecen cotizaciones que Fonasa presume impagas.' },
+  { id: 'mal-enteradas-e', perfil: 'empleadores', tema: 'cotizaciones', nombre: 'Revisar cotizaciones mal pagadas', sigla: 'mal enteradas', oficial: 'Cotizaciones mal enteradas en Fonasa', que: 'Cuando se pagaron mal.' },
+  { id: 'boletin', perfil: 'empleadores', tema: 'deudas', nombre: '¿Aparezco en el boletín laboral?', oficial: 'Consultar deuda publicada en boletín laboral vigente', que: 'Revisa si tienes deuda publicada.' },
+  { id: 'condonacion-multas', perfil: 'empleadores', tema: 'deudas', real: true, nombre: 'Pedir que me perdonen intereses', sigla: 'condonación', oficial: 'Condonación de multas e intereses', que: 'Fonasa puede, excepcionalmente, eximirte de los intereses de una deuda de cotizaciones declaradas y no pagadas (DNP).', canales: ['linea', 'sucursal', 'telefono'], acceso: null,
+    quien: 'Empleadores con deuda de cotizaciones declaradas y no pagadas (DNP).',
+    necesitas: ['Saber qué deuda tienes (puedes revisarla en "¿Aparezco en el boletín laboral?").'],
+    pasos: ['Elige cómo hacerlo: en línea, en una sucursal o llamando al 600 360 3000.', 'Pide la condonación de intereses.', 'Fonasa revisa tu caso: es una medida excepcional.'] },
+  { id: 'prestamos-e', perfil: 'empleadores', tema: 'deudas', nombre: 'Cupones de préstamos médicos', oficial: 'Consultar y descarga cupones para el pago de préstamos médicos', que: 'Descarga cupones para pagar préstamos médicos.' },
+  { id: 'exceso-individual', perfil: 'empleadores', tema: 'devoluciones', nombre: 'Devolución por pago de más (un trabajador)', oficial: 'Solicitar a Fonasa devolución cotizaciones de salud pagada en exceso (proceso individual)', que: 'Pide la devolución de cotizaciones pagadas de más.' },
+  { id: 'exceso-masivo', perfil: 'empleadores', tema: 'devoluciones', nombre: 'Devolución por pago de más (varios trabajadores)', oficial: 'Solicitar a Fonasa devolución cotizaciones de salud pagada en exceso (proceso masivo)', que: 'Lo mismo, para muchos trabajadores a la vez.' },
+  { id: 'isapre', perfil: 'empleadores', tema: 'devoluciones', nombre: 'Recuperar cotizaciones pagadas a una Isapre', oficial: 'Solicitar recuperación de cotizaciones mal pagadas en una Isapre', que: 'Cuando se pagó a una Isapre lo que correspondía a Fonasa.' },
+  { id: 'reclamos-e', perfil: 'empleadores', tema: 'ayuda', nombre: 'Hacer un reclamo o una consulta', oficial: 'Consultas, sugerencias, denuncias, felicitaciones y reclamos', que: 'Escríbele a Fonasa.' },
+  { id: 'sucursales-e', perfil: 'empleadores', tema: 'ayuda', nombre: 'Buscar una sucursal', oficial: 'Sucursales', que: 'Direcciones y horarios.' },
+];
+
+// Asistente "No sé qué trámite necesito" (personas). Cada respuesta lleva a
+// otra pregunta o a trámites.
+const ASISTENTE = {
+  inicio: { p: '¿Qué necesitas hoy?', r: [
+    { t: 'Ir al médico o hacerme un examen', ir: 'medico' },
+    { t: 'Me van a operar', a: ['pad', 'red'] },
+    { t: 'Un certificado o un papel', ir: 'papel' },
+    { t: 'Tengo una enfermedad GES o estoy con licencia', ir: 'ges' },
+    { t: 'Plata: una devolución, un reembolso o una deuda', ir: 'plata' },
+    { t: 'Afiliarme o sumar a mi familia', a: ['afiliate', 'cargas'] },
+    { t: 'Hablar con una persona', a: ['sucursales-p', 'agenda', 'terreno', 'reclamos-p'] },
+  ] },
+  medico: { p: '¿Qué quieres saber?', r: [
+    { t: 'Quiero comprar el bono', a: ['bono-mle'] },
+    { t: 'Cuánto me va a costar', a: ['valor-bono', 'tipos-bono'] },
+    { t: 'Dónde me puedo atender', a: ['red'] },
+  ] },
+  papel: { p: '¿Qué papel necesitas?', r: [
+    { t: 'Uno que diga que estoy en Fonasa', a: ['cert-afiliacion'] },
+    { t: 'Uno con mis cotizaciones pagadas', a: ['cert-cotizaciones'] },
+    { t: 'Tengo RUT provisorio', a: ['cert-rut-provisorio'] },
+  ] },
+  ges: { p: '¿Qué te pasa?', r: [
+    { t: 'Quiero saber cuándo me atienden por GES', a: ['ges-estado'] },
+    { t: 'Tengo una deuda GES', a: ['ges-deuda', 'ges-condonacion'] },
+    { t: 'Quiero saber en qué va mi licencia', a: ['licencia'] },
+  ] },
+  plata: { p: '¿Qué pasó?', r: [
+    { t: 'Compré un bono y no lo usé', a: ['devolucion-bono'] },
+    { t: 'Pagué una prótesis u órtesis', a: ['protesis'] },
+    { t: 'Tengo que pagar un préstamo médico', a: ['prestamos-p'] },
+    { t: 'Tengo una deuda GES', a: ['ges-deuda', 'ges-condonacion'] },
+  ] },
+};
+
+// Piezas comunes a los dos prototipos: íconos, ficha de trámite, rutas con
+// "#" (el botón Volver del navegador funciona), tamaño de letra y modo oscuro.
+
+const ICONOS = {
+  persona: '<circle cx="12" cy="7" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
+  estetoscopio: '<path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a5 5 0 0 0 10 0v-2"/><circle cx="21" cy="12" r="2"/>',
+  maletin: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  bono: '<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3zM14 4v16"/>',
+  doc: '<path d="M6 2h8l4 4v16H6zM14 2v4h4M9 12h6M9 16h6"/>',
+  familia: '<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 21v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1M14 21v-1a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4v1"/>',
+  corazon: '<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/><path d="M8 12h2l1-2 2 4 1-2h2"/>',
+  plata: '<circle cx="12" cy="12" r="9"/><path d="M15 9h-4a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3H9M12 7v2M12 15v2"/>',
+  pin: '<path d="M12 22s7-7.2 7-12a7 7 0 0 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+  linea: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  sucursal: '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>',
+  telefono: '<path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+  flecha: '<path d="M9 6l6 6-6 6"/>',
+  volver: '<path d="M15 6l-6 6 6 6"/>',
+  pregunta: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17v.5"/>',
+  lupa: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+};
+const ico = (n, c = 'ico') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${ICONOS[n] || ''}</svg>`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const porId = (id) => T.find((t) => t.id === id);
+const CANAL = { linea: 'En línea', sucursal: 'En una sucursal', telefono: 'Por teléfono: 600 360 3000' };
+
+// Nombre simple + sigla entre paréntesis, para que la persona reconozca ambos.
+const nombre = (t) => esc(t.nombre) + (t.sigla ? ` <span class="sigla">(${esc(t.sigla)})</span>` : '');
+
+function filaTramite(t, href) {
+  return `<li><a class="fila" href="${href}">
+    <span class="fila-t">${nombre(t)}</span>
+    <span class="fila-s">${esc(t.que)}</span>
+    ${ico('flecha', 'ico flecha')}</a></li>`;
+}
+
+function ficha(t, volverHref, volverTexto) {
+  const perfil = PERFILES.find((p) => p.id === t.perfil);
+  const tema = TEMAS[t.perfil].find((x) => x.id === t.tema);
+  const canales = t.canales
+    ? t.canales.map((c) => `<li>${ico(c)}<span>${CANAL[c]}</span></li>`).join('')
+    : '<li class="falta">Por confirmar con fonasa.cl</li>';
+  const acceso = t.acceso ? `<p><strong>Para entrar en línea:</strong> ${t.acceso.join(' o ')}.</p>` : '';
+  const lista = (xs) => xs.map((x) => `<li>${esc(x)}</li>`).join('');
+  const ejemplo = '<span class="ejemplo">Texto de ejemplo para el prototipo</span>';
+  return `
+  <article class="ficha">
+    <p class="miga"><a href="${volverHref}">${ico('volver')}${esc(volverTexto)}</a></p>
+    <p class="tag">${esc(perfil.titulo)} · ${esc(tema.titulo)}</p>
+    <h1 tabindex="-1">${nombre(t)}</h1>
+    <p class="oficial">En fonasa.cl se llama: “${esc(t.oficial)}”</p>
+    ${t.real ? '' : '<p class="aviso-proto">Esta ficha usa textos de ejemplo. Solo las fichas “Afiliarme a Fonasa”, “Cambiar la cuenta donde recibo los pagos” y “Pedir que me perdonen intereses” resumen el texto real.</p>'}
+    <section><h2>Qué es</h2><p>${esc(t.que)}</p></section>
+    <section><h2>Quién lo puede hacer</h2><p>${t.quien ? esc(t.quien) : ejemplo}</p></section>
+    <section><h2>Qué necesitas</h2>${t.necesitas ? `<ul class="puntos">${lista(t.necesitas)}</ul>` : `<p>${ejemplo}</p>`}</section>
+    <section><h2>Dónde lo haces</h2><ul class="canales">${canales}</ul>${acceso}</section>
+    <section><h2>Paso a paso</h2>${t.pasos ? `<ol class="pasos">${lista(t.pasos)}</ol>` : `<p>${ejemplo}</p>`}</section>
+    <p class="accion"><button type="button" class="boton" disabled>Hacer el trámite</button><span class="nota">Demostración: en el prototipo no se hace el trámite.</span></p>
+    <aside class="planb">${ico('telefono')}<p><strong>¿No pudiste?</strong> Llama al 600 360 3000 o ve a una sucursal. Lleva tu carnet.</p></aside>
+  </article>`;
+}
+
+// Tamaño de letra (A, A+, A++) y modo oscuro, con memoria.
+function controles() {
+  const raiz = document.documentElement;
+  const tam = localStorage.getItem('proto-letra') || '0';
+  raiz.dataset.letra = tam;
+  document.querySelectorAll('[data-letra-btn]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.letraBtn === tam));
+    b.addEventListener('click', () => {
+      raiz.dataset.letra = b.dataset.letraBtn;
+      localStorage.setItem('proto-letra', b.dataset.letraBtn);
+      document.querySelectorAll('[data-letra-btn]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    });
+  });
+  const t = localStorage.getItem('proto-tema');
+  if (t) raiz.dataset.tema = t;
+  const btn = document.querySelector('.tema');
+  const oscuro = () => (raiz.dataset.tema || (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro')) === 'oscuro';
+  const rot = () => btn.setAttribute('aria-label', oscuro() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+  rot();
+  btn.addEventListener('click', () => { raiz.dataset.tema = oscuro() ? 'claro' : 'oscuro'; localStorage.setItem('proto-tema', raiz.dataset.tema); rot(); });
+}
+
+// Rutas con "#": cada pantalla es una dirección, así Volver funciona.
+function rutas(pintar) {
+  const vista = document.getElementById('vista');
+  const ir = () => {
+    const partes = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    vista.innerHTML = pintar(partes);
+    vista.classList.remove('entra'); void vista.offsetWidth; vista.classList.add('entra');
+    const h = vista.querySelector('h1');
+    if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    scrollTo(0, 0);
+  };
+  addEventListener('hashchange', ir);
+  ir();
+}
+</script>
+<!-- Prototipo B: "Paso a paso". Una pregunta por pantalla hasta llegar a la
+     ficha. Para quien ya sabe el nombre: índice de la A a la Z. -->
+<main class="shell"><div id="vista"></div></main>
+<script>
+const TITULO = 'B · Paso a paso';
+// Pregunta de qué rama sale cada paso, para "Tus respuestas" y "Volver".
+const PADRE = {};
+for (const [k, v] of Object.entries(ASISTENTE)) for (const r of v.r) if (r.ir) PADRE[r.ir] = { desde: k, t: r.t };
+
+function respuestas(paso) {
+  const cadena = [];
+  let k = paso;
+  while (PADRE[k]) { cadena.unshift({ t: PADRE[k].t, volver: PADRE[k].desde }); k = PADRE[k].desde; }
+  if (!cadena.length) return '';
+  return `<div class="resp"><p>Tus respuestas:</p><ul>${cadena.map((c) => `<li><span>${esc(c.t)}</span> <a href="#/p/${c.volver}">Cambiar</a></li>`).join('')}</ul></div>`;
+}
+
+function pintar(p) {
+  const [a, b] = p;
+  if (a === 'ficha') return ficha(porId(b), 'javascript:history.back()', 'Volver');
+  if (a === 'r') {
+    const ts = b.split(',').map(porId);
+    if (ts.length === 1) return ficha(ts[0], 'javascript:history.back()', 'Volver');
+    return `<p class="miga"><a href="javascript:history.back()">${ico('volver')}Volver</a></p>
+      <div class="titulo"><p class="tag">Listo</p><h1>Estos trámites te sirven</h1><p>Toca uno para ver qué necesitas y cómo hacerlo.</p></div>
+      <ul class="filas">${ts.map((t) => filaTramite(t, '#/ficha/' + t.id)).join('')}</ul>`;
+  }
+  if (a === 'az') {
+    const quien = b || 'personas';
+    const limpio = (t) => t.nombre.replace(/^¿/, '');
+    const lista = T.filter((t) => t.perfil === quien).sort((x, y) => limpio(x).localeCompare(limpio(y), 'es'));
+    const grupos = {};
+    for (const t of lista) (grupos[limpio(t)[0].normalize('NFD')[0].toUpperCase()] ||= []).push(t);
+    return `<p class="miga"><a href="#/">${ico('volver')}Volver a las preguntas</a></p>
+      <div class="titulo"><p class="tag">Índice</p><h1>Todos los trámites de la A a la Z</h1></div>
+      <div class="seg" role="list">${PERFILES.map((x) => `<a role="listitem" href="#/az/${x.id}" aria-current="${x.id === quien}">${esc(x.titulo)}</a>`).join('')}</div>
+      <div class="az">${Object.entries(grupos).map(([l, ts]) => `<section><h2>${l}</h2><ul class="filas">${ts.map((t) => `<li><a class="fila" href="#/ficha/${t.id}"><span class="fila-t">${nombre(t)}</span><span class="fila-s">En fonasa.cl: ${esc(t.oficial)}</span>${ico('flecha', 'ico flecha')}</a></li>`).join('')}</ul></section>`).join('')}</div>`;
+  }
+  const k = a === 'p' && b ? b : 'inicio';
+  const paso = ASISTENTE[k];
+  let n = 1;
+  for (let x = k; PADRE[x]; x = PADRE[x].desde) n++;
+  return `
+    ${k === 'inicio' ? '' : `<p class="miga"><a href="#/p/${PADRE[k].desde}">${ico('volver')}Volver</a></p>`}
+    <p class="progreso">Pregunta ${n}</p>
+    ${respuestas(k)}
+    <div class="titulo"><h1>${esc(paso.p)}</h1><p>Toca la opción que más se parece. Puedes volver cuando quieras.</p></div>
+    <div class="respuestas">${paso.r.map((r) => `<a class="grande" href="${r.ir ? '#/p/' + r.ir : '#/r/' + r.a.join(',')}"><span><b>${esc(r.t)}</b></span>${ico('flecha', 'ico flecha')}</a>`).join('')}</div>
+    ${k === 'inicio' ? `
+      <div class="otros">
+        <a class="grande chica" href="#/az/prestadores">${ico('estetoscopio')}<span><b>Atiendo pacientes</b><small>Trámites para prestadores</small></span></a>
+        <a class="grande chica" href="#/az/empleadores">${ico('maletin')}<span><b>Tengo trabajadores</b><small>Trámites para empleadores</small></span></a>
+        <a class="grande chica" href="#/az/personas">${ico('lupa')}<span><b>Ya sé cómo se llama</b><small>Ver todos de la A a la Z</small></span></a>
+      </div>
+      <p class="nota-proto">Prototipo de Dicarch con los ${T.length} trámites de las capturas de fonasa.cl. Los nombres simples y los resúmenes son propuestas a confirmar.</p>` : ''}`;
+}
+</script>
+<style>
+.respuestas{display:grid;gap:12px}
+.respuestas .grande{min-height:72px}
+.respuestas .grande b{font-size:1.15rem}
+.progreso{font-size:.85rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fx-primario);margin-bottom:8px}
+.resp{margin-bottom:16px;padding:12px 16px;border-radius:12px;background:var(--fx-primario-tenue)}
+.resp p{font-size:.85rem;color:var(--fx-suave)}
+.resp li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-weight:600;color:var(--fx-titulo)}
+.resp a{font-weight:600}
+.otros{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin-top:32px;padding-top:20px;border-top:1px solid var(--fx-borde)}
+.grande.chica{min-height:64px;box-shadow:none}
+.grande.chica .ico{width:38px;height:38px;padding:7px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.seg a{display:inline-flex;align-items:center;min-height:48px;padding:8px 16px;border-radius:999px;border:2px solid var(--fx-borde);text-decoration:none;font-weight:600;color:var(--fx-texto)}
+.seg a[aria-current='true']{border-color:var(--fx-primario);background:var(--fx-primario);color:var(--fx-sobre-primario)}
+.az{display:grid;gap:20px}
+.az h2{font-size:1.4rem;color:var(--fx-primario);margin-bottom:8px}
+</style>
+
+<div class="ayuda-fija"><div class="shell">
+  <span>¿Necesitas ayuda?</span>
+  <span class="fono"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Llama al 600 360 3000</span>
+</div></div>
+<script>controles(); rutas(pintar);</script>
+</body>
+</html>

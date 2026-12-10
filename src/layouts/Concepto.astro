@@ -9,16 +9,18 @@ import { conceptos } from '../data/conceptos';
 interface Props {
   slug: string;
   description: string;
+  /** Nombre de la página, para el título de la pestaña (subpáginas). */
+  titulo?: string;
 }
 
-const { slug, description } = Astro.props;
+const { slug, description, titulo } = Astro.props;
 const concepto = conceptos.find((c) => c.slug === slug);
 if (!concepto) throw new Error(`Concepto desconocido: "${slug}". Agrégalo en src/data/conceptos.ts.`);
 ---
-<Base title={`${concepto.nombre}: concepto no oficial · Dicarch`} description={description} noindex concepto>
-  <!-- Aplica el modo claro u oscuro guardado antes del primer pintado. -->
+<Base title={`${titulo ? titulo + ' · ' : ''}${concepto.nombre}: concepto no oficial · Dicarch`} description={description} noindex concepto>
+  <!-- Aplica el modo claro u oscuro y el tamaño de letra guardados antes del primer pintado. -->
   <script is:inline slot="head">
-    (() => { try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro') document.documentElement.dataset.tema = t; } catch {} })();
+    (() => { try { const r = document.documentElement, t = localStorage.getItem('tema'), l = localStorage.getItem('letra'); if (t === 'claro' || t === 'oscuro') r.dataset.tema = t; if (l === '1' || l === '2') r.dataset.letra = l; } catch {} })();
   </script>
   <Franja slot="franja" concepto={concepto} />
   <slot />

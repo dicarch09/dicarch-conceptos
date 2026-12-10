@@ -1,0 +1,14 @@
+---
+// Concepto Fonasa: las demás preguntas del asistente y sus resultados.
+import Asistente from '../../../components/fonasa/Asistente.astro';
+import { ASISTENTE } from '../../../data/fonasa-tramites';
+
+export function getStaticPaths() {
+  const pasos = Object.keys(ASISTENTE).filter((k) => k !== 'inicio');
+  // Un resultado por cada respuesta que lleva a varios trámites.
+  for (const [k, v] of Object.entries(ASISTENTE)) v.r.forEach((r, i) => r.a && r.a.length > 1 && pasos.push(`${k}-${i}`));
+  return pasos.map((paso) => ({ params: { paso } }));
+}
+const paso = Astro.params.paso as string;
+---
+<Asistente paso={paso} />

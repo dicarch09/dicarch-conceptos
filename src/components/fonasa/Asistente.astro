@@ -1,0 +1,89 @@
+---
+// "No sé qué trámite necesito": una pregunta por pantalla, con respuestas
+// grandes. Cada pantalla es una página, así el botón Atrás del navegador
+// funciona y no hace falta JavaScript. Si la respuesta lleva a un solo
+// trámite, va directo a su ficha.
+import MarcoTramites from './MarcoTramites.astro';
+import Icono from './Icono.astro';
+import FilaTramite from './FilaTramite.astro';
+import { ASISTENTE, porId, url, type Respuesta } from '../../data/fonasa-tramites';
+
+interface Props {
+  /** Clave de la pregunta ("inicio", "medico"…) o de un resultado ("plata-3"). */
+  paso: string;
+}
+const { paso } = Astro.props;
+
+// De qué pregunta y respuesta sale cada pregunta, para "Tus respuestas".
+const padre: Record<string, { desde: string; t: string }> = {};
+for (const [k, v] of Object.entries(ASISTENTE)) for (const r of v.r) if (r.ir) padre[r.ir] = { desde: k, t: r.t };
+
+const m = paso.match(/^(.+)-(\d+)$/);
+const pregunta = m ? null : ASISTENTE[paso];
+const nodo = m ? m[1] : paso;
+const elegida = m ? ASISTENTE[nodo].r[Number(m[2])] : null;
+
+const cadena: { t: string; volver: string }[] = [];
+for (let k = nodo; padre[k]; k = padre[k].desde) cadena.unshift({ t: padre[k].t, volver: padre[k].desde });
+if (elegida) cadena.push({ t: elegida.t, volver: nodo });
+
+const destino = (r: Respuesta, i: number, k: string) =>
+  r.ir ? url.asistente(r.ir) : r.a!.length === 1 ? url.ficha(r.a![0]) : url.asistente(`${k}-${i}`);
+const volver = cadena.length ? url.asistente(cadena[cadena.length - 1].volver) : url.perfil('personas');
+---
+<MarcoTramites
+  titulo={pregunta ? `No sé qué trámite necesito: ${pregunta.p}` : 'Tus trámites'}
+  description="Concepto no oficial de Dicarch: un asistente que encuentra tu trámite de Fonasa con 2 o 3 preguntas simples."
+  perfil="personas"
+  volver={{ href: volver, t: cadena.length ? 'Volver a la pregunta anterior' : 'Volver a los temas' }}
+>
+  {
+    cadena.length > 0 && (
+      <div class="tr-resp entrada" style="--i:1">
+        <p>Tus respuestas:</p>
+        <ul>
+          {cadena.map((c) => (
+            <li>
+              <span>{c.t}</span> <a href={url.asistente(c.volver)}>Cambiar<span class="visually-hidden"> esta respuesta</span></a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    pregunta ? (
+      <>
+        <div class="tr-titulo entrada" style="--i:2">
+          <p class="tr-tag">Pregunta {cadena.length + 1}</p>
+          <h1>{pregunta.p}</h1>
+          <p>Toca la opción que más se parece. Puedes volver cuando quieras.</p>
+        </div>
+        <ul class="tr-respuestas">
+          {pregunta.r.map((r, i) => (
+            <li class="entrada" style={`--i:${i + 3}`}>
+              <a class="tr-grande" href={destino(r, i, paso)}>
+                <span><b>{r.t}</b></span>
+                <Icono n="flecha" class="ico tr-flecha" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="tr-nota">
+          ¿Ya sabes qué trámite es? <a href={url.perfil('personas')}>Ver todos los trámites por tema</a>.
+        </p>
+      </>
+    ) : (
+      <>
+        <div class="tr-titulo entrada" style="--i:2">
+          <p class="tr-tag">Listo</p>
+          <h1>Estos trámites te sirven</h1>
+          <p>Toca uno para ver qué necesitas y cómo hacerlo.</p>
+        </div>
+        <ul class="tr-filas">{elegida!.a!.map((id, i) => <FilaTramite t={porId(id)} i={i} />)}</ul>
+        <p class="tr-nota"><a class="fx-boton borde" href={url.asistente()}>Empezar de nuevo</a></p>
+      </>
+    )
+  }
+</MarcoTramites>

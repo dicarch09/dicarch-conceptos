@@ -1,0 +1,20 @@
+---
+// Una fila por trámite, toda clicable: nombre simple, sigla y qué es.
+import Icono from './Icono.astro';
+import { url, type Tramite } from '../../data/fonasa-tramites';
+
+interface Props {
+  t: Tramite;
+  /** "que": qué es (por defecto). "oficial": el nombre en fonasa.cl. */
+  bajada?: 'que' | 'oficial';
+  i?: number;
+}
+const { t, bajada = 'que', i = 0 } = Astro.props;
+---
+<li class="revelar" style={`--i:${i}`}>
+  <a class="tr-fila" href={url.ficha(t.id)}>
+    <span class="tr-fila-t">{t.nombre}{t.sigla && <span class="tr-sigla"> ({t.sigla})</span>}</span>
+    <span class="tr-fila-s">{bajada === 'que' ? t.que : `En fonasa.cl: ${t.oficial}`}</span>
+    <Icono n="flecha" class="ico tr-flecha" />
+  </a>
+</li>
