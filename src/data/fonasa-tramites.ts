@@ -3,13 +3,16 @@
 // `nombre`: nombre simple propuesto. `oficial`: nombre en fonasa.cl.
 // `que`: resumen en una frase, a confirmar con fonasa.cl.
 // `canales`, `acceso`, `quien`, `necesitas` y `pasos` solo están donde la
-// captura los mostraba. `real: true`: la ficha resume el texto real.
+// captura los mostraba. `real: true`: la ficha resume el texto real de
+// fonasa.cl (las capturas de las fichas llegaron el mismo día).
 
 export type Perfil = 'personas' | 'prestadores' | 'empleadores';
 export type Canal = 'linea' | 'sucursal' | 'telefono';
 export interface Tramite {
   id: string; perfil: Perfil; tema: string; nombre: string; oficial: string; que: string;
-  sigla?: string; top?: boolean; real?: boolean; demo?: string;
+  sigla?: string; top?: boolean; real?: boolean; demo?: string; demoTexto?: string;
+  /** Dato útil extra de fonasa.cl. */ extra?: string;
+  /** Lo que ganas con el trámite (lista de fonasa.cl). */ beneficios?: string[];
   canales?: Canal[]; acceso?: string[] | null; quien?: string; necesitas?: string[]; pasos?: string[];
 }
 export interface Tema { id: string; titulo: string; sub: string; icono: string }
@@ -46,13 +49,18 @@ export const TEMAS: Record<Perfil, Tema[]> = {
 
 export const T: Tramite[] = [
   // --- Personas ---
-  { id: 'bono-mle', perfil: 'personas', tema: 'medico', top: true, nombre: 'Comprar un bono para el médico', sigla: 'MLE', demo: '/fonasa/bono', oficial: 'Comprar bono consulta médica MLE (Modalidad Libre Elección)', que: 'Para atenderte con un médico o centro particular que tiene convenio con Fonasa.' },
+  { id: 'bono-mle', perfil: 'personas', tema: 'medico', top: true, real: true, nombre: 'Comprar un bono para el médico', sigla: 'MLE', demo: '/fonasa/bono', oficial: 'Comprar bono consulta médica MLE (Modalidad Libre Elección)', que: 'Con el bono te atiendes con un médico o centro particular que tiene convenio con Fonasa.', canales: ['linea', 'sucursal'], acceso: ['ClaveÚnica'] },
   { id: 'valor-bono', perfil: 'personas', tema: 'medico', nombre: '¿Cuánto me va a costar el bono?', sigla: 'MLE', oficial: 'Conoce el valor de tu bono en la MLE', que: 'Ves el precio antes de comprar, según el médico o centro.' },
   { id: 'tipos-bono', perfil: 'personas', tema: 'medico', nombre: 'Tipos de bonos', oficial: 'Cotiza tu bono / Tipos de bonos', que: 'Qué bono sirve para cada atención.' },
-  { id: 'pad', perfil: 'personas', tema: 'medico', nombre: 'Cirugía o atención con precio fijo', sigla: 'Bono PAD', oficial: 'Compra tu Bono PAD (Pago Asociado a Diagnóstico)', que: 'Un solo precio, conocido antes, para ciertas cirugías y tratamientos.' },
+  { id: 'pad', perfil: 'personas', tema: 'medico', real: true, nombre: 'Cirugía o tratamiento a precio conocido', sigla: 'Bono PAD', oficial: 'Compra tu Bono PAD (Pago Asociado a Diagnóstico)', que: 'Un bono para resolver un problema de salud completo, a un precio conocido antes, con un médico o clínica en convenio.', canales: ['linea', 'sucursal'], acceso: ['ClaveÚnica', 'RUT'],
+    necesitas: ['Que tu problema de salud esté en la lista de problemas cubiertos por el PAD.', 'Elegir un médico o clínica en convenio.'],
+    extra: 'Si necesitas ayuda para pagarlo, puedes pedir un préstamo médico. Ese préstamo se pide solo en una sucursal.' },
   { id: 'red', perfil: 'personas', tema: 'medico', nombre: 'Dónde me puedo atender', oficial: 'Red de prestadores', que: 'Médicos, clínicas y centros con convenio.' },
 
-  { id: 'cert-afiliacion', perfil: 'personas', tema: 'papeles', top: true, nombre: 'Certificado de afiliación', oficial: 'Certificado de afiliación a Fonasa', que: 'Papel que dice que estás en Fonasa.' },
+  { id: 'cert-afiliacion', perfil: 'personas', tema: 'papeles', top: true, real: true, nombre: 'Certificado de afiliación', oficial: 'Certificado de afiliación a Fonasa', que: 'Papel que dice que estás en Fonasa. Si estás en una Isapre, te dan uno de "No afiliación".', canales: ['linea', 'sucursal'], acceso: ['ClaveÚnica'],
+    quien: 'Cualquier persona. Si lo pide otra persona por ti, necesita un poder notarial.',
+    necesitas: ['En línea: tu ClaveÚnica, en Mi Fonasa.', 'En una sucursal: tu cédula de identidad, o tu pasaporte si tienes RUT provisorio.', 'Si vas en nombre de otra persona: un poder notarial.'],
+    extra: 'Si eres extranjero y tienes RUT provisorio, hay un trámite propio: "Certificado si tienes RUT provisorio".' },
   { id: 'cert-cotizaciones', perfil: 'personas', tema: 'papeles', nombre: 'Certificado de cotizaciones', oficial: 'Emitir certificados de cotizaciones', que: 'Papel con las cotizaciones de salud pagadas a tu nombre.' },
   { id: 'cert-rut-provisorio', perfil: 'personas', tema: 'papeles', nombre: 'Certificado si tienes RUT provisorio', oficial: 'Emitir certificados para RUT provisorio', que: 'Certificados para personas que aún no tienen RUT definitivo.' },
 
@@ -60,20 +68,27 @@ export const T: Tramite[] = [
     quien: 'Trabajadores dependientes e independientes, personas jubiladas y personas sin recursos. Tus cargas legales (cónyuge, hijos u otras que cumplan los requisitos) también quedan cubiertas.',
     necesitas: ['En línea: tu ClaveÚnica.', 'En una sucursal: tu cédula de identidad, o tu pasaporte si tienes RUT provisorio.'],
     pasos: ['Entra a Mi Fonasa con tu ClaveÚnica, o ve a una sucursal.', 'Pide la afiliación.', 'Tú y tus cargas quedan con acceso a la red pública y privada en convenio.'] },
-  { id: 'cargas', perfil: 'personas', tema: 'familia', nombre: 'Agregar a mi familia (cargas)', oficial: 'Cargas afiliadas', que: 'Ver o sumar a tu cónyuge, hijos u otras cargas.' },
+  { id: 'cargas', perfil: 'personas', tema: 'familia', real: true, nombre: 'Agregar a mi familia (cargas)', oficial: 'Cargas afiliadas', que: 'Si cotizas en Fonasa, puedes sumar una carga para que también tenga cobertura.', canales: ['linea'], acceso: ['ClaveÚnica', 'RUT'],
+    quien: 'La persona titular que cotiza en Fonasa.',
+    beneficios: ['Comprar bonos para atenderse con médicos y centros particulares en convenio.', 'Comprar un Bono PAD (precio conocido).', 'Pedir préstamos médicos.', 'Atenderse con copago cero en la red pública.', 'Hacerse el Examen de Medicina Preventiva (EMP) en la red pública.', 'Tener la cobertura AUGE/GES.'] },
   { id: 'pagar-cotiz-p', perfil: 'personas', tema: 'familia', nombre: 'Pagar mis cotizaciones', oficial: 'Pagar cotizaciones', que: 'Para quienes pagan su propia cotización de salud.' },
   { id: 'mal-enteradas-p', perfil: 'personas', tema: 'familia', nombre: 'Revisar cotizaciones mal pagadas', sigla: 'mal enteradas', oficial: 'Cotizaciones mal enteradas en Fonasa', que: 'Cuando tus cotizaciones se pagaron mal.' },
 
-  { id: 'ges-estado', perfil: 'personas', tema: 'ges', nombre: '¿Cuándo me tienen que atender?', sigla: 'garantía GES', oficial: 'Consultar estado de garantía de oportunidad AUGE/GES', que: 'Revisa el plazo máximo de tu atención GES.' },
+  { id: 'ges-estado', perfil: 'personas', tema: 'ges', real: true, nombre: '¿Cuándo me tienen que atender?', sigla: 'garantía GES', oficial: 'Consultar estado de garantía de oportunidad AUGE/GES', que: 'Revisa tu problema de salud GES: dónde te corresponde atenderte y la fecha máxima para que te atiendan.', canales: ['linea'], acceso: ['ClaveÚnica'],
+    quien: 'Cualquier persona a la que le hayan notificado un problema de salud GES.' },
   { id: 'ges-deuda', perfil: 'personas', tema: 'ges', nombre: 'Ver y pagar mi deuda GES', oficial: 'Consultar y pagar deuda GES', que: 'Lo que debes por atenciones GES y cómo pagarlo.' },
   { id: 'ges-condonacion', perfil: 'personas', tema: 'ges', nombre: 'Pedir que me perdonen una deuda GES', sigla: 'condonación', oficial: 'Condonación de deuda de Atención Institucional GES', que: 'Solicitud para que se anule una deuda GES de la red pública.' },
-  { id: 'licencia', perfil: 'personas', tema: 'ges', top: true, nombre: '¿En qué va mi licencia médica?', oficial: 'Consultar estado de licencia médica', que: 'Revisa si tu licencia está en trámite, aprobada o rechazada.' },
+  { id: 'licencia', perfil: 'personas', tema: 'ges', top: true, real: true, nombre: '¿En qué va mi licencia médica?', oficial: 'Consultar estado de licencia médica', que: 'Revisa si la COMPIN aprobó, rechazó o tiene pendiente tu licencia, y cuándo y quién te paga el subsidio.', canales: ['linea'], acceso: ['ClaveÚnica', 'RUT'],
+    quien: 'Las personas afiliadas a Fonasa.',
+    extra: 'El subsidio lo paga BancoEstado o una Caja de Compensación (CCAF). La consulta te dice cuál y en qué fecha.' },
 
-  { id: 'devolucion-bono', perfil: 'personas', tema: 'plata', nombre: 'Devolver un bono que no usé', oficial: 'Devolución de bono de atención de salud', que: 'Pides que te devuelvan la plata de un bono.' },
+  { id: 'devolucion-bono', perfil: 'personas', tema: 'plata', real: true, nombre: 'Devolver un bono que no usé', oficial: 'Devolución de bono de atención de salud', que: 'Si compraste un bono y no lo usaste, te devuelven lo que pagaste.', canales: ['linea', 'sucursal'], acceso: ['RUT'],
+    quien: 'Quien compró el bono y no lo usó.',
+    extra: 'Tienes 5 años desde que se emitió el bono para pedir la devolución. Se devuelve lo que pagaste, con débito o en efectivo.' },
   { id: 'protesis', perfil: 'personas', tema: 'plata', nombre: 'Reembolso de prótesis y órtesis', oficial: 'Reembolso de Prótesis y Órtesis', que: 'Te devuelven parte de lo que pagaste por una prótesis u órtesis.' },
   { id: 'prestamos-p', perfil: 'personas', tema: 'plata', nombre: 'Pagar un préstamo médico', oficial: 'Consultar y descarga cupones para el pago de préstamos médicos', que: 'Descarga los cupones para pagar un préstamo de salud.' },
 
-  { id: 'sucursales-p', perfil: 'personas', tema: 'ayuda', top: true, nombre: 'Buscar una sucursal', oficial: 'Sucursales', que: 'Direcciones y horarios.' },
+  { id: 'sucursales-p', demo: '/fonasa/sucursales', demoTexto: 'Ver sucursales', perfil: 'personas', tema: 'ayuda', top: true, real: true, nombre: 'Buscar una sucursal', oficial: 'Sucursales', que: 'Fonasa tiene sucursales en todas las regiones del país.', canales: ['linea', 'sucursal'] },
   { id: 'agenda', perfil: 'personas', tema: 'ayuda', nombre: 'Pedir hora en una sucursal', oficial: 'Agenda tu visita', que: 'Reserva una hora para que te atiendan sin esperar.' },
   { id: 'terreno', perfil: 'personas', tema: 'ayuda', nombre: 'Fonasa en mi comuna', oficial: 'Fonasa en terreno', que: 'Cuándo pasa Fonasa por tu barrio o comuna.' },
   { id: 'reclamos-p', perfil: 'personas', tema: 'ayuda', nombre: 'Hacer un reclamo o una consulta', oficial: 'Consultas, sugerencias, denuncias, felicitaciones y reclamos', que: 'Escríbele a Fonasa: reclamos, consultas, sugerencias o felicitaciones.' },
@@ -94,7 +109,7 @@ export const T: Tramite[] = [
   { id: 'cert-previsional', perfil: 'prestadores', tema: 'certificados', nombre: 'Certificado previsional', oficial: 'Certificado previsional para servicios de salud', que: 'Certificado previsional para prestadores.' },
   { id: 'cert-honorarios', perfil: 'prestadores', tema: 'certificados', nombre: 'Certificado de honorarios', sigla: 'MLE', oficial: 'Obtener certificado de honorarios, prestadores Modalidad Libre Elección', que: 'Resumen de honorarios pagados por Fonasa.' },
   { id: 'reclamos-pr', perfil: 'prestadores', tema: 'ayuda', nombre: 'Hacer un reclamo o una consulta', oficial: 'Consultas, sugerencias, denuncias, felicitaciones y reclamos', que: 'Escríbele a Fonasa.' },
-  { id: 'sucursales-pr', perfil: 'prestadores', tema: 'ayuda', nombre: 'Buscar una sucursal', oficial: 'Sucursales', que: 'Direcciones y horarios.' },
+  { id: 'sucursales-pr', demo: '/fonasa/sucursales', demoTexto: 'Ver sucursales', perfil: 'prestadores', tema: 'ayuda', nombre: 'Buscar una sucursal', oficial: 'Sucursales', que: 'Direcciones y horarios.' },
 
   // --- Empleadores ---
   { id: 'pagar-cotiz-e', perfil: 'empleadores', tema: 'cotizaciones', nombre: 'Pagar cotizaciones', oficial: 'Pagar cotizaciones', que: 'Paga las cotizaciones de salud de tus trabajadores.' },
@@ -111,7 +126,7 @@ export const T: Tramite[] = [
   { id: 'exceso-masivo', perfil: 'empleadores', tema: 'devoluciones', nombre: 'Devolución por pago de más (varios trabajadores)', oficial: 'Solicitar a Fonasa devolución cotizaciones de salud pagada en exceso (proceso masivo)', que: 'Lo mismo, para muchos trabajadores a la vez.' },
   { id: 'isapre', perfil: 'empleadores', tema: 'devoluciones', nombre: 'Recuperar cotizaciones pagadas a una Isapre', oficial: 'Solicitar recuperación de cotizaciones mal pagadas en una Isapre', que: 'Cuando se pagó a una Isapre lo que correspondía a Fonasa.' },
   { id: 'reclamos-e', perfil: 'empleadores', tema: 'ayuda', nombre: 'Hacer un reclamo o una consulta', oficial: 'Consultas, sugerencias, denuncias, felicitaciones y reclamos', que: 'Escríbele a Fonasa.' },
-  { id: 'sucursales-e', perfil: 'empleadores', tema: 'ayuda', nombre: 'Buscar una sucursal', oficial: 'Sucursales', que: 'Direcciones y horarios.' },
+  { id: 'sucursales-e', demo: '/fonasa/sucursales', demoTexto: 'Ver sucursales', perfil: 'empleadores', tema: 'ayuda', nombre: 'Buscar una sucursal', oficial: 'Sucursales', que: 'Direcciones y horarios.' },
 ];
 
 // Asistente "No sé qué trámite necesito" (personas). Cada respuesta lleva a

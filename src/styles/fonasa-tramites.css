@@ -58,6 +58,7 @@
 .tr-canales .ico{color:var(--fx-primario)}
 .tr-canales .falta{background:var(--fx-superficie-2);color:var(--fx-suave);font-weight:400}
 .tr-ejemplo{color:var(--fx-suave);font-style:italic}
+.tr-ficha section.tr-bueno{background:var(--fx-primario-tenue);border-color:transparent}
 .tr-aviso{padding:12px 16px;border-radius:10px;background:var(--fx-alerta-tenue);color:var(--fx-texto);font-size:.95rem}
 .tr-accion{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .tr-accion .boton-falso,.tr-accion .fx-boton{min-height:52px;padding:12px 24px;font-size:1.05rem}
@@ -80,4 +81,25 @@
 .tr-ayuda .shell{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-block:6px;font-size:.95rem}
 .fx .tr-ayuda a{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-weight:700;color:var(--fx-titulo);text-decoration:none;white-space:nowrap}
 .tr-ayuda .ico{width:22px;height:22px;color:var(--fx-primario)}
-@media (width<26rem){.tr-ayuda span{display:none}.tr-ayuda .shell{justify-content:center}}
+.tr-ayuda .shell>span{margin-right:auto}
+@media (width<34rem){.tr-ayuda .shell>span{display:none}.tr-ayuda .shell{flex-wrap:wrap;justify-content:space-between;gap:0 12px}}
+
+/* sucursales */
+.su-lista{display:grid;gap:16px;max-width:46rem}
+.su-tarjeta{display:grid;gap:10px;padding:20px;border-radius:16px;background:var(--fx-superficie);border:1px solid var(--fx-borde);box-shadow:var(--fx-sombra)}
+.su-tarjeta h2{font-size:1.3rem}
+.su-tarjeta h3{font-size:1rem;margin-top:6px}
+.su-externa{font-size:.9rem;color:var(--fx-suave)}
+.su-estado,.su-linea{display:flex;align-items:flex-start;gap:10px}
+.su-estado{font-weight:700;color:var(--fx-titulo)}
+.su-tarjeta .ico{width:24px;height:24px;margin-top:2px;color:var(--fx-primario)}
+.su-estado.abierta{color:var(--fx-primario)}
+.su-estado.abierta .ico{color:var(--fx-primario)}
+.su-estado.cerrada,.su-estado.cerrada .ico{color:var(--fx-alerta)}
+/* Con JS, el estado ocupa el lugar del horario; sin JS, se ve el horario una sola vez. */
+.su-horario{display:none}
+.js .su-horario{display:flex}
+.js .su-estado:not(.abierta,.cerrada){visibility:hidden}
+.su-servicios{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.su-servicios li{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--fx-primario-tenue);color:var(--fx-titulo);font-size:.95rem;font-weight:600}
+.su-servicios .ico{width:18px;height:18px;margin:0}

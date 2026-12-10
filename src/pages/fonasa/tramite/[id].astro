@@ -14,7 +14,10 @@ const perfil = PERFILES.find((x) => x.id === t.perfil)!;
 const tema = temaDe(t);
 const CANAL = { linea: 'En línea', sucursal: 'En una sucursal', telefono: 'Por teléfono: 600 360 3000' } as const;
 const ICONO_CANAL = { linea: 'linea', sucursal: 'sucursal', telefono: 'telefono' } as const;
-const ejemplo = 'Texto de ejemplo: falta confirmarlo con fonasa.cl.';
+// Si falta un dato: en las fichas reales lo decimos tal cual; en las de muestra, texto de ejemplo.
+const falta = t.real ? 'fonasa.cl no lo detalla en la página de este trámite.' : 'Texto de ejemplo: falta confirmarlo con fonasa.cl.';
+// En las fichas reales, "Qué necesitas" sale de cómo se entra en línea, si fonasa.cl no da más.
+const necesitas = t.necesitas ?? (t.real && t.acceso ? [`Para hacerlo en línea: tu ${t.acceso.join(' o tu ')}.`] : null);
 ---
 <MarcoTramites
   titulo={t.nombre}
@@ -27,6 +30,7 @@ const ejemplo = 'Texto de ejemplo: falta confirmarlo con fonasa.cl.';
       <p class="tr-tag">{perfil.titulo} · {tema.titulo}</p>
       <h1>{t.nombre}{t.sigla && <span class="tr-sigla"> ({t.sigla})</span>}</h1>
       <p class="tr-oficial">En fonasa.cl se llama: “{t.oficial}”</p>
+      {t.real && <p class="tr-oficial">Resumen del texto de fonasa.cl, revisado el 10 de diciembre de 2026.</p>}
     </div>
     {
       !t.real && (
@@ -40,14 +44,22 @@ const ejemplo = 'Texto de ejemplo: falta confirmarlo con fonasa.cl.';
     <section class="entrada" style="--i:2">
       <h2>Qué es</h2>
       <p>{t.que}</p>
+      {
+        t.beneficios && (
+          <>
+            <p>Con esto, tu carga puede:</p>
+            <ul class="tr-puntos">{t.beneficios.map((x) => <li>{x}</li>)}</ul>
+          </>
+        )
+      }
     </section>
     <section class="revelar">
       <h2>Quién lo puede hacer</h2>
-      <p class:list={{ 'tr-ejemplo': !t.quien }}>{t.quien ?? ejemplo}</p>
+      <p class:list={{ 'tr-ejemplo': !t.quien }}>{t.quien ?? falta}</p>
     </section>
     <section class="revelar">
       <h2>Qué necesitas</h2>
-      {t.necesitas ? <ul class="tr-puntos">{t.necesitas.map((x) => <li>{x}</li>)}</ul> : <p class="tr-ejemplo">{ejemplo}</p>}
+      {necesitas ? <ul class="tr-puntos">{necesitas.map((x) => <li>{x}</li>)}</ul> : <p class="tr-ejemplo">{falta}</p>}
     </section>
     <section class="revelar">
       <h2>Dónde lo haces</h2>
@@ -62,17 +74,26 @@ const ejemplo = 'Texto de ejemplo: falta confirmarlo con fonasa.cl.';
           )
         }
       </ul>
-      {t.acceso && <p><strong>Para entrar en línea:</strong> {t.acceso.join(' o ')}.</p>}
+      {t.acceso && t.necesitas && <p><strong>Para entrar en línea:</strong> {t.acceso.join(' o ')}.</p>}
     </section>
     <section class="revelar">
       <h2>Paso a paso</h2>
-      {t.pasos ? <ol class="tr-pasos">{t.pasos.map((x) => <li>{x}</li>)}</ol> : <p class="tr-ejemplo">{ejemplo}</p>}
+      {t.pasos ? <ol class="tr-pasos">{t.pasos.map((x) => <li>{x}</li>)}</ol> : <p class="tr-ejemplo">{falta}</p>}
     </section>
+
+    {
+      t.extra && (
+        <section class="revelar tr-bueno">
+          <h2>Bueno saber</h2>
+          <p>{t.extra}</p>
+        </section>
+      )
+    }
 
     <div class="tr-accion revelar">
       {
         t.demo ? (
-          <a class="fx-boton" href={t.demo}>Probar el recorrido (demostración)</a>
+          <a class="fx-boton" href={t.demo}>{t.demoTexto ?? 'Probar el recorrido (demostración)'}</a>
         ) : (
           <button type="button" class="boton-falso" disabled>Hacer el trámite</button>
         )

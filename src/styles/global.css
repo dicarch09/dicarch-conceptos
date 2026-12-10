@@ -111,8 +111,22 @@ main{flex:1}
 .mini .m-recibo{margin-top:0.8em;padding:0.7em 0.8em;border-radius:0.8em;border:1px dashed var(--borde-vivo);font-family:var(--font-mono);font-size:0.85em;color:var(--star)}
 
 .mini .m-sep{margin-top:.8em}
+/* degradado de la "pantalla" (las de Fonasa y demás con identidad lo cambian) */
+.mini:not(.m-fonasa){background:radial-gradient(90% 45% at 15% 0%,color-mix(in oklab,var(--cyan) 16%,transparent),transparent 70%),radial-gradient(70% 40% at 100% 100%,color-mix(in oklab,var(--rose) 12%,transparent),transparent 70%),linear-gradient(180deg,#10142a,#090b16)}
+/* captura real del concepto: entra suave sobre el dibujo */
+.mini .m-captura{position:absolute;inset:2.1em .55em .55em;width:calc(100% - 1.1em);height:calc(100% - 2.65em);object-fit:cover;object-position:top;border-radius:.9em .9em 1.4em 1.4em;opacity:0;transform:scale(1.04);transition:opacity .6s var(--out-quint),transform .9s var(--out-quint);pointer-events:none;box-shadow:0 0 0 1px rgb(0 0 0 / .08)}
+.mini.con-captura>:not(.m-captura){transition:opacity .5s var(--out-quint),filter .5s var(--out-quint)}
+@media (hover:hover){
+  .tarjeta:is(:hover,:focus-within) .m-captura{opacity:1;transform:none}
+  .tarjeta:is(:hover,:focus-within) .mini.con-captura>:not(.m-captura){opacity:.15;filter:blur(3px)}
+}
+/* en el celular no hay mouse: cambia sola cuando la tarjeta aparece */
+@media (hover:none){
+  .tarjeta.visible .m-captura{opacity:1;transform:none;transition-delay:1.2s}
+  .tarjeta.visible .mini.con-captura>:not(.m-captura){opacity:.15;transition-delay:1.2s}
+}
 /* Fonasa: identidad inspirada (verde azulado, tarjetas blancas), como el concepto. */
-.mini.m-fonasa{background:linear-gradient(180deg,#e3f0f0 0 34%,#f5f8f7 34%);color:#4f5d62;font-family:Roboto,system-ui,sans-serif}
+.mini.m-fonasa{background:radial-gradient(90% 45% at 10% 0%,#bfe0e1,transparent 70%),radial-gradient(70% 40% at 100% 18%,#d2ebe8,transparent 70%),linear-gradient(180deg,#e3f0f0,#f5f8f7 55%);color:#4f5d62;font-family:Roboto,system-ui,sans-serif}
 .mini.m-fonasa::before{background:rgb(0 0 0 / .12)}
 .mini.m-fonasa .m-sello{color:#b3343f}
 .mini.m-fonasa .m-t{font-family:inherit;font-weight:700;color:#1b6b78}

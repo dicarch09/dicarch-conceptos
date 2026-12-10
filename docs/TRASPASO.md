@@ -26,6 +26,7 @@ Este repositorio es el punto 1: `conceptos.dicarch.com`, un sitio con todos los 
 
 - **Subdominio:** `conceptos.dicarch.com`, en un repositorio propio (este). Hosting en **Railway**, como Binker. Netlify no se usa.
 - **Estructura de rutas:** `/` es la portada con una tarjeta por concepto. Cada concepto va en `/fonasa`, `/sii`, `/claveunica`, `/demre`, `/registro-civil`.
+- **Ventanitas de la portada:** cada concepto publicado muestra su captura real al pasar el mouse (en el celular, sola al aparecer). Después de cambiar la parte de arriba de un concepto, o al publicar uno nuevo: `npm run build && npm run capturas`, y subir `public/capturas/<slug>.webp`.
 - **Fonasa por dentro:** `/fonasa` (portada), `/fonasa/bono` (recorrido de compra), `/fonasa/tramites` (trámites por tema; también `/fonasa/tramites/empleadores` y `/prestadores`), `/fonasa/tramites/<perfil>/<tema>`, `/fonasa/tramite/<id>` (ficha) y `/fonasa/asistente` ("No sé qué trámite necesito"). Los trámites están en `src/data/fonasa-tramites.ts`, tomados de capturas de fonasa.cl del 10 de diciembre de 2026. Solo 3 fichas tienen texto real; las demás dicen que son de muestra. Todas las páginas de Fonasa tienen tamaño de letra A, A+ y A++, que se guarda igual que el modo oscuro.
 - **Reglas de seguridad y honestidad:** ver `CLAUDE.md`. Son obligatorias.
 - **Estilo visual:**
