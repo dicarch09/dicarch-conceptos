@@ -20,3 +20,12 @@ Cifras del 9 de diciembre de 2026. **Hay que volver a medir el día que se publi
 > Concepto no oficial. No tiene relación con Fonasa. Medición independiente del [fecha] con PageSpeed Insights; los resultados pueden variar entre mediciones.
 >
 > Ve el concepto completo en conceptos.dicarch.com/fonasa
+
+## Imágenes
+
+Las 8 láminas están en `docs/instagram/fonasa/lamina-1.png` a `lamina-8.png` (1080×1350, listas para Instagram).
+
+- El diseño de las láminas está en `docs/instagram/fonasa/laminas.html`.
+- Para regenerarlas, después de cambiar cifras o textos: `npm run build && npm run carrusel`.
+- **El día que se publique:** volver a medir Fonasa, ClaveÚnica y ChileAtiende y cambiar en `laminas.html` todo lo marcado con `data-dato`: cifras y fecha.
+- La lámina 1 no lleva la captura del sitio real: la red del entorno no permite abrir fonasa.cl. Si se quiere, se agrega una captura tomada desde el celular.
