@@ -16,7 +16,10 @@ const concepto = conceptos.find((c) => c.slug === slug);
 if (!concepto) throw new Error(`Concepto desconocido: "${slug}". Agrégalo en src/data/conceptos.ts.`);
 ---
 <Base title={`${concepto.nombre}: concepto no oficial · Dicarch`} description={description} noindex concepto>
-  <slot name="head" slot="head" />
+  <!-- Aplica el modo claro u oscuro guardado antes del primer pintado. -->
+  <script is:inline slot="head">
+    (() => { try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro') document.documentElement.dataset.tema = t; } catch {} })();
+  </script>
   <Franja slot="franja" concepto={concepto} />
   <slot />
 </Base>
