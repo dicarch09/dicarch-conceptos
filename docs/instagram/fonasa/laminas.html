@@ -1,0 +1,256 @@
+<!doctype html>
+<!--
+  Carrusel de Fonasa para Instagram: 8 láminas de 1080×1350.
+  Guion: docs/instagram/carrusel-fonasa.md. Se convierten en PNG con
+  `node scripts/carrusel-fonasa.mjs`.
+
+  Cifras del 9 de diciembre de 2026 (docs/mediciones/2026-12-09/).
+  Capturas del sitio real (recursos/fonasa-real-*.webp): las mandó el dueño
+  el 10 de diciembre de 2026, desde su PC. Ahí sí aparece el logo oficial:
+  es la captura del "antes" (regla 3).
+  HAY QUE VOLVER A MEDIR EL DÍA QUE SE PUBLIQUE y cambiar aquí los números
+  y la fecha (busca "data-dato").
+  Reglas: solo cifras medidas, con fecha y "en una simulación de teléfono
+  móvil"; nunca "X veces más rápido"; se critica el sitio, no a las personas.
+-->
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>Carrusel Fonasa · Dicarch</title>
+<style>
+@font-face{font-family:"Chillax";src:url("../../../public/fonts/chillax-500.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"Satoshi";src:url("../../../public/fonts/satoshi-400.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"JetBrains Mono";src:url("../../../public/fonts/jetbrains-mono-400.woff2") format("woff2");font-weight:400}
+:root{--void:#05060b;--deep:#0b0e1a;--cyan:#6fe3ff;--rose:#ff5fa8;--violet:#8b6bff;--star:#fff;--muted:#7a8199;
+  --ink:color-mix(in oklab,var(--muted) 55%,var(--star));--borde:color-mix(in oklab,var(--star) 14%,transparent)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:"Satoshi",sans-serif;color:var(--ink);display:grid;gap:40px;padding:40px;justify-content:center}
+h1,h2,.display{font-family:"Chillax",sans-serif;font-weight:500;color:var(--star);letter-spacing:-.02em;line-height:1.02}
+.mono{font-family:"JetBrains Mono",monospace}
+
+.lamina{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--void);display:flex;flex-direction:column;padding:72px 84px 64px}
+.lamina::before{content:"";position:absolute;inset:-10%;z-index:0;background:
+  radial-gradient(42% 30% at 18% 12%,color-mix(in oklab,var(--cyan) 15%,transparent),transparent 70%),
+  radial-gradient(40% 32% at 88% 40%,color-mix(in oklab,var(--violet) 18%,transparent),transparent 68%),
+  radial-gradient(46% 30% at 40% 96%,color-mix(in oklab,var(--rose) 13%,transparent),transparent 66%)}
+.lamina::after{content:"";position:absolute;inset:0;z-index:0;opacity:.6;background-image:
+  radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 68% 12%,#fff,transparent),
+  radial-gradient(2px 2px at 84% 58%,#fff,transparent),radial-gradient(1.5px 1.5px at 32% 74%,#fff,transparent),
+  radial-gradient(1.5px 1.5px at 52% 38%,#fff,transparent),radial-gradient(2px 2px at 22% 92%,#fff,transparent),
+  radial-gradient(1.5px 1.5px at 92% 86%,#fff,transparent),radial-gradient(1.5px 1.5px at 6% 52%,#fff,transparent);background-size:540px 540px}
+.lamina>*{position:relative;z-index:1}
+
+.tope{display:flex;justify-content:space-between;align-items:center;font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.tope b{font-weight:400;color:var(--cyan)}
+.cuerpo{flex:1;display:flex;flex-direction:column;justify-content:center;gap:44px}
+.pie{font-size:24px;line-height:1.4;color:var(--ink);border-top:1px solid var(--borde);padding-top:26px}
+.pie strong{font-weight:400;color:var(--star)}
+
+.etiqueta{font-size:28px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+.enorme{font-size:280px;line-height:.9;color:var(--rose)}
+.enorme small{font-size:.42em;color:var(--star)}
+.enorme.chica{font-size:200px}
+h1{font-size:112px}
+h2{font-size:92px}
+.texto{font-size:46px;line-height:1.3;color:var(--star)}
+.texto em{font-style:normal;color:var(--rose)}
+.suave{font-size:38px;line-height:1.35;color:var(--ink)}
+.desliza{font-size:28px;color:var(--cyan);letter-spacing:.06em}
+
+/* 1: captura real con el cronómetro encima */
+.l1 .cuerpo{gap:40px}
+.antes{position:relative;margin-right:120px}
+.navegador{display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:22px 22px 0 0;background:#1a1e2c;border:2px solid var(--borde);border-bottom:0}
+.navegador i{width:14px;height:14px;border-radius:50%;background:rgb(255 255 255 / .18)}
+.navegador span{margin-left:14px;font-size:20px;color:var(--ink)}
+.antes img{display:block;width:100%;border:2px solid var(--borde);border-top:0;border-radius:0 0 22px 22px}
+.rotulo{margin-top:12px;font-size:22px;color:var(--ink);letter-spacing:.04em}
+.crono{position:absolute;right:-130px;bottom:-40px;width:330px;height:330px;display:grid;place-items:center;filter:drop-shadow(0 20px 50px rgb(0 0 0 / .6))}
+.crono svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.crono .num{position:relative;font-size:124px;color:var(--star);line-height:1}
+.crono .num small{font-size:.42em;color:var(--rose)}
+
+.foto{display:grid;gap:12px}
+.foto img{display:block;width:100%;border-radius:22px;border:2px solid var(--borde)}
+.foto figcaption{font-size:22px;color:var(--ink);letter-spacing:.02em}
+/* 2 y 3: barras */
+.barras{display:grid;gap:34px}
+.barra{display:grid;gap:12px}
+.barra .fila{display:flex;justify-content:space-between;align-items:baseline;font-size:40px;color:var(--star)}
+.barra .fila b{font-family:"Chillax",sans-serif;font-weight:500;font-size:52px}
+.barra .riel{height:44px;border-radius:22px;background:rgb(255 255 255 / .07);overflow:hidden}
+.barra .riel i{display:block;height:100%;border-radius:22px;background:var(--cyan)}
+.barra.mala .riel i{background:linear-gradient(90deg,var(--rose),#ff8cc4)}
+.barra.mala .fila b{color:var(--rose)}
+.barra.meta .riel{background:transparent;border:3px dashed color-mix(in oklab,var(--cyan) 60%,transparent)}
+.barra.meta .riel i{background:color-mix(in oklab,var(--cyan) 30%,transparent)}
+.barra.meta .fila b{color:var(--cyan)}
+
+/* 3: pesos como bloques */
+.pesos{display:flex;align-items:flex-end;gap:60px}
+.peso{flex:1;display:flex;flex-direction:column;gap:18px}
+.peso .caja{border-radius:28px;background:var(--cyan);opacity:.85}
+.peso.mala .caja{background:linear-gradient(180deg,#ff8cc4,var(--rose));opacity:1}
+.peso .cifra{font-family:"Chillax",sans-serif;font-size:84px;color:var(--star);line-height:1}
+.peso.mala .cifra{color:var(--rose)}
+.peso .quien{font-size:36px;color:var(--ink)}
+
+/* 6: dos cifras */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.dos div{display:grid;gap:16px;padding:40px;border-radius:32px;border:2px solid var(--borde);background:rgb(255 255 255 / .03)}
+.dos .display{font-size:104px;color:var(--rose);white-space:nowrap}
+.dos p{font-size:36px;line-height:1.3;color:var(--star)}
+
+/* 7: el concepto */
+.l7 .cuerpo{gap:30px}
+.l7 h2{font-size:80px}
+.l7 .junto{display:grid;grid-template-columns:420px 1fr;gap:64px;align-items:center}
+.telefono{position:relative;border-radius:60px;padding:16px;background:#121626;border:2px solid var(--borde);box-shadow:0 40px 120px rgb(0 0 0 / .6),0 0 0 2px color-mix(in oklab,var(--cyan) 30%,transparent)}
+.telefono img{display:block;width:100%;border-radius:48px}
+.sello{position:absolute;bottom:-22px;right:-40px;transform:rotate(-5deg);background:var(--rose);color:var(--void);font-size:26px;letter-spacing:.06em;text-transform:uppercase;padding:14px 22px;border-radius:16px;box-shadow:0 12px 40px rgb(255 95 168 / .4)}
+.lista{display:grid;gap:34px}
+.lista li{list-style:none;display:grid;grid-template-columns:64px 1fr;gap:20px;font-size:40px;line-height:1.25;color:var(--star)}
+.lista li span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--cyan);color:var(--void);font-family:"Chillax",sans-serif;font-size:32px}
+.url{font-size:32px;color:var(--cyan)}
+
+/* 8: cierre */
+.l8 .cuerpo{align-items:flex-start}
+.logo{width:220px;height:220px}
+.boton{display:inline-block;font-family:"Chillax",sans-serif;font-size:52px;color:var(--void);background:var(--cyan);padding:28px 48px;border-radius:999px}
+</style>
+</head>
+<body>
+
+<!-- 1. Portada -->
+<section class="lamina l1" id="l1">
+  <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>1/8</span></p>
+  <div class="cuerpo">
+    <div class="antes">
+      <div class="navegador"><i></i><i></i><i></i><span class="mono">fonasa.cl</span></div>
+      <img src="recursos/fonasa-real-pc.webp" alt="Captura de la portada de fonasa.cl">
+      <p class="rotulo mono">Sitio real · captura del 10 dic 2026</p>
+      <div class="crono">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="44" fill="#05060b" stroke="rgb(255 255 255 / .1)" stroke-width="4"/>
+          <!-- 8,4 s sobre una vuelta de 10 s -->
+          <circle cx="50" cy="50" r="44" fill="none" stroke="#ff5fa8" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="84 100"/>
+          <!-- marca de 2,5 s, lo recomendado -->
+          <circle cx="50" cy="50" r="44" fill="none" stroke="#6fe3ff" stroke-width="8" pathLength="100" stroke-dasharray="0.8 100" stroke-dashoffset="-24.6"/>
+        </svg>
+        <p class="num display"><span data-dato>8,4</span><small> s</small></p>
+      </div>
+    </div>
+    <h1>8,4 segundos.</h1>
+    <p class="texto">Eso tardó la portada de Fonasa en mostrar su contenido principal, <em>en una simulación de teléfono móvil.</em></p>
+  </div>
+  <p class="pie mono">Medición independiente del <strong data-dato>9 de diciembre de 2026</strong> con PageSpeed Insights. <span class="desliza">Desliza →</span></p>
+</section>
+
+<!-- 2. ¿Es mucho? -->
+<section class="lamina" id="l2">
+  <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>2/8</span></p>
+  <div class="cuerpo">
+    <h2>¿Es mucho?</h2>
+    <div class="barras">
+      <div class="barra mala"><p class="fila"><span>Fonasa</span><b data-dato>8,4 s</b></p><p class="riel"><i style="width:100%"></i></p></div>
+      <div class="barra meta"><p class="fila"><span>Lo recomendado</span><b>2,5 s o menos</b></p><p class="riel"><i style="width:29.8%"></i></p></div>
+      <div class="barra"><p class="fila"><span>ClaveÚnica</span><b data-dato>1,7 s</b></p><p class="riel"><i style="width:20.2%"></i></p></div>
+      <div class="barra"><p class="fila"><span>ChileAtiende</span><b data-dato>1,5 s</b></p><p class="riel"><i style="width:17.9%"></i></p></div>
+    </div>
+    <p class="texto">Fonasa tarda <em>más del triple</em> de lo recomendado. Y se puede: ChileAtiende tarda 1,5 s y ClaveÚnica 1,7 s.</p>
+  </div>
+  <p class="pie mono">Tiempo hasta mostrar el contenido principal, en una simulación de teléfono móvil. PageSpeed Insights, <strong data-dato>9 dic 2026</strong>. Una medición por sitio.</p>
+</section>
+
+<!-- 3. ¿Por qué tarda? -->
+<section class="lamina" id="l3">
+  <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>3/8</span></p>
+  <div class="cuerpo">
+    <h2>¿Por qué tarda?</h2>
+    <p class="texto">La portada pesa <em>casi 3 MB.</em> ChileAtiende pesa 1 MB.</p>
+    <div class="pesos">
+      <div class="peso mala"><p class="cifra" data-dato>2,9 MB</p><div class="caja" style="height:420px"></div><p class="quien">Fonasa</p></div>
+      <div class="peso"><p class="cifra" data-dato>1,0 MB</p><div class="caja" style="height:143px"></div><p class="quien">ChileAtiende</p></div>
+    </div>
+  </div>
+  <p class="pie mono">Peso total de la portada, en una simulación de teléfono móvil. PageSpeed Insights, <strong data-dato>9 dic 2026</strong>.</p>
+</section>
+
+<!-- 4. Las fotos -->
+<section class="lamina" id="l4">
+  <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>4/8</span></p>
+  <div class="cuerpo">
+    <p class="etiqueta mono">Las fotos</p>
+    <p class="enorme display chica" data-dato>506<small> KB</small></p>
+    <p class="texto">Las imágenes podrían pesar <em>506 KB menos</em> sin que se note la diferencia.</p>
+    <figure class="foto">
+      <img src="recursos/fonasa-real-foto.webp" alt="La foto grande de la portada de fonasa.cl">
+      <figcaption class="mono">La portada abre con una foto a todo el ancho · sitio real, captura del 10 dic 2026</figcaption>
+    </figure>
+    <p class="suave">Un formato más liviano las achica sin perder calidad a la vista.</p>
+  </div>
+  <p class="pie mono">Estimación de PageSpeed Insights, en una simulación de teléfono móvil, <strong data-dato>9 dic 2026</strong>.</p>
+</section>
+
+<!-- 5. El código -->
+<section class="lamina" id="l5">
+  <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>5/8</span></p>
+  <div class="cuerpo">
+    <p class="etiqueta mono">El código</p>
+    <p class="enorme display" data-dato>467<small> KB</small></p>
+    <p class="texto">El celular descarga <em>467 KB de código</em> que la portada no usa.</p>
+    <p class="suave">Igual tiene que bajarlo y leerlo antes de terminar de cargar.</p>
+  </div>
+  <p class="pie mono">Estimación de PageSpeed Insights, en una simulación de teléfono móvil, <strong data-dato>9 dic 2026</strong>.</p>
+</section>
+
+<!-- 6. La espera -->
+<section class="lamina" id="l6">
+  <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>6/8</span></p>
+  <div class="cuerpo">
+    <p class="etiqueta mono">La espera</p>
+    <h2>Dos esperas que se pueden evitar</h2>
+    <div class="dos">
+      <div><p class="display" data-dato>1,8 s</p><p>Hay archivos que frenan la primera vista. Sin ellos, la página podría mostrarse hasta 1,8 s antes.</p></div>
+      <div><p class="display" data-dato>1,7 MB</p><p>Quien vuelve a entrar descarga de nuevo 1,7 MB que el celular podría haber guardado.</p></div>
+    </div>
+  </div>
+  <p class="pie mono">Estimaciones de PageSpeed Insights, en una simulación de teléfono móvil, <strong data-dato>9 dic 2026</strong>.</p>
+</section>
+
+<!-- 7. Cómo lo haría yo -->
+<section class="lamina l7" id="l7">
+  <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>7/8</span></p>
+  <div class="cuerpo">
+    <h2>Cómo lo haría yo</h2>
+    <div class="junto">
+      <div class="telefono">
+        <img src="recursos/concepto-fonasa.png" alt="Captura del concepto de Fonasa hecho por Dicarch">
+        <p class="sello mono">Concepto no oficial</p>
+      </div>
+      <ol class="lista">
+        <li><span>1</span>Fotos en formato liviano.</li>
+        <li><span>2</span>Cargar solo el código que se usa.</li>
+        <li><span>3</span>Mostrar primero lo importante: los trámites más buscados.</li>
+        <li><span>4</span>Un plan B a la vista cuando el sistema falla.</li>
+      </ol>
+    </div>
+    <p class="url mono">conceptos.dicarch.com/fonasa</p>
+  </div>
+  <p class="pie mono"><strong>Concepto no oficial de Dicarch.</strong> No tiene relación con Fonasa. Es una maqueta: no hace trámites ni recibe datos.</p>
+</section>
+
+<!-- 8. Cierre -->
+<section class="lamina l8" id="l8">
+  <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>8/8</span></p>
+  <div class="cuerpo">
+    <img class="logo" src="recursos/logo-dicarch.webp" alt="Logo de Dicarch">
+    <h2>¿Tu tienda online también tarda en cargar?</h2>
+    <p class="texto">Mídela gratis, con la misma herramienta que usé para Fonasa.</p>
+    <p class="boton">binker.dicarch.com</p>
+  </div>
+  <p class="pie mono">Dicarch mejora la velocidad y el diseño de sitios web. <strong>dicarch.com</strong></p>
+</section>
+
+</body>
+</html>

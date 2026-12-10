@@ -11,7 +11,8 @@
     "presupuesto": "node scripts/presupuesto.mjs",
     "test": "node scripts/test-server.mjs",
     "verificar": "npm run build && npm run presupuesto && npm run reglas && npm test",
-    "reglas": "node scripts/reglas.mjs"
+    "reglas": "node scripts/reglas.mjs",
+    "carrusel": "node scripts/carrusel-fonasa.mjs"
   },
   "engines": {
     "node": ">=22.0.0"

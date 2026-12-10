@@ -69,7 +69,7 @@ main{flex:1}
 /* --- franja "Concepto no oficial" (regla 1) --- */
 /* Fija arriba y siempre visible. Va en el flujo (sticky, no fixed): ocupa su
    espacio desde el primer pintado y no mueve nada. */
-.franja{position:sticky;inset-block-start:0;z-index:10;background:var(--deep);border-block-end:2px solid var(--rose);color:var(--star);font-size:.875rem;line-height:1.4}
+.franja{position:sticky;inset-block-start:0;z-index:10;background:var(--deep);border-block-end:2px solid var(--rose);color:var(--star);font-family:var(--font-body);font-size:.875rem;line-height:1.4}
 .franja .shell{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding-block:8px}
 .franja strong{font-weight:400;color:var(--rose)}
 .franja a{color:var(--cyan);display:inline-block;min-block-size:24px}
@@ -111,6 +111,15 @@ main{flex:1}
 .mini .m-recibo{margin-top:0.8em;padding:0.7em 0.8em;border-radius:0.8em;border:1px dashed var(--borde-vivo);font-family:var(--font-mono);font-size:0.85em;color:var(--star)}
 
 .mini .m-sep{margin-top:.8em}
+/* Fonasa: identidad inspirada (verde azulado, tarjetas blancas), como el concepto. */
+.mini.m-fonasa{background:linear-gradient(180deg,#e3f0f0 0 34%,#f5f8f7 34%);color:#4f5d62;font-family:Roboto,system-ui,sans-serif}
+.mini.m-fonasa::before{background:rgb(0 0 0 / .12)}
+.mini.m-fonasa .m-sello{color:#b3343f}
+.mini.m-fonasa .m-t{font-family:inherit;font-weight:700;color:#1b6b78}
+.mini.m-fonasa .m-alerta{background:#fbeced;border-color:#e7b9bd;color:#1f2a2c}
+.mini.m-fonasa .m-grid{padding:0.6em;border-radius:0.9em;background:#1d6672}
+.mini.m-fonasa .m-grid span{background:#fff;border-color:transparent;color:#14211f;min-height:3.8em}
+.mini.m-fonasa .m-grid span::before{background:#1b6b78;opacity:.25}
 
 /* ===== Animaciones ===== */
 /* Parte en .01 y no en 0: Chrome no registra el contenido principal (LCP)
@@ -199,3 +208,14 @@ main{flex:1}
   background:radial-gradient(60% 120% at 0% 0%,color-mix(in oklab,var(--cyan) 16%,transparent),transparent 60%),radial-gradient(60% 120% at 100% 100%,color-mix(in oklab,var(--rose) 14%,transparent),transparent 60%),var(--deep)}
 @media (width>=52rem){.binker{grid-template-columns:1fr auto}}
 .binker h2{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.25rem);margin:6px 0 10px}
+
+/* ===== Páginas de concepto (regla 3) =====
+   Cada concepto define sus colores --fx-* (claro y oscuro) inspirados en la
+   institución. La franja y el pie siguen siendo de Dicarch, para que se note
+   dónde termina el concepto. */
+body.concepto{background:var(--fx-fondo);color:var(--fx-texto);font-family:var(--fx-font);color-scheme:var(--fx-esquema,light)}
+.concepto main :is(h1,h2,h3){font-family:var(--fx-font-titulo,var(--fx-font));font-weight:var(--fx-peso-titulo,600);color:var(--fx-titulo);letter-spacing:-.01em}
+.concepto main a{color:var(--fx-enlace)}
+.concepto main :focus-visible{outline-color:var(--fx-foco)}
+.concepto ::selection{background:var(--fx-primario);color:var(--fx-sobre-primario)}
+.concepto .pie{margin-top:0;background:var(--void);color:var(--ink);font-family:var(--font-body)}

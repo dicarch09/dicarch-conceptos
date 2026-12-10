@@ -13,7 +13,12 @@ Sitio `conceptos.dicarch.com`: rediseños conceptuales (no oficiales) de sitios 
 ## Reglas de los conceptos (no negociables)
 1. Cada página lleva una franja fija y visible: "Concepto no oficial de Dicarch. No tiene relación con [institución]", con un enlace al sitio real.
 2. **Ningún formulario funcional.** No se piden ni se envían RUT, claves, ClaveÚnica ni datos personales. Si un concepto muestra un campo, va desactivado y dice al lado que es una demostración.
-3. Ni logos ni colores oficiales en el concepto. Se usa la identidad visual de Dicarch. El logo oficial solo puede aparecer en una captura del "antes".
+3. **Identidad inspirada, nunca copiada.** El concepto se tiene que reconocer a simple vista como el sitio de la institución, pero rediseñado:
+   - colores de la misma familia, no los exactos; el estilo general del sitio, mejorado; el nombre de la institución en texto;
+   - modo claro y oscuro;
+   - nunca el logo oficial, ni la barra o el escudo de Gobierno de Chile;
+   - la franja y el pie siguen siendo de Dicarch, para que se note dónde termina el concepto;
+   - el logo oficial solo puede aparecer en una captura del "antes".
 4. Ningún subdominio ni ruta que imite un dominio oficial (nada de `sii.dicarch.com`). Las rutas son `conceptos.dicarch.com/<nombre>`.
 5. Las páginas de conceptos van con `noindex` (meta `robots` y encabezado `X-Robots-Tag`). La portada de conceptos sí se puede indexar. No bloquear los conceptos en `robots.txt`, porque entonces Google no ve el `noindex`.
 6. **Honestidad de cifras.**

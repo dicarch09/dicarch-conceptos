@@ -9,9 +9,15 @@ interface Props {
   noindex?: boolean;
   /** Animación de entrada del encabezado (solo en la portada). */
   animarEntrada?: boolean;
+  /**
+   * true en los conceptos: la página toma la identidad (inspirada) de la
+   * institución, con modo claro y oscuro. Sin el fondo espacial ni el
+   * encabezado de Dicarch; la franja y el pie de Dicarch se mantienen.
+   */
+  concepto?: boolean;
 }
 
-const { title, description, noindex = false, animarEntrada = false } = Astro.props;
+const { title, description, noindex = false, animarEntrada = false, concepto = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const anio = new Date().getFullYear();
 ---
@@ -23,8 +29,8 @@ const anio = new Date().getFullYear();
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" content="#05060b" />
-    <meta name="color-scheme" content="dark" />
+    {concepto ? <meta name="color-scheme" content="light dark" /> : <meta name="theme-color" content="#05060b" />}
+    {!concepto && <meta name="color-scheme" content="dark" />}
     <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
     <link rel="preload" href="/fonts/chillax-500.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin />
@@ -72,19 +78,24 @@ const anio = new Date().getFullYear();
         });
       })();
     </script>
+    <slot name="head" />
   </head>
-  <body>
+  <body class:list={{ concepto }}>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <div class="fondo" aria-hidden="true"></div>
+    {!concepto && <div class="fondo" aria-hidden="true"></div>}
     <slot name="franja" />
-    <header class:list={['shell tope', { entrada: animarEntrada }]} style="--i:0">
-      <a class="marca" href="/">Dicarch <span>Conceptos</span></a>
-      <nav class="nav" aria-label="Secciones">
-        <a href="/#conceptos">Conceptos</a>
-        <a href="/#como">Cómo trabajamos</a>
-        <a href="/#binker">Mide tu sitio</a>
-      </nav>
-    </header>
+    {
+      !concepto && (
+        <header class:list={['shell tope', { entrada: animarEntrada }]} style="--i:0">
+          <a class="marca" href="/">Dicarch <span>Conceptos</span></a>
+          <nav class="nav" aria-label="Secciones">
+            <a href="/#conceptos">Conceptos</a>
+            <a href="/#como">Cómo trabajamos</a>
+            <a href="/#binker">Mide tu sitio</a>
+          </nav>
+        </header>
+      )
+    }
     <main id="contenido">
       <slot />
     </main>
