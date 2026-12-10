@@ -26,7 +26,7 @@ export const conceptos: Concepto[] = [
     sitioReal: 'https://www.fonasa.cl',
     propuesta: 'Los trámites más buscados a la vista y un plan B claro cuando el sistema falla.',
     medido: 'Medido: 8,4 s · 2,9 MB',
-    publicado: false,
+    publicado: true,
   },
   {
     slug: 'sii',
