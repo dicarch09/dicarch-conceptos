@@ -5,11 +5,12 @@
 // Reglas: sin formularios, sin logos ni colores de Fonasa, cifras medidas con
 // fecha y "en una simulación de teléfono móvil".
 import Concepto from '../layouts/Concepto.astro';
-import { medicion, coma } from '../data/mediciones';
+import { medicion, maquetas, coma } from '../data/mediciones';
 
 const real = medicion.sitios.find((s) => s.nombre === 'Fonasa');
 if (!real) throw new Error('Falta la medición de Fonasa en mediciones.ts');
 const telefono = '600 360 3000';
+const maqueta = maquetas.fonasa;
 
 const tareas = [
   { id: 'bono', titulo: 'Comprar un bono', sub: 'En línea con ClaveÚnica o en una sucursal', icono: 'bono', enLinea: true },
@@ -216,9 +217,10 @@ const tareas = [
     </ul>
 
     <p class="aviso revelar pendiente">
-      <strong>Medición de esta maqueta: pendiente.</strong> La publicamos después de medirla en línea con Binker, con
-      la misma herramienta y en una simulación de teléfono móvil. No la comparamos en velocidad con el sitio real:
-      la maqueta no tiene el sistema de Fonasa detrás.
+      <strong>Esta maqueta, medida:</strong> se mostró en {coma(maqueta.segundos)} s, con puntaje {maqueta.puntaje},
+      pesó {maqueta.pesoKB} KB y no se movió al cargar ({maqueta.cls}), en una simulación de teléfono móvil. Medido
+      el {maqueta.fecha} con {maqueta.herramienta}; una medición, los resultados pueden variar. No la comparamos en
+      velocidad con el sitio real: la maqueta no tiene el sistema de Fonasa detrás.
     </p>
   </section>
 
