@@ -38,6 +38,7 @@ const url = (fin) => {
 };
 const U = {
   sucursales: url('/fonasa/atencion/sucursales'),
+  terreno: url('/fonasa/atencion/en-terreno'),
   agendar: url('/fonasa/atencion/agendar-visita'),
   pagar: url('/sala/beneficiario/cotizaciones/pagar'),
   cuotas: url('/sala/beneficiario/deudas-y-prestamos/cuotas-del-prestamo'),
@@ -111,13 +112,49 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
   revisar((await globo(p)).includes('¿En qué comuna le queda mejor?'), donde('sucursales: no pregunta la comuna'));
   revisar(!(await papel()).includes('Ana Rojas'), donde('sucursales: el hall no debería saber quién es'));
   await accesible('sucursales, pregunta');
-  await p.click('#resp [data-a=gres][data-v="comuna:0"]');
+  // El plano de Santiago: 37 comunas que se levantan con su nombre y se eligen tocándolas.
+  revisar((await p.locator('#cont .mz-plano-svg .mz-cm').count()) === 37, donde('sucursales: el plano no trae las 37 comunas'));
+  revisar((await p.locator('#resp .mz-lista-com .mz-chip').count()) === 52, donde('sucursales: la lista no trae las 52 comunas'));
+  await p.$eval('#cont .mz-plano-svg', (e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await p.waitForTimeout(150); // al desplazarse, la comuna levantada baja: que pase antes de mover el mouse
+  const flo = await p.locator('#cont .mz-cm[aria-label="La Florida"]').boundingBox();
+  await p.mouse.move(flo.x + flo.width * 0.45, flo.y + flo.height * 0.4);
+  await p.waitForTimeout(250);
+  const alza = await p.evaluate(() => ({
+    copia: document.querySelectorAll('#cont .mz-cm.alza').length,
+    tip: document.querySelector('.mz-plano-tip:not([hidden])')?.textContent ?? '',
+    anima: document.getAnimations().some((a) => a.animationName === 'mz-alza'),
+  }));
+  revisar(alza.copia === 1 && alza.tip.startsWith('La Florida'), donde(`sucursales: la comuna no se levanta con su nombre (${JSON.stringify(alza)})`));
+  revisar(!opciones.reducedMotion || !alza.anima, donde('sucursales: la comuna se anima con "reducir movimiento"'));
+  await p.mouse.move(2, 2);
+  await p.focus('#cont .mz-cm[aria-label="Santiago"]');
+  await p.keyboard.press('ArrowRight');
+  const vecina = await p.evaluate(() => document.activeElement?.getAttribute('aria-label'));
+  revisar(vecina === 'Ñuñoa' || vecina === 'Providencia', donde(`sucursales: la flecha derecha desde Santiago lleva a ${vecina}`));
+  await p.click('#cont .mz-cm[aria-label="Ñuñoa"]');
+  await esperaGlobo(p, 'Aquí tiene'); // el papel cambia en el cuadro siguiente al toque
   revisar((await globo(p)).startsWith('Aquí tiene la sucursal más cerca'), donde('sucursales: no responde'));
   revisar((await papel()).includes('Sucursal de ejemplo en Ñuñoa'), donde('sucursales: la comuna no llega al papel'));
   revisar((await foco(p)).includes('carpeta'), donde('sucursales: el foco no va a la pestaña'));
   await accesible('sucursales, papel');
   const su = await bajar(p, () => p.click('#cont .mz-pestana[data-a=llevar]'), donde('sucursales'));
   revisar(su.nombre === 'sucursales.pdf', donde(`el PDF de sucursales se llama ${su.nombre}`));
+  // "Cambiar" vuelve al plano (el mismo dibujo); la lista sirve para las comunas fuera de él.
+  await p.click('#cont [data-a=gedit]');
+  await p.waitForTimeout(150);
+  revisar((await p.locator('#cont .mz-plano-svg .mz-cm').count()) === 37, donde('sucursales: "Cambiar" no vuelve al plano'));
+  revisar((await p.evaluate(() => document.activeElement?.classList.contains('mz-cm'))) === true, donde('sucursales: al cambiar, el foco no va al plano'));
+  await p.click('#resp .mz-lista-com summary');
+  await p.click('#resp .mz-chip:text-is("Colina")');
+  revisar((await papel()).includes('Sucursal de ejemplo en Colina'), donde('sucursales: la lista no elige la comuna'));
+  /* ---- Fonasa en terreno: el mismo plano, con el teclado ---- */
+  await ir(U.terreno);
+  revisar((await globo(p)).includes('¿En qué comuna vive?'), donde('terreno: no pregunta la comuna'));
+  await p.focus('#cont .mz-cm[aria-label="Maipú"]');
+  await p.keyboard.press('Enter');
+  await esperaGlobo(p, 'Le dejo la próxima visita');
+  revisar((await papel()).includes('Plaza de Maipú'), donde('terreno: Enter no elige la comuna del plano'));
 
   /* ---- solicitud con dos preguntas, en el hall ---- */
   await ir(U.agendar);

@@ -274,6 +274,7 @@ Al final de cada fase: detenerse, mostrar capturas en celular y escritorio, clar
 4. **Credencial.** Llave de ClaveÚnica, credencial que se arma, billetera apilada, salas de oficina invertidas, tótem con número.
 5. **Objetos nuevos.** Timbre en certificados, cheque y lector en las devoluciones, folletos.
 6. **Cierre.** Escritorio, reducir movimiento, letra al 200 %, contraste, prueba en el equipo de referencia, cifras con fecha.
+7. **Plano de Santiago.** En "Sucursales" y "Fonasa en terreno" la comuna se elige en un plano de las 37 comunas del Gran Santiago (`src/data/mesa/plano.ts`, el mismo dibujo que `docs/referencia/santiago-comunas.svg`; prototipo en `docs/referencia/fonasa-mapa-v1.html`). Al pasar el mouse o llegar con las flechas, la comuna se levanta con su sombra y su nombre; al tocarla se marca con la luz del lugar y el papel cambia en el cuadro siguiente. Las 52 comunas de la región también están en una lista, que en el celular sirve para las comunas chicas. El dibujo es una simplificación de Dicarch, no un mapa oficial: lo arma el servidor y no viaja en el JavaScript. "Agendar una visita" sigue con sus botones.
 
 ## Preguntas abiertas
 

@@ -2,6 +2,7 @@
 // Generado desde docs/referencia/fonasa-mesa-v8.html (TRAM, G(...), FOLLETOS,
 // INTENTS). Las personas, montos y folios son de ejemplo.
 import type { SalaId } from './salas';
+import { COMUNAS_RM } from './comunas';
 
 /** Pregunta de una ventanilla de molde, que se contesta con botones. */
 export interface Pregunta {
@@ -11,6 +12,8 @@ export interface Pregunta {
   /** Lo que se pregunta desde la ventanilla. */
   q: string;
   ops: string[];
+  /** Se contesta tocando el plano de Santiago (o la lista de las 52 comunas). */
+  mapa?: boolean;
 }
 
 /** Ventanilla de molde: solicitud, consulta, pago o certificado (fase 3). */
@@ -191,13 +194,9 @@ export const TRAMITES: Tramite[] = [
         {
           "k": "comuna",
           "l": "Comuna",
-          "q": "¿En qué comuna le queda mejor?",
-          "ops": [
-            "Ñuñoa",
-            "La Florida",
-            "Maipú",
-            "Providencia"
-          ]
+          "q": "¿En qué comuna le queda mejor? Tóquela en el plano.",
+          "mapa": true,
+          "ops": COMUNAS_RM
         }
       ],
       "campos": [
@@ -231,13 +230,9 @@ export const TRAMITES: Tramite[] = [
         {
           "k": "comuna",
           "l": "Comuna",
-          "q": "¿En qué comuna vive?",
-          "ops": [
-            "Ñuñoa",
-            "La Florida",
-            "Maipú",
-            "Providencia"
-          ]
+          "q": "¿En qué comuna vive? Tóquela en el plano.",
+          "mapa": true,
+          "ops": COMUNAS_RM
         }
       ],
       "campos": [
