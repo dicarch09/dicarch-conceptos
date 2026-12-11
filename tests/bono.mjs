@@ -4,7 +4,8 @@
 //   llevarse el bono en PDF;
 // - comprar cotizando: mazo, filtro por comuna, deslizar, dejar en la mesa,
 //   comparar y elegir; corregir desde el paso 2;
-// - copia y devolución con la pila, incluido el bono recién comprado.
+// - copia y devolución con la pila, incluido el bono recién comprado (la
+//   devolución deja un cheque de demostración, fase 5).
 // Revisa lo que dicen desde la ventanilla, la luz de cada paso, el foco y que
 // no haya errores. Pasa axe-core (WCAG 2.2 AA) en cada momento de la mesa, en
 // claro y oscuro. Con "reducir movimiento", el mismo recorrido sin esperas.
@@ -155,9 +156,13 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
   await p.click('#resp [data-a=entregar]');
   await p.waitForFunction(() => document.querySelector('#globo')?.textContent?.startsWith('Recibido'), null, { timeout: 4000 }).catch(() => {});
   revisar((await p.textContent('#cont .mz-sello')).includes('Recibida'), donde('la solicitud no queda recibida'));
+  // Fase 5: el lector dice cuánto vuelve y cae un cheque de demostración.
+  revisar((await p.textContent('#lector [role=status]')).includes('Le devolvemos'), donde('el lector no dice lo que se devuelve'));
+  revisar(await p.isVisible('#cont .mz-cheque'), donde('no cae el cheque'));
+  revisar((await p.$$('#cont .mz-pestana')).length === 1, donde('la solicitud recibida no debería llevarse: se lleva el cheque'));
   await accesible('devolución, recibida');
-  const dv = await bajar(p, () => p.click('#cont .mz-pestana'), donde('devolución'));
-  revisar(dv.nombre === `devolucion-${folio}.pdf`, donde(`el comprobante se llama ${dv.nombre}`));
+  const dv = await bajar(p, () => p.click('#cont .mz-cheque .mz-pestana'), donde('devolución'));
+  revisar(dv.nombre === `cheque-CH-${folio.replace(/\D/g, '')}.pdf`, donde(`el cheque se llama ${dv.nombre}`));
   await p.goto(base + DEVOLUCION, { waitUntil: 'networkidle' });
   revisar(await p.isDisabled(`#cont [data-a=devolver][data-v="${folio}"]`), donde('un bono devuelto se puede devolver otra vez'));
 

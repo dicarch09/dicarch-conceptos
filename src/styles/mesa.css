@@ -150,7 +150,7 @@ html[data-tema=oscuro] .mz-luna{display:none}
 
 /* ---------- papeles ---------- */
 .mz-movible{position:relative}
-.mz-papel{position:relative;overflow:hidden;background:var(--m-papel);color:var(--m-papel-tinta);border-radius:4px;box-shadow:var(--m-sombra);padding:1rem .95rem;transform:rotate(-.4deg)}
+.mz-papel{position:relative;overflow:hidden;overflow:clip;background:var(--m-papel);color:var(--m-papel-tinta);border-radius:4px;box-shadow:var(--m-sombra);padding:1rem .95rem;transform:rotate(-.4deg)}
 .mz-papel-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;border-bottom:2px solid var(--m-papel-tinta);padding-bottom:.4rem;margin-bottom:.3rem}
 .mz .mz-papel h2{margin:0;font-size:.95rem;letter-spacing:.03em;text-transform:uppercase;line-height:1.2;color:var(--m-papel-tinta)}
 .mz-papel p{margin:.4rem 0 0}
@@ -456,3 +456,30 @@ html:not([data-ident]) .mz-carta-mini{background:linear-gradient(135deg,#4a5566,
 .mz-ticket ul{list-style:none;margin:0;padding:0}
 .mz .mz-ir{display:block;min-height:44px;margin-top:.45rem;border:1.5px solid #c2cad4;border-radius:10px;background:#f4f7fa;color:#18202b;text-align:left;padding:.45rem .7rem;text-decoration:none;font-weight:600}
 .mz-ir small{display:block;color:#5a6372;font-size:.75rem;font-weight:400}
+
+/* ================= Fase 5: objetos ================= */
+
+/* Timbre redondo de demostración al pie de los certificados. No imita el
+   sello de Fonasa: dice "Demostración · No válido" y lleva la fecha. */
+.mz-pie-cert{display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem;margin-top:.4rem}
+.mz-pie-cert .mz-mini{flex:1}
+.mz-timbre-redondo{flex:none;width:5.6rem;aspect-ratio:1;color:#6a2a86;opacity:.88;transform:rotate(-12deg);animation:mz-estampa .5s .45s cubic-bezier(.3,1.5,.5,1) backwards}
+.mz-timbre-redondo svg{display:block;width:100%;height:100%}
+@keyframes mz-estampa{from{transform:scale(1.8) rotate(-30deg);opacity:0}}
+
+/* Cheque de demostración: papel con trama de seguridad y la línea de números. */
+.mz-papel.mz-cheque{background:repeating-linear-gradient(135deg,#eaf3ee 0 7px,#e1eee6 7px 14px);border-left:6px solid #3f7d5c}
+.mz-cheque .mz-fila{border-bottom-color:#b7cbbd}
+.mz-cheque-linea{margin:.6rem 0 0;font:600 .72rem/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:#4b5f53}
+/* Cae por la ranura: llega de arriba (o de abajo, con la mesa invertida). */
+.mz-cae{animation:mz-cae .8s .6s cubic-bezier(.25,.9,.3,1) backwards}
+.mz-oficina .mz-cae{animation-name:mz-cae-abajo}
+@keyframes mz-cae{from{transform:translateY(-18rem) rotate(-7deg) scaleY(.35);opacity:0}55%{transform:translateY(.6rem) rotate(1.5deg);opacity:1}}
+@keyframes mz-cae-abajo{from{transform:translateY(18rem) rotate(7deg) scaleY(.35);opacity:0}55%{transform:translateY(-.6rem) rotate(-1.5deg);opacity:1}}
+/* El lector que devuelve: pantalla verde más grande. */
+.mz-lector.devuelve{width:8.5rem}
+.mz-lector.devuelve .mz-pantalla{font-size:.85rem;min-height:3.4rem;background:#d8f0cf}
+
+/* Folleto del hall. */
+.mz-folleto{border-top:6px solid hsl(var(--fh,205) 60% 40%)}
+.mz-folleto .mz-sello.ok{color:hsl(var(--fh,205) 60% 30%)}

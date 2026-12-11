@@ -271,7 +271,8 @@ export function pila(bonos: Bono[], hoy: string, accion: string, { elegido = '',
 /** Solicitud de devolución: borrador para entregar, o recibida para llevarse. */
 export function solicitudDev(b: Bono, ok: boolean, oficina = false) {
   const m = montos(b.prest, prof(b.prof).nivel);
-  return `<article class="mz-papel mz-movible${ok ? ' mz-llegando' : ''}" aria-labelledby="papel-dev"${ok ? ` data-pdf="${esc(`devolucion-${b.folio}`)}"` : ''}>
+  // Recibida, el comprobante que se lleva es el cheque (fase 5): la solicitud queda en la mesa.
+  return `<article class="mz-papel${ok ? '' : ' mz-movible'}" aria-labelledby="papel-dev">
     <div class="mz-papel-cab"><h2 id="papel-dev">Solicitud de devolución</h2><span class="mz-sello ${ok ? 'ok' : 'borrador'}">${ok ? 'Recibida' : 'Borrador'}</span></div>
     <dl>
       ${fila('Bono', esc(b.folio))}
@@ -281,6 +282,82 @@ export function solicitudDev(b: Bono, ok: boolean, oficina = false) {
       ${fila('Se le devuelve', pesos(m.usted), true)}
     </dl>
     <p class="mz-mini">Demostración. En el sitio real se pide una cuenta para el depósito. Aquí no se pide nada.</p>
-    ${ok ? pestana('llevar', 'Toque o arrastre a su carpeta para llevar el comprobante', oficina) : pestana('entregar', 'Toque o arrastre hacia la ventanilla para entregar', oficina)}
+    ${ok ? '' : pestana('entregar', 'Toque o arrastre hacia la ventanilla para entregar', oficina)}
   </article>`;
 }
+
+/* ---------- fase 5: timbre de certificado, cheque y lector que devuelve ---------- */
+
+/**
+ * Timbre redondo que se estampa al llegar un certificado: dice
+ * "Demostración" y la fecha. No imita el sello de Fonasa. `data-linea` lo
+ * pasa al PDF.
+ */
+export function timbreRedondo(hoy: string) {
+  const f = fechaCorta(hoy);
+  return `<div class="mz-timbre-redondo" role="img" aria-label="Timbre de demostración, ${esc(f)}" data-linea="Timbre: demostración, no válido, ${esc(f)}">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <defs><path id="mz-arco" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
+      <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="60" cy="60" r="35" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <text font-size="11" font-weight="700" fill="currentColor"><textPath href="#mz-arco" textLength="276" lengthAdjust="spacing">DEMOSTRACIÓN · NO VÁLIDO · DEMOSTRACIÓN · NO VÁLIDO ·</textPath></text>
+      <text x="60" y="55" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1" fill="currentColor">CONCEPTO</text>
+      <text x="60" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${esc(f)}</text>
+    </svg>
+  </div>`;
+}
+
+/** Pie de un certificado: la nota chica a la izquierda y el timbre a la derecha. */
+export const pieCertificado = (hoy: string, nota = 'Datos de ejemplo.') =>
+  `<div class="mz-pie-cert"><p class="mz-mini">${esc(nota)}</p>${timbreRedondo(hoy)}</div>`;
+
+const UNI = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte', 'veintiuno', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco', 'veintiséis', 'veintisiete', 'veintiocho', 'veintinueve'];
+const DEC = ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'];
+const CEN = ['', 'ciento', 'doscientos', 'trescientos', 'cuatrocientos', 'quinientos', 'seiscientos', 'setecientos', 'ochocientos', 'novecientos'];
+
+function hastaMil(n: number) {
+  if (n === 100) return 'cien';
+  const r = n % 100;
+  const resto = r < 30 ? UNI[r] : DEC[Math.floor(r / 10)] + (r % 10 ? ' y ' + UNI[r % 10] : '');
+  return [CEN[Math.floor(n / 100)], resto].filter(Boolean).join(' ');
+}
+// "uno" antes de "mil", "millones" o "pesos" se dice "un" (y "veintiuno", "veintiún").
+const apocope = (s: string) => s.replace(/veintiuno$/, 'veintiún').replace(/uno$/, 'un');
+
+/** Monto en palabras, como en un cheque: 7440 → "Siete mil cuatrocientos cuarenta pesos". */
+export function enPalabras(n: number) {
+  if (!n) return 'Cero pesos';
+  const mill = Math.floor(n / 1e6);
+  const miles = Math.floor(n / 1e3) % 1e3;
+  const resto = n % 1e3;
+  const partes: string[] = [];
+  if (mill) partes.push(mill === 1 ? 'un millón' : apocope(hastaMil(mill)) + ' millones');
+  if (miles) partes.push(miles === 1 ? 'mil' : apocope(hastaMil(miles)) + ' mil');
+  if (resto) partes.push(apocope(hastaMil(resto)));
+  const s = partes.join(' ') + (mill && !miles && !resto ? ' de pesos' : ' pesos');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+/** El lector, cuando la plata vuelve: lo dice en voz alta (role="status"). */
+export const lectorDevuelve = (monto: number) =>
+  `<div class="mz-fila-lector"><div class="mz-lector devuelve" id="lector"><span class="mz-pantalla" role="status"><span class="mz-sr">Lector de tarjeta: </span>Le devolvemos<br>${pesos(monto)}</span>${teclas}</div></div>`;
+
+/** Cheque de demostración que cae por la ranura y se lleva a la carpeta. */
+export function cheque(monto: number, folio: string, hoy: string, oficina = false) {
+  return `<article class="mz-papel mz-cheque mz-movible mz-cae" aria-labelledby="papel-cheque" data-pdf="${esc(`cheque-${folio}`)}">
+    <div class="mz-papel-cab"><h2 id="papel-cheque">Cheque de demostración</h2><span class="mz-sello ok">No cobrable</span></div>
+    <dl>
+      ${fila('Páguese a', esc(PERSONAS.ana.nombre))}
+      ${fila('La suma de', pesos(monto), true)}
+      ${fila('En palabras', esc(enPalabras(monto)))}
+      ${fila('Fecha', fechaCorta(hoy))}
+      ${fila('Folio', esc(folio))}
+    </dl>
+    <p class="mz-cheque-linea" aria-hidden="true">0000 1234 · DEMOSTRACIÓN</p>
+    <p class="mz-mini">No es un cheque real y el monto es de ejemplo. En el sitio real la devolución se deposita en su cuenta.</p>
+    ${pestana('llevar', 'Toque o arrastre a su carpeta para llevar el cheque', oficina)}
+  </article>`;
+}
+
+/** Lo que se le devuelve por un bono: lo que pagó usted. */
+export const devuelveBono = (b: Bono) => montos(b.prest, prof(b.prof).nivel).usted;

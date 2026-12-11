@@ -1,52 +1,17 @@
 ---
-// Página de una ventanilla. Las del bono (fase 2), las de molde (fase 3) y el
-// tótem (fase 4) ya funcionan; los folletos dejan un papel de muestra en la
-// mesa, para probar la carpeta, hasta que se armen en la fase 5.
-import Mesa from './Mesa.astro';
+// Página de una ventanilla: las del bono (fase 2), las de molde (fase 3), el
+// tótem (fase 4) y los folletos del hall (fase 5).
 import VentanillaBono from './VentanillaBono.astro';
 import VentanillaMolde from './VentanillaMolde.astro';
 import VentanillaTotem from './VentanillaTotem.astro';
-import { SALAS } from '../../data/mesa/salas';
-import { categoriaDe, faseDe } from '../../data/mesa/rutas';
+import VentanillaFolleto from './VentanillaFolleto.astro';
 import type { Tramite } from '../../data/mesa/tramites';
-import { PROPIOS } from '../../scripts/mesa/vista-molde';
 
 interface Props {
   tramite: Tramite;
 }
 
 const { tramite: t } = Astro.props;
-const s = SALAS[t.sala];
-const cat = categoriaDe(t);
-const oficina = s.oficina;
 const deBono = ['comprar', 'copia', 'devolucion'].includes(t.id);
-const deMolde = !!t.molde || PROPIOS.includes(t.id);
-// Nombre del PDF sin tildes ni espacios: algunos navegadores cambian por
-// "download" los nombres con ciertas letras con tilde.
-const nombrePdf = `muestra-${t.slug}`;
 ---
-{deBono ? <VentanillaBono tramite={t} /> : deMolde ? <VentanillaMolde tramite={t} /> : t.id === 'totem' ? <VentanillaTotem tramite={t} /> : (
-<Mesa
-  sala={t.sala}
-  tramite={t}
-  description={`Concepto no oficial de Dicarch: la ventanilla "${t.nombre}" de Fonasa, en formato mesa.`}
-  dice="Esta ventanilla se está armando. Le dejo un papel de muestra para que pruebe su carpeta."
-  llevable
->
-  <article class="mz-papel mz-movible mz-llegando" data-pdf={nombrePdf} aria-labelledby="papel-titulo">
-    <div class="mz-papel-cab">
-      <h2 id="papel-titulo">{t.nombre}</h2>
-      <span class="mz-sello borrador">Muestra</span>
-    </div>
-    <dl>
-      <div class="mz-fila"><dt>Lugar</dt><dd>{s.nombre}</dd></div>
-      <div class="mz-fila"><dt>Sección</dt><dd>{cat.nombre}</dd></div>
-      <div class="mz-fila"><dt>Se arma en</dt><dd>Fase {faseDe(t)}</dd></div>
-    </dl>
-    <p class="mz-mini">Papel de muestra para probar su carpeta.</p>
-    <button type="button" class:list={['mz-pestana', oficina ? 'arriba' : 'abajo']} data-a="llevar">
-      <span aria-hidden="true">{oficina ? '↑' : '↓'}</span> Toque o arrastre hasta su carpeta para llevarlo en PDF
-    </button>
-  </article>
-</Mesa>
-)}
+{deBono ? <VentanillaBono tramite={t} /> : t.folleto ? <VentanillaFolleto tramite={t} /> : t.id === 'totem' ? <VentanillaTotem tramite={t} /> : <VentanillaMolde tramite={t} />}

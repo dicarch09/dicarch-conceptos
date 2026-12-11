@@ -9,13 +9,20 @@ const AVISO = 'Concepto no oficial de Dicarch. No tiene relación con Fonasa. Do
 
 const limpio = (s: string | null | undefined) => (s ?? '').replace(/\s+/g, ' ').trim();
 
-/** Lee el papel: título (h2 o h3), filas (dt/dd), tablas y notas chicas. */
+/**
+ * Lee el papel: título (h2 o h3), filas (dt/dd), tablas, partes de un
+ * folleto, notas chicas y lo que trae su propia línea (el timbre).
+ */
 function leer(papel: Element): Linea[] {
   const L: Linea[] = [];
   const h = papel.querySelector('h2, h3');
   L.push(['t', limpio(h?.textContent) || 'Documento']);
-  papel.querySelectorAll('.mz-fila, tr, .mz-mini').forEach((n) => {
-    if (n.classList.contains('mz-fila')) {
+  papel.querySelectorAll('.mz-fila, tr, .mz-triptico section, [data-linea], .mz-mini').forEach((n) => {
+    if (n instanceof HTMLElement && n.dataset.linea) {
+      L.push(['n', n.dataset.linea]);
+    } else if (n.tagName === 'SECTION') {
+      L.push(['n', `${limpio(n.querySelector('h3')?.textContent)}: ${limpio(n.querySelector('p')?.textContent)}`]);
+    } else if (n.classList.contains('mz-fila')) {
       const dd = n.querySelector<HTMLElement>('dd');
       L.push(['n', `${limpio(n.querySelector('dt')?.textContent)}: ${limpio(dd?.innerText ?? dd?.textContent)}`]);
     } else if (n instanceof HTMLTableRowElement) {
