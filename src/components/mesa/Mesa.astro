@@ -1,34 +1,77 @@
 ---
-// Concepto Fonasa, formato mesa: el lugar (placa) y la mesa con la ranura.
-// En la fase 0 la mesa solo muestra un papel; el resto llega en la fase 1.
+// Concepto Fonasa, formato mesa: cada página es un lugar de la oficina.
+// Arriba la placa del lugar y la puerta; después el directorio con sus
+// ventanillas; abajo la mesa, con la ranura por donde le hablan y le pasan
+// papeles, y su carpeta. En las salas de oficina la mesa va invertida.
 import Concepto from '../../layouts/Concepto.astro';
 import Cabecera from './Cabecera.astro';
+import Puerta from './Puerta.astro';
+import Directorio from './Directorio.astro';
 import { SALAS, type SalaId } from '../../data/mesa/salas';
+import type { Tramite } from '../../data/mesa/tramites';
 import '../../styles/mesa.css';
 
 interface Props {
   sala: SalaId;
+  tramite?: Tramite;
   description: string;
+  /** Nombre de la página para la pestaña del navegador (además del de la sala). */
+  titulo?: string;
+  /** Lo que dicen desde la ventanilla al llegar. */
+  dice: string;
+  /** Texto de la ranura. */
+  ranura?: string;
+  /** Hay un papel listo para llevarse a la carpeta. */
+  llevable?: boolean;
 }
 
-const { sala, description } = Astro.props;
+const { sala, tramite, description, titulo, dice, llevable = false } = Astro.props;
 const s = SALAS[sala];
+const ranura =
+  Astro.props.ranura ?? (tramite ? (tramite.folleto ? 'Folletos' : tramite.id === 'totem' ? 'Tótem' : tramite.nombre) : 'Atención');
+const tituloPagina = [tramite?.nombre ?? titulo, sala === 'hall' && !tramite && !titulo ? undefined : s.nombre]
+  .filter(Boolean)
+  .join(' · ');
 ---
-<Concepto slug="fonasa" description={description} titulo={sala === 'hall' ? undefined : s.nombre}>
-  <div class="mz">
+<Concepto slug="fonasa" description={description} titulo={tituloPagina || undefined}>
+  <div class="mz" data-sala={sala}>
     <Cabecera />
-    <div class="mz-placa">
-      <h1>{s.nombre}<small>{s.bajada}</small></h1>
-    </div>
-    <section class:list={['mz-mesa', { 'mz-oficina': s.oficina }]} aria-label="Su mesa">
-      <div class="mz-mostrador" aria-hidden="true"><span class="mz-ranura"></span></div>
-      <div class="mz-sobre">
-        <slot />
+    <div class="mz-escena">
+      <div class="mz-lugar">
+        <div class="mz-placa">
+          <h1>
+            {s.nombre}{tramite && <span class="mz-sr">, ventanilla {tramite.nombre}</span>}
+            {titulo && !tramite && <span class="mz-sr">, {titulo}</span>}
+            <small>{s.bajada}</small>
+          </h1>
+        </div>
+        <Puerta sala={sala} />
       </div>
-    </section>
+      <Directorio sala={sala} actual={tramite} />
+      <section class:list={['mz-mesa', { 'mz-oficina': s.oficina, 'con-tramite': !!tramite }]} id="mesa" aria-label="Su mesa">
+        <div class="mz-mostrador" aria-hidden="true"><span class="mz-ranura">{ranura}</span></div>
+        <div class="mz-dialogo">
+          <p id="dialogo" tabindex="-1">
+            <span class="mz-sr">Desde la ventanilla le dicen: </span><span id="globo" aria-live="polite">{dice}</span>
+          </p>
+          <div class="mz-resp" id="resp" aria-label="Sus respuestas"><slot name="respuestas" /></div>
+        </div>
+        <div class="mz-cont" id="cont"><slot /></div>
+        <button class="mz-carpeta" id="carpeta" type="button">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3zM12 12v5M9.5 14.5L12 17l2.5-2.5" /></svg>
+          <span><b>Su carpeta</b>{llevable ? 'Toque o arrastre el papel hasta aquí para llevarlo en PDF' : 'Aquí se guardan en PDF los papeles que se lleva'}</span>
+          <span class="mz-cuenta" id="carpeta-cuenta" aria-hidden="true" hidden></span><span class="mz-sr" id="carpeta-sr"></span>
+        </button>
+      </section>
+    </div>
     <div class="mz-aviso">
       <p>Personas, profesionales, centros, folios y la mayoría de los valores son de ejemplo.</p>
-      <p>Nada de lo que hace aquí se envía a ninguna parte. Se critica el sitio, no a quienes trabajan en Fonasa.</p>
+      <p>Nada de lo que hace aquí se envía a ninguna parte. Los PDF se arman en su propio teléfono y dicen que son de demostración. Se critica el sitio, no a quienes trabajan en Fonasa.</p>
     </div>
   </div>
+  <div class="mz-toast" id="toast" role="status"></div>
 </Concepto>
+
+<script>
+  import '../../scripts/mesa';
+</script>

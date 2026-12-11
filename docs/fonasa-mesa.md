@@ -5,7 +5,7 @@ Brief del dueño (11 de diciembre de 2026), salido de una conversación aparte c
 ## Ajustes acordados
 
 - **Repositorio:** vive en `dicarch-conceptos` (conceptos.dicarch.com), que ya es Astro estático. Responde la primera pregunta abierta.
-- **Rutas:** regla 4 de `CLAUDE.md`, todo bajo `/fonasa` y sin barra final. Hall: `/fonasa`. Salas: `/fonasa/sala/beneficiario`, `/fonasa/sala/prestador`, `/fonasa/sala/empleador`. Ventanillas: `/fonasa/sala/<rol>/<categoría>/<trámite>`, por ejemplo `/fonasa/sala/beneficiario/bonos/comprar`.
+- **Rutas:** regla 4 de `CLAUDE.md`, todo bajo `/fonasa` y sin barra final. Hall: `/fonasa`. Salas: `/fonasa/sala/beneficiario`, `/fonasa/sala/prestador`, `/fonasa/sala/empleador`. Ventanillas de sala: `/fonasa/sala/<rol>/<categoría>/<trámite>`, por ejemplo `/fonasa/sala/beneficiario/bonos/comprar`. Ventanillas y folletos del hall: `/fonasa/<categoría>/<trámite>`, por ejemplo `/fonasa/atencion/sucursales`. Puerta con llave: `/fonasa/entrar`. Las direcciones salen de `src/data/mesa/rutas.ts`.
 - **Reemplaza al Fonasa anterior desde la fase 0.** El concepto anterior (portada, bono en 5 pasos, trámites por tema, fichas, asistente, sucursales) queda en el historial de git (PR #7 a #10).
 - **Franja:** enlaza a `https://www.fonasa.gob.cl/`.
 - **Carrusel de Instagram:** espera a que la mesa esté lista. `scripts/carrusel-fonasa.mjs` y las láminas actuales muestran el concepto anterior; se rehacen al final.
@@ -15,12 +15,17 @@ Brief del dueño (11 de diciembre de 2026), salido de una conversación aparte c
 - **Franja y pie:** siguen siendo los de Dicarch, con sus fuentes. Dentro del concepto, letra del sistema.
 - **Prueba en el notebook de referencia (Celeron 3955U):** la hace el dueño.
 
+## Hecho por fase
+
+- **Fase 0:** base, colores claro y oscuro, salas con su dirección y pruebas (PR #11).
+- **Fase 1, el lugar:** hall, puertas, directorio con pestañas (teclado: flechas, Inicio y Fin), ventanillas con flechas a los lados, mesa con ranura y diálogo, carpeta que arma el PDF en el teléfono (tocando o arrastrando la pestaña del papel), y una página por cada una de las 50 ventanillas y folletos. Cada ventanilla deja por ahora un papel de muestra que dice en qué fase se arma. La mesa invertida de las salas de prestadores y empleadores (oficina) quedó hecha en esta fase. Al cruzar una puerta, la escena se acerca o se aleja (Chrome y Edge; sin movimiento si se pide reducirlo). Sin JavaScript se leen todas las categorías y no aparecen carpeta ni pestañas.
+
 ## Herramientas (fase 0)
 
 - `npm run verificar`: build, presupuesto, reglas y servidor.
 - `npm run pruebas:instalar`: instala Playwright, axe-core y Lighthouse en `tests/` (aparte, para no sumarlos al build de Railway).
-- `npm run probar`: recorrido en celular y escritorio, claro y oscuro, reducir movimiento, sin JS y letra al 200 %; y axe-core con WCAG 2.2 AA.
-- `npm run medir`: Lighthouse con celular simulado y red lenta. Falla si una página se pasa del presupuesto.
+- `npm run probar`: recorrido en celular y escritorio, claro y oscuro, reducir movimiento, sin JS y letra al 200 %; las pruebas de la mesa (pestañas, flechas, carpeta y PDF, sin JS y respuesta a un toque con la CPU 4 veces más lenta); y axe-core con WCAG 2.2 AA. Todas las vistas van sobre una muestra (los lugares y la primera ventanilla de cada categoría); el resto de las ventanillas se revisa en celular.
+- `npm run medir`: Lighthouse con celular simulado y red lenta, en los lugares y dos ventanillas. Falla si una página se pasa del presupuesto. `node tests/lighthouse.mjs <ruta>` mide otra.
 - `.github/workflows/verificar.yml`: corre todo lo anterior en cada PR y en cada cambio a `main`.
 
 ---

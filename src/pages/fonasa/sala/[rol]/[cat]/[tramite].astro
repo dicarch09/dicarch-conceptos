@@ -1,0 +1,16 @@
+---
+// Concepto Fonasa, formato mesa: ventanillas de cada sala.
+import Ventanilla from '../../../../../components/mesa/Ventanilla.astro';
+import { TRAMITES } from '../../../../../data/mesa/tramites';
+import { categoriaDe } from '../../../../../data/mesa/rutas';
+
+export function getStaticPaths() {
+  return TRAMITES.filter((t) => t.sala !== 'hall').map((t) => ({
+    params: { rol: t.sala, cat: categoriaDe(t).slug, tramite: t.slug },
+    props: { t },
+  }));
+}
+
+const { t } = Astro.props;
+---
+<Ventanilla tramite={t} />

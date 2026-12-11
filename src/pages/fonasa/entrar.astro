@@ -1,0 +1,24 @@
+---
+// Concepto Fonasa, formato mesa: la puerta con llave. La entrada con
+// ClaveÚnica (de demostración, sin campos que funcionen) se arma en la fase 4.
+import Mesa from '../../components/mesa/Mesa.astro';
+import { ROLES_LISTA, SALAS } from '../../data/mesa/salas';
+import { urlSala } from '../../data/mesa/rutas';
+---
+<Mesa
+  sala="hall"
+  titulo="Abrir su sala"
+  ranura="Puerta"
+  description="Concepto no oficial de Dicarch: la puerta para abrir su sala en Fonasa, en formato mesa."
+  dice="Mientras armamos la entrada con ClaveÚnica, elija la sala que quiere ver."
+>
+  <Fragment slot="respuestas">
+    {ROLES_LISTA.map((r) => (
+      <a class="mz-chip" href={urlSala(r.id)}>{SALAS[r.id].nombre}<small>Como {r.quien}, de ejemplo</small></a>
+    ))}
+  </Fragment>
+  <article class="mz-papel" aria-labelledby="papel-titulo">
+    <div class="mz-papel-cab"><h2 id="papel-titulo">Abrir su sala</h2><span class="mz-sello borrador">Pronto</span></div>
+    <p>En el sitio real se entra con ClaveÚnica. En este concepto la entrada va a ser una demostración: no pide ni envía su RUT ni su clave.</p>
+  </article>
+</Mesa>

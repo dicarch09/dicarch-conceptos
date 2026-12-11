@@ -4,11 +4,11 @@
 // comprimir. Son mediciones locales, para controlar cambios: las cifras que se
 // publican salen de PageSpeed Insights, con fecha.
 //
-//   node tests/lighthouse.mjs            (páginas del concepto Fonasa)
+//   node tests/lighthouse.mjs            (lugares de Fonasa y dos ventanillas)
 //   node tests/lighthouse.mjs /fonasa    (una sola)
 import lighthouse from 'lighthouse';
 import * as chromeLauncher from 'chrome-launcher';
-import { rutaChromium, rutas, servidor } from './comun.mjs';
+import { esLugar, rutaChromium, rutas, servidor } from './comun.mjs';
 
 const KB = 1024;
 // Bloqueo: umbral "bueno" de Lighthouse. Es una aproximación de laboratorio;
@@ -16,7 +16,10 @@ const KB = 1024;
 const LIMITE = { js: 100 * KB, total: 500 * KB, cls: 0.1, tbt: 200 };
 
 const pedidas = process.argv.slice(2);
-const lista = pedidas.length ? pedidas : rutas();
+const todas = rutas();
+const lista = pedidas.length
+  ? pedidas
+  : [...todas.filter(esLugar), todas.find((r) => r.startsWith('/fonasa/atencion/')), todas.find((r) => r.startsWith('/fonasa/sala/empleador/'))].filter(Boolean);
 const { base, cerrar } = await servidor();
 const chrome = await chromeLauncher.launch({
   chromePath: rutaChromium(),
