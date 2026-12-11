@@ -68,10 +68,6 @@ button{font:inherit;color:inherit}
 .punto{width:1.6rem;height:1.6rem;border-radius:50%;background:conic-gradient(#2f6bb0 0 55%,#55a35f 0)}
 .migas{display:flex;align-items:center;gap:.4rem;font-size:.85rem;color:var(--tinta-2)}
 .migas b{color:var(--tinta)}
-.cred{display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.25rem .7rem .25rem .3rem;border-radius:12px;border:1px solid color-mix(in srgb,var(--tinta) 20%,transparent);background:transparent;cursor:pointer;line-height:1.1;text-align:left}
-.cred small{display:block;font-size:.72rem;color:var(--tinta-2)}
-.carta-mini{width:2.6rem;height:1.7rem;border-radius:5px;background:linear-gradient(135deg,#1f4f8a,#2a6e58 60%,#2f7a4e);color:#fff;font-weight:800;font-size:.8rem;display:grid;place-items:end;padding:0 .25rem .1rem;position:relative}
-.carta-mini::before{content:"";position:absolute;left:.25rem;top:.3rem;width:.55rem;height:.4rem;border-radius:2px;background:#e3c46b}
 .icono{min-width:44px;min-height:44px;border-radius:12px;border:1px solid color-mix(in srgb,var(--tinta) 20%,transparent);background:transparent;cursor:pointer;display:grid;place-items:center}
 
 /* ============ la escena ============ */
@@ -103,11 +99,16 @@ button{font:inherit;color:inherit}
 .vista .v-muro{position:absolute;left:12%;right:12%;top:0;height:52%;background:var(--v-muro,#f6f0e3);box-shadow:0 0 0 999px var(--v-lado,#e9e2d2)}
 .vista .v-piso{position:absolute;left:0;right:0;bottom:0;height:48%;background:var(--v-piso,#d8ccb4);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
 .vista .v-cosa{position:absolute;bottom:42%;border-radius:3px 3px 0 0;background:var(--v-cosa,#9fb0c3)}
-.vista .v-luz{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 30%,rgb(255 255 255/.55),transparent 70%)}
-.puerta[data-vista=hall]{--v-muro:#f4efe4;--v-lado:#e7dfcd;--v-piso:#cdbf9f;--v-cosa:#2f6bb0}
-.puerta[data-vista=sala]{--v-muro:#e4eaf1;--v-lado:#d2dae4;--v-piso:#c9a57a;--v-cosa:#8e9fb3}
-html[data-tema=oscuro] .puerta[data-vista=hall]{--v-muro:#2b2a26;--v-lado:#22211d;--v-piso:#3a3226;--v-cosa:#3b6eaa}
-html[data-tema=oscuro] .puerta[data-vista=sala]{--v-muro:#1d2530;--v-lado:#141b24;--v-piso:#5a4430;--v-cosa:#3a4758}
+/* la luz que se ve por la puerta es la del otro lugar: fría en el hall, cálida en la sala */
+.vista .v-luz{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 30%,hsl(var(--vh) 95% 75%/var(--vl)),transparent 72%)}
+.puerta{--vl:.6}
+html[data-tema=oscuro] .puerta{--vl:.3}
+.puerta[data-vista=hall]{--vh:210;--v-muro:#f4efe4;--v-lado:#e7dfcd;--v-piso:#cdbf9f;--v-cosa:#2f6bb0}
+.puerta[data-vista=sala]{--vh:40;--v-muro:#e4eaf1;--v-lado:#d2dae4;--v-piso:#c9a57a;--v-cosa:#8e9fb3}
+html[data-tema=oscuro] .puerta{--vl:.6}
+html[data-tema=oscuro] .puerta{--vl:.3}
+.puerta[data-vista=hall]{--vh:210;--v-muro:#2b2a26;--v-lado:#22211d;--v-piso:#3a3226;--v-cosa:#3b6eaa}
+html[data-tema=oscuro] .puerta[data-vista=sala]{--vh:40;--v-muro:#1d2530;--v-lado:#141b24;--v-piso:#5a4430;--v-cosa:#3a4758}
 /* hojas de vidrio corredizas */
 .hoja{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(100deg,rgb(255 255 255/.32),rgb(200 220 240/.18) 40%,rgb(255 255 255/.28));border:1px solid rgb(255 255 255/.35);box-shadow:inset 0 0 0 .2em rgb(60 70 85/.35);transition:transform .45s cubic-bezier(.3,.7,.2,1)}
 html[data-tema=oscuro] .hoja{background:linear-gradient(100deg,rgb(255 255 255/.10),rgb(150 180 220/.06) 40%,rgb(255 255 255/.08));border-color:rgb(255 255 255/.12)}
@@ -122,7 +123,9 @@ html[data-tema=oscuro] .hoja{background:linear-gradient(100deg,rgb(255 255 255/.
 .puerta:focus-visible{outline:none}
 .puerta:focus-visible .vano{outline:3px solid var(--acento);outline-offset:3px}
 .puerta.llama .vano{animation:llama 1.4s ease-in-out 3}
-@keyframes llama{50%{box-shadow:0 0 0 .35em color-mix(in srgb,var(--acento) 55%,transparent),0 0 2.2em color-mix(in srgb,var(--acento) 60%,transparent)}}
+@keyframes llama{50%{box-shadow:0 0 0 .3em hsl(var(--vh) 90% var(--ll)/.75),0 0 2.4em hsl(var(--vh) 95% var(--ll)/.7)}}
+.puerta{--ll:55%}
+html[data-tema=oscuro] .puerta{--ll:62%}
 
 /* --- placa, directorio y ventanillas en el muro --- */
 .pared{min-width:0;display:flex;flex-direction:column;gap:.55em;height:100%;justify-content:flex-end}
@@ -203,16 +206,23 @@ html[data-tema=oscuro] .pasos li{background:rgb(255 255 255/.06);color:#e9dcc6}
 
 /* zona 3: la carpeta */
 .zona-carpeta{gap:.8em;align-items:stretch}
-.carpeta{position:relative;flex:none;height:min(13em,60%);border:0;border-radius:.6em .6em .8em .8em;background:linear-gradient(var(--carpeta),var(--carpeta-2));color:var(--carpeta-tinta);cursor:pointer;padding:1.6em .9em .9em;text-align:left;box-shadow:var(--sombra);display:flex;flex-direction:column;justify-content:flex-end;gap:.25em;transform:rotate(1.2deg);transition:transform .25s,box-shadow .25s}
+.carpeta{position:relative;flex:1 1 0;min-height:7em;max-height:13em;border:0;border-radius:.6em .6em .8em .8em;background:linear-gradient(var(--carpeta),var(--carpeta-2));color:var(--carpeta-tinta);cursor:pointer;padding:1.6em .9em .9em;text-align:left;box-shadow:var(--sombra);display:flex;flex-direction:column;justify-content:flex-end;gap:.25em;transform:rotate(1.2deg);transition:transform .25s,box-shadow .25s}
 .carpeta::before{content:"";position:absolute;top:-.7em;left:.9em;width:38%;height:1.1em;border-radius:.4em .4em 0 0;background:var(--carpeta)}
 .carpeta b{font-size:1.05em}
 .carpeta span{font-size:.82em}
 .carpeta.espera{box-shadow:0 0 0 3px color-mix(in srgb,var(--acento) 60%,transparent),var(--sombra)}
 .carpeta.recibe{transform:rotate(1.2deg) scale(1.05)}
 .cuenta{position:absolute;top:.6em;right:.7em;min-width:1.6em;height:1.6em;border-radius:999px;background:#b23a2e;color:#fff;font-size:.8em;font-weight:800;display:grid;place-items:center}
-.cred-mesa{font-size:.82em;color:#3b2c18;display:flex;gap:.6em;align-items:center}
-html[data-tema=oscuro] .cred-mesa{color:#e9dcc6}
-.cred-mesa .carta-mini{flex:none;transform:rotate(-4deg)}
+/* la credencial queda sobre la mesa, bajo la carpeta: se toca para abrir la billetera */
+.carta{flex:none;position:relative;align-self:center;width:min(100%,15em);aspect-ratio:1.586;border:0;border-radius:.8em;padding:.75em .85em;cursor:pointer;text-align:left;color:#fff;background:linear-gradient(135deg,#1f4f8a,#2a6e58 60%,#2f7a4e);box-shadow:0 2px 3px rgb(0 0 0/.25),0 10px 22px rgb(0 0 0/.25);transform:rotate(-3deg);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;overflow:hidden}
+.carta::after{content:"";position:absolute;right:-20%;bottom:-45%;width:85%;aspect-ratio:1;border-radius:50%;background:rgb(255 255 255/.08)}
+.carta:hover,.carta:focus-visible{transform:rotate(-1deg) translateY(-.4em);box-shadow:0 4px 6px rgb(0 0 0/.25),0 18px 30px rgb(0 0 0/.3)}
+.carta-cab{display:flex;justify-content:space-between;font-size:.62em;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.carta-chip{width:1.9em;height:1.4em;margin-top:.5em;border-radius:.3em;background:linear-gradient(135deg,#f0d78a,#c9a44a)}
+.carta-nom{margin-top:auto;font-weight:700;font-size:.95em;line-height:1.15}
+.carta-nom small{display:block;font-weight:400;font-size:.78em;opacity:.9}
+.carta-sello{position:absolute;right:.7em;bottom:.7em;z-index:1;width:2.6em;height:2.6em;border-radius:50%;background:#fff;color:#1f4f8a;display:grid;place-items:center;font-weight:800;font-size:.95em;line-height:1}
+.carta-sello small{display:block;font-size:.4em;letter-spacing:.06em;color:#4a5566}
 
 /* ============ cambiar de lugar: la cámara entra por la puerta ============ */
 .cuarto.sale{animation:entraPuerta .75s cubic-bezier(.55,0,.75,.2) forwards}
@@ -252,7 +262,6 @@ html[data-tema=oscuro] .cred-mesa{color:#e9dcc6}
 <header class="top">
   <div class="marca"><span class="punto" aria-hidden="true"></span><span><b>Fonasa en una mesa</b><small>Concepto de Dicarch</small></span></div>
   <nav class="migas" aria-label="Dónde está"><span id="miga-1">Hall de entrada</span><span aria-hidden="true">›</span><b id="miga-2">Sala de beneficiarios</b></nav>
-  <button class="cred" type="button" aria-label="Su credencial: beneficiaria, tramo B"><span class="carta-mini" aria-hidden="true">B</span><span>Credencial<small>Tramo B</small></span></button>
   <button class="icono" type="button" id="tema" aria-label="Cambiar a modo oscuro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
 </header>
 <p class="angosta">Este prototipo es para pantalla de computador (ventana ancha). En el celular la mesa sigue como hoy, hacia abajo.</p>
@@ -413,7 +422,7 @@ function vistaMesa() {
       <div class="zona zona-papel">${m.centro}</div>
       <div class="zona zona-carpeta">
         <button type="button" class="carpeta ${tram === 'comprar' && bono.pagado && !bono.guardado ? 'espera' : ''}" id="carpeta">${enCarpeta ? `<span class="cuenta" aria-hidden="true">${enCarpeta}</span>` : ''}<b>Su carpeta</b><span>${enCarpeta ? `${enCarpeta} papel${enCarpeta > 1 ? 'es' : ''} en PDF` : 'Aquí se guardan en PDF los papeles que se lleva'}</span></button>
-        <div class="cred-mesa"><span class="carta-mini" aria-hidden="true">B</span><span>Su credencial de beneficiaria va arriba a la derecha.</span></div>
+        <button type="button" class="carta" id="carta" aria-label="Su credencial de beneficiaria, tramo B. Abrir su billetera"><span class="carta-cab" aria-hidden="true"><span>Beneficiaria</span><span>Concepto</span></span><span class="carta-chip" aria-hidden="true"></span><span class="carta-nom" aria-hidden="true">Ana Rojas Soto<small>Titular · 1 carga</small></span><span class="carta-sello" aria-hidden="true"><span><small>TRAMO</small>B</span></span></button>
       </div>
     </div>
   </section>`;
@@ -498,6 +507,7 @@ document.addEventListener('click', (ev) => {
   if (b.classList.contains('tab')) { cat = +b.dataset.cat; pintarPared(); $(`.tab[data-cat="${cat}"]`).focus(); return; }
   if (b.dataset.t && !b.dataset.a) return elegir(b.dataset.t, b);
   if (b.id === 'carpeta') { if (tram === 'comprar' && bono.pagado && !bono.guardado) guardar(); else avisar(enCarpeta ? 'En el sitio, aquí se abren sus PDF.' : 'Su carpeta está vacía.'); return; }
+  if (b.id === 'carta') { avisar('En el sitio, aquí se abre su billetera con las tres credenciales.'); return; }
   if (b.id === 'papel') { if (bono.pagado && !bono.guardado) guardar(); return; }
   const a = b.dataset.a;
   if (!a) return;
