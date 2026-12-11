@@ -4,7 +4,7 @@
 // comprimir. Son mediciones locales, para controlar cambios: las cifras que se
 // publican salen de PageSpeed Insights, con fecha.
 //
-//   node tests/lighthouse.mjs            (lugares de Fonasa y dos ventanillas)
+//   node tests/lighthouse.mjs            (lugares de Fonasa, dos ventanillas y las del bono)
 //   node tests/lighthouse.mjs /fonasa    (una sola)
 import lighthouse from 'lighthouse';
 import * as chromeLauncher from 'chrome-launcher';
@@ -19,7 +19,7 @@ const pedidas = process.argv.slice(2);
 const todas = rutas();
 const lista = pedidas.length
   ? pedidas
-  : [...todas.filter(esLugar), todas.find((r) => r.startsWith('/fonasa/atencion/')), todas.find((r) => r.startsWith('/fonasa/sala/empleador/'))].filter(Boolean);
+  : [...todas.filter(esLugar), todas.find((r) => r.startsWith('/fonasa/atencion/')), todas.find((r) => r.startsWith('/fonasa/sala/empleador/')), ...todas.filter((r) => /\/bonos\/(comprar|copia|devolucion)$/.test(r))].filter(Boolean);
 const { base, cerrar } = await servidor();
 const chrome = await chromeLauncher.launch({
   chromePath: rutaChromium(),
