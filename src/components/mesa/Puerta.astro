@@ -3,6 +3,10 @@
 // cerradura, pide ClaveÚnica) o, si ya entró, "Ir a su sala" (el CSS elige
 // con html[data-ident] y lugar.ts la lleva directo a su sala). En una sala:
 // "Salir al hall".
+// En escritorio (fase 6) es un marco de puerta amplio en el muro: arriba el
+// dintel con el lugar al que lleva, hojas de vidrio que se corren y, por el
+// vano, se ve el otro lugar con su luz. Es solo dibujo (aria-hidden); el
+// nombre del enlace sigue siendo el texto de siempre.
 import type { SalaId } from '../../data/mesa/salas';
 
 interface Props {
@@ -12,12 +16,21 @@ interface Props {
 const { sala } = Astro.props;
 const enHall = sala === 'hall';
 const href = enHall ? '/fonasa/entrar' : '/fonasa';
+// Lo que se ve al otro lado: desde el hall, una sala; desde una sala, el hall.
+const cosas = enHall
+  ? ['left:18%;width:14%;height:15%', 'left:36%;width:14%;height:15%', 'left:54%;width:14%;height:15%', 'left:72%;width:10%;height:15%']
+  : ['left:20%;width:9%;height:30%;border-radius:6px 6px 1px 1px', 'left:40%;width:12%;height:16%;opacity:.55', 'left:56%;width:12%;height:16%;opacity:.55', 'left:72%;width:8%;height:20%;opacity:.4'];
 ---
-<a class="mz-puerta" href={href} data-puerta={enHall ? 'entra' : 'sale'}>
+<a class="mz-puerta" href={href} data-puerta={enHall ? 'entra' : 'sale'} data-vista={enHall ? 'sala' : 'hall'}>
+  <span class="mz-dintel" aria-hidden="true">{enHall ? 'Salas de atención' : 'Hall de entrada'}<small>{enHall ? 'Con su credencial' : 'Tótem, atención y folletos'}</small></span>
+  <span class="mz-vano" aria-hidden="true">
+    <span class="mz-vista"><span class="v-muro"></span><span class="v-piso"></span>{cosas.map((c) => <span class="v-cosa" style={c}></span>)}{enHall && <span class="v-cosa v-mesa"></span>}<span class="v-luz"></span></span>
+    <span class="mz-hoja-v i"></span><span class="mz-hoja-v d"></span>
+  </span>
   <span class="mz-marco" aria-hidden="true"><span class:list={['mz-hoja-p', { llave: enHall }]}></span></span>
   {enHall ? (
-    <span><span class="mz-no-ident">Abrir su sala<small>Con su ClaveÚnica</small></span><span class="mz-si-ident">Ir a su sala<small>Ya entró con ClaveÚnica</small></span></span>
+    <span class="mz-puerta-txt"><span class="mz-no-ident">Abrir su sala<small>Con su ClaveÚnica</small></span><span class="mz-si-ident">Ir a su sala<small>Ya entró con ClaveÚnica</small></span></span>
   ) : (
-    <span>Salir al hall<small>Puerta del hall</small></span>
+    <span class="mz-puerta-txt">Salir al hall<small>Puerta del hall</small></span>
   )}
 </a>

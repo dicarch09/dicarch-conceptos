@@ -3,12 +3,17 @@
 // Arriba la placa del lugar y la puerta; después el directorio con sus
 // ventanillas; abajo la mesa, con la ranura por donde le hablan y le pasan
 // papeles, y su carpeta. En las salas de oficina la mesa va invertida.
+// En escritorio (fase 6, solo con JavaScript) todo cabe en la ventana: al
+// fondo el muro con la placa colgante, el directorio y la puerta grande; la
+// mesa a lo ancho (ventanilla | papel | carpeta y credencial). El cuarto
+// (paredes y piso) es solo dibujo y se esconde en el celular.
 import Concepto from '../../layouts/Concepto.astro';
 import Cabecera from './Cabecera.astro';
 import Puerta from './Puerta.astro';
 import Directorio from './Directorio.astro';
 import Cerradura from './Cerradura.astro';
-import { SALAS, type SalaId } from '../../data/mesa/salas';
+import { ROLES, SALAS, type SalaId } from '../../data/mesa/salas';
+import { mini } from '../../scripts/mesa/vista-cred';
 import type { Tramite } from '../../data/mesa/tramites';
 import '../../styles/mesa.css';
 
@@ -38,6 +43,12 @@ interface Props {
 const { sala, tramite, description, titulo, dice, llevable = false, luz } = Astro.props;
 const cerrada = Astro.props.cerrada ?? sala !== 'hall';
 const s = SALAS[sala];
+// Luz del lugar en escritorio: fría en el hall, cálida en la sala de
+// beneficiarios y azul en las oficinas. Placa: banda de color del lugar.
+const hs = sala === 'hall' ? 210 : s.oficina ? 205 : 40;
+const pc = { hall: '212 58% 35%', beneficiario: '145 45% 31%', prestador: '190 60% 27%', empleador: '24 62% 32%' }[sala];
+const rol = sala === 'hall' ? 'beneficiario' : sala;
+const cm = mini(rol, 'B');
 const diceLlave = `${tramite ? 'Antes de partir' : 'Para abrir su sala'} necesito saber quién es. Entre con su ClaveÚnica. Se lo pido una sola vez.`;
 const ranura =
   Astro.props.ranura ?? (tramite ? (tramite.folleto ? 'Folletos' : tramite.id === 'totem' ? 'Tótem' : tramite.nombre) : 'Atención');
@@ -46,11 +57,14 @@ const tituloPagina = [tramite?.nombre ?? titulo, sala === 'hall' && !tramite && 
   .join(' · ');
 ---
 <Concepto slug="fonasa" description={description} titulo={tituloPagina || undefined}>
-  <div class="mz" data-sala={sala}>
+  <div class="mz" data-sala={sala} style={`--hs:${hs};--pc:${pc}`}>
     <Cabecera sala={sala} />
     <div class="mz-escena">
+      <div class="mz-cuarto" aria-hidden="true"><i class="mz-lado izq mz-lit"></i><i class="mz-lado der mz-lit"></i><i class="mz-piso mz-lit"></i></div>
+      <div class="mz-muro mz-lit">
       <div class="mz-lugar">
         <div class="mz-placa">
+          <span class="mz-placa-marca" aria-hidden="true"><span class="mz-punto"></span>Fonasa</span>
           <h1>
             {s.nombre}{tramite && <span class="mz-sr">, ventanilla {tramite.nombre}</span>}
             {titulo && !tramite && <span class="mz-sr">, {titulo}</span>}
@@ -60,8 +74,9 @@ const tituloPagina = [tramite?.nombre ?? titulo, sala === 'hall' && !tramite && 
         <Puerta sala={sala} />
       </div>
       <Directorio sala={sala} actual={tramite} />
+      </div>
       <section class:list={['mz-mesa', { 'mz-oficina': s.oficina, 'con-tramite': !!tramite, cerrada }]} id="mesa" aria-label="Su mesa" style={luz ? `--h:${luz.h};--luz:${luz.intensidad}` : undefined}>
-        <div class="mz-mostrador" aria-hidden="true"><span class="mz-ranura">{ranura}</span></div>
+        <div class="mz-mostrador mz-lit" aria-hidden="true"><span class="mz-ranura">{ranura}</span></div>
         <div class="mz-dialogo">
           <p id="dialogo" tabindex="-1">
             <span class="mz-sr">Desde la ventanilla le dicen: </span><span id="globo" aria-live="polite">{dice}</span>
@@ -71,11 +86,19 @@ const tituloPagina = [tramite?.nombre ?? titulo, sala === 'hall' && !tramite && 
         <slot name="pasos" />
         <div class="mz-cont" id="cont"><slot /></div>
         {cerrada && <Cerradura oficina={s.oficina} texto={diceLlave} />}
+        <div class="mz-lo-suyo">
         <button class="mz-carpeta" id="carpeta" type="button">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3zM12 12v5M9.5 14.5L12 17l2.5-2.5" /></svg>
           <span><b>Su carpeta</b><span id="carpeta-txt">{llevable ? 'Toque o arrastre el papel hasta aquí para llevarlo en PDF' : 'Aquí se guardan en PDF los papeles que se lleva'}</span></span>
           <span class="mz-cuenta" id="carpeta-cuenta" aria-hidden="true" hidden></span><span class="mz-sr" id="carpeta-sr"></span>
         </button>
+        <button type="button" class:list={['mz-carta-mesa', rol]} id="cred-mesa" popovertarget="cred-panel">
+          <span class="mz-cm-cab" aria-hidden="true"><span id="cm-rol">{ROLES[rol].nombre}</span><span>Concepto</span></span>
+          <span class="mz-cm-chip" aria-hidden="true"></span>
+          <span class="mz-cm-nom"><span class="mz-sr">Su credencial: </span><span class="mz-si-ident" id="cm-quien">{ROLES[rol].quien}</span><span class="mz-no-ident">Sin identificar</span><small class="mz-si-ident" id="cm-txt">{cm.texto}</small><span class="mz-sr">. Abrir su billetera</span></span>
+          <span class="mz-cm-sello mz-si-ident" aria-hidden="true" id="cm-letra">{cm.letra}</span>
+        </button>
+        </div>
       </section>
     </div>
     <div class="mz-aviso">

@@ -4,6 +4,9 @@
 // - Carpeta: el papel con pestaña se lleva tocando o arrastrando; se arma un
 //   PDF en el teléfono. La cuenta vive solo en esta pestaña del navegador.
 // - Puertas: al entrar a una sala la escena se acerca; al salir, se aleja.
+// - Escritorio (fase 6): la luz del lugar nace en la ranura y alumbra cada
+//   superficie; el muro y la mesa se corren apenas con el mouse; el papel se
+//   arrastra o vuela hacia la carpeta, que está a la derecha.
 // Todo es opcional: sin JavaScript la página se lee entera.
 
 import { leerIdent, type Ident } from './ident';
@@ -12,6 +15,8 @@ export const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = do
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
 export const RM = matchMedia('(prefers-reduced-motion: reduce)');
 export const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
+/** Escritorio: la mesa a lo ancho (mismo corte que mesa.css). */
+export const ANCHO = matchMedia('(min-width: 64rem) and (min-height: 36rem)');
 
 /* ---------- directorio ---------- */
 
@@ -24,6 +29,8 @@ function elegir(tab: HTMLButtonElement, enfocar = false) {
     t.tabIndex = si ? 0 : -1;
     const panel = document.getElementById(t.getAttribute('aria-controls')!);
     panel?.classList.toggle('activo', si);
+    // Las ventanillas de la categoría nueva entran en orden (escritorio).
+    panel?.classList.toggle('mz-recien', si && !RM.matches);
   }
   if (enfocar) tab.focus();
   const panel = document.getElementById(tab.getAttribute('aria-controls')!);
@@ -39,7 +46,15 @@ tabs.forEach((tab, i) => {
   tab.addEventListener('keydown', (e) => {
     const n = tabs.length;
     const j =
-      e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+      e.key === 'ArrowRight' || e.key === 'ArrowDown'
+        ? (i + 1) % n
+        : e.key === 'ArrowLeft' || e.key === 'ArrowUp'
+          ? (i - 1 + n) % n
+          : e.key === 'Home'
+            ? 0
+            : e.key === 'End'
+              ? n - 1
+              : -1;
     if (j < 0) return;
     e.preventDefault();
     elegir(tabs[j], true);
@@ -151,6 +166,13 @@ async function llevar() {
   const nombre = p.dataset.pdf!;
   carpeta.classList.add('lista');
   if (!RM.matches) {
+    // En escritorio vuela hasta la carpeta (a la derecha); en el celular, baja.
+    if (ANCHO.matches) {
+      const a = p.getBoundingClientRect();
+      const b = carpeta.getBoundingClientRect();
+      p.style.setProperty('--vx', `${Math.round(b.left + b.width / 2 - (a.left + a.width / 2))}px`);
+      p.style.setProperty('--vy', `${Math.round(b.top + b.height / 2 - (a.top + a.height / 2))}px`);
+    }
     p.classList.add('mz-baja');
     await espera(450);
   }
@@ -280,15 +302,18 @@ mesa?.addEventListener('pointerdown', (e) => {
     pe,
     e,
     (dx, dy, ev) => {
-      const yy = hacia > 0 ? Math.max(0, dy) : Math.min(0, dy);
-      mov.style.transform = `translate(${dx * 0.3}px,${yy}px) rotate(${dx * 0.02}deg)`;
+      // En escritorio la carpeta está al lado: el papel sigue al puntero.
+      const libre = lleva && ANCHO.matches;
+      const yy = libre ? dy : hacia > 0 ? Math.max(0, dy) : Math.min(0, dy);
+      mov.style.transform = `translate(${libre ? dx : dx * 0.3}px,${yy}px) rotate(${dx * 0.02}deg)`;
       mov.style.zIndex = '10';
-      if (lleva) carpeta.classList.toggle('lista', dy * hacia > 60 || sobre(ev, carpeta));
+      if (lleva) carpeta.classList.toggle('lista', libre ? dx > 140 || sobre(ev, carpeta) : dy * hacia > 60 || sobre(ev, carpeta));
     },
-    (_dx, dy, movio, ev) => {
+    (dx, dy, movio, ev) => {
       if (!movio) return;
       carpeta.classList.remove('lista');
-      if (dy * hacia > 90 || (lleva && sobre(ev, carpeta))) return void (lleva ? llevar() : entregar(pe));
+      const llega = lleva && ANCHO.matches ? dx > 160 || sobre(ev, carpeta) : dy * hacia > 90 || (lleva && sobre(ev, carpeta));
+      if (llega) return void (lleva ? llevar() : entregar(pe));
       mov.style.transform = mov.style.zIndex = '';
     },
   );
@@ -329,3 +354,69 @@ const puerta = $<HTMLAnchorElement>('.mz-puerta[data-puerta=entra]');
 const abrirPuerta = (i: Ident | null) => void (puerta && i && (puerta.href = `/fonasa/sala/${i.rol}`));
 abrirPuerta(leerIdent());
 document.addEventListener('mz:ident', (e) => abrirPuerta((e as CustomEvent<Ident>).detail));
+
+/* ---------- escritorio: la luz del lugar y la profundidad ---------- */
+
+// Cada superficie (muro, paredes, piso, mostrador y mesa) pinta su parte del
+// mismo círculo de luz, que nace en la ranura: así la luz no se corta en los
+// bordes. Se mide al cargar y al cambiar el tamaño de la ventana.
+function alumbrar() {
+  const escena = $('.mz-escena');
+  const ranura = $('.mz-ranura');
+  if (!ANCHO.matches || !escena || !ranura || !mesa) return;
+  const r = ranura.getBoundingClientRect();
+  const x = r.left + r.width / 2;
+  const y = r.top + r.height / 2;
+  const medidas = $$('.mz-lit').map((el) => [el, el.getBoundingClientRect()] as const);
+  const mb = mesa.getBoundingClientRect();
+  const alto = $('.mz-mostrador')?.offsetHeight ?? 0;
+  escena.style.setProperty('--lr', `${Math.round(escena.offsetWidth * 0.62)}px`);
+  for (const [el, b] of medidas) {
+    el.style.setProperty('--lx', `${Math.round(x - b.left)}px`);
+    el.style.setProperty('--ly', `${Math.round(y - b.top)}px`);
+  }
+  // La mesa misma se pinta en ::before, que empieza bajo el mostrador (o arriba, en las oficinas).
+  mesa.style.setProperty('--mlx', `${Math.round(x - mb.left)}px`);
+  mesa.style.setProperty('--mly', `${Math.round(y - mb.top - (enOficina ? 0 : alto))}px`);
+}
+alumbrar();
+let tLuz: ReturnType<typeof setTimeout> | undefined;
+addEventListener('resize', () => {
+  clearTimeout(tLuz);
+  tLuz = setTimeout(alumbrar, 120);
+});
+ANCHO.addEventListener('change', alumbrar);
+
+// Profundidad: el muro y la mesa se corren unos pocos píxeles con el mouse, en
+// sentidos contrarios; por la puerta, el otro lugar se corre más.
+// Las variables no se heredan (mesa.css): se ponen en cada pieza que se mueve.
+const escena = $('.mz-escena');
+const piezas = $$('.mz-muro, #mesa, .mz-vista');
+let cuadro = 0;
+escena?.addEventListener('pointermove', (ev) => {
+  if (ev.pointerType !== 'mouse' || RM.matches || !ANCHO.matches || cuadro) return;
+  cuadro = requestAnimationFrame(() => {
+    cuadro = 0;
+    const px = ((ev.clientX / innerWidth) * 2 - 1).toFixed(2);
+    const py = ((ev.clientY / innerHeight) * 2 - 1).toFixed(2);
+    for (const e of piezas) {
+      e.style.setProperty('--px', px);
+      e.style.setProperty('--py', py);
+    }
+  });
+});
+
+// Cuando cambian las respuestas, entran de nuevo (todas juntas: una sola animación).
+for (const resp of $$('#resp, #resp-c'))
+  new MutationObserver(() => {
+    if (RM.matches || !ANCHO.matches || !resp.childElementCount) return;
+    resp.animate([{ opacity: 0, transform: 'translateY(.4rem)' }, { opacity: 1, transform: 'none' }], {
+      duration: 350,
+      delay: 100,
+      easing: 'cubic-bezier(.2,.8,.2,1)',
+      fill: 'backwards',
+    });
+  }).observe(resp, { childList: true });
+
+// Al cruzar la puerta, sus hojas se corren antes de que la cámara entre.
+for (const p of $$<HTMLAnchorElement>('.mz-puerta')) p.addEventListener('click', () => p.classList.add('abierta'));

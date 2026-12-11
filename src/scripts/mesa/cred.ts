@@ -4,7 +4,7 @@
 // - Al tocarla se abre la billetera (popover). Las credenciales de atrás pasan
 //   adelante y abren su sala. La beneficiaria puede probar el tramo A.
 // El contenido del panel se carga la primera vez que se va a abrir.
-import type { RolId } from '../../data/mesa/salas';
+import { ROLES, type RolId } from '../../data/mesa/salas';
 import { guardarIdent, leerIdent, type Ident } from './ident';
 import { mini } from './vista-cred';
 
@@ -24,6 +24,14 @@ function pintarMini(i: Ident | null) {
   boton.querySelector('#cred-txt')!.textContent = m.texto;
   const c = boton.querySelector('.mz-carta-mini')!;
   c.className = `mz-carta-mini ${i.rol}`;
+  // La credencial sobre la mesa (escritorio) dice lo mismo.
+  const cm = document.querySelector<HTMLElement>('#cred-mesa');
+  if (!cm) return;
+  cm.className = `mz-carta-mesa ${i.rol}`;
+  cm.querySelector('#cm-rol')!.textContent = ROLES[i.rol].nombre;
+  cm.querySelector('#cm-quien')!.textContent = ROLES[i.rol].quien;
+  cm.querySelector('#cm-txt')!.textContent = m.texto;
+  cm.querySelector('#cm-letra')!.textContent = m.letra;
 }
 pintarMini(leerIdent());
 
@@ -35,14 +43,25 @@ const pintarPanel = () => {
 };
 
 // Se adelanta la carga en cuanto la persona se acerca al botón.
-for (const ev of ['pointerdown', 'focus', 'pointerenter']) boton?.addEventListener(ev, () => void cargar(), { once: true });
+for (const b of [boton, document.querySelector('#cred-mesa')])
+  for (const ev of ['pointerdown', 'focus', 'pointerenter']) b?.addEventListener(ev, () => void cargar(), { once: true });
 panel?.addEventListener('beforetoggle', (e) => {
   if ((e as ToggleEvent).newState !== 'open') return;
-  // Se abre justo debajo de la credencial, alineado con su borde derecho.
-  if (boton) {
+  // Se abre junto a la credencial que se tocó: bajo la de la cabecera o, en
+  // escritorio (la cabecera no la muestra), sobre la que está en la mesa.
+  const cm = document.querySelector<HTMLElement>('#cred-mesa');
+  const ancho = document.documentElement.clientWidth;
+  if (boton?.offsetParent) {
     const r = boton.getBoundingClientRect();
     panel.style.top = `${Math.max(8, r.bottom + 8)}px`;
-    panel.style.right = `${Math.max(12, document.documentElement.clientWidth - r.right)}px`;
+    panel.style.bottom = panel.style.maxHeight = '';
+    panel.style.right = `${Math.max(12, ancho - r.right)}px`;
+  } else if (cm?.offsetParent) {
+    const r = cm.getBoundingClientRect();
+    panel.style.top = 'auto';
+    panel.style.bottom = `${Math.max(8, innerHeight - r.top + 8)}px`;
+    panel.style.maxHeight = `${Math.max(240, r.top - 16)}px`;
+    panel.style.right = `${Math.max(12, ancho - r.right)}px`;
   }
   if (modulo) pintarPanel();
   else void cargar().then(pintarPanel);
@@ -73,9 +92,12 @@ document.addEventListener('mz:ident', (e) => {
 
 /** Llama la atención sobre la credencial recién armada. */
 export function destacar() {
-  if (!boton || RM.matches) return;
-  boton.classList.remove('pulso');
-  void boton.offsetWidth;
-  boton.classList.add('pulso');
+  if (RM.matches) return;
+  for (const b of [boton, document.querySelector<HTMLElement>('#cred-mesa')]) {
+    if (!b?.offsetParent) continue;
+    b.classList.remove('pulso');
+    void b.offsetWidth;
+    b.classList.add('pulso');
+  }
 }
 document.addEventListener('mz:credencial-lista', destacar);
