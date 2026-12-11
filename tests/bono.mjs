@@ -110,8 +110,11 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
   revisar((await p.textContent('#lector')).includes('$7.440'), donde('el lector no muestra lo que usted paga'));
   await accesible('paso 3');
 
-  // Pagar arrastrando la tarjeta al lector (después de que la página termina de acercar el lector).
+  // Pagar arrastrando la tarjeta al lector. Primero se deja quieto el lector a
+  // la vista (sin desplazamiento suave), para medir donde de verdad está.
   await p.waitForTimeout(800);
+  await p.$eval('#lector', (e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await p.waitForTimeout(200);
   const t = await (await p.$('#tarjeta')).boundingBox();
   const l = await (await p.$('#lector')).boundingBox();
   await p.mouse.move(t.x + t.width / 2, t.y + t.height / 2);

@@ -70,8 +70,9 @@ async function bajar(p, accion, donde) {
 }
 
 async function arrastrarA(p, desde, hasta) {
-  await p.$eval(hasta, (e) => e.scrollIntoView({ block: 'center' }));
   await p.waitForTimeout(800); // que la página termine de acercar lo enfocado
+  await p.$eval(hasta, (e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await p.waitForTimeout(200);
   const a = await (await p.$(desde)).boundingBox();
   const b = await (await p.$(hasta)).boundingBox();
   const [x0, y0, x1, y1] = [a.x + a.width / 2, a.y + a.height / 2, b.x + b.width / 2, b.y + b.height / 2];
