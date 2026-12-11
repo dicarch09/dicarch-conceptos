@@ -1,0 +1,37 @@
+---
+// Ventanillas del bono (fase 2): comprar, copia y devolución. El servidor
+// pinta el primer momento con las mismas funciones que usa el navegador
+// (src/scripts/mesa/vista-bono.ts); el script se carga solo en estas páginas.
+import Mesa from './Mesa.astro';
+import { tramitePorId, urlTramite } from '../../data/mesa/rutas';
+import type { Tramite } from '../../data/mesa/tramites';
+import { estadoInicial, hoyISO } from '../../scripts/mesa/estado';
+import { vistaComprar, vistaCopia, vistaDevolucion } from '../../scripts/mesa/vista-bono';
+
+interface Props {
+  tramite: Tramite;
+}
+
+const { tramite: t } = Astro.props;
+const urlComprar = urlTramite(tramitePorId('comprar')!);
+const e = estadoInicial();
+const hoy = hoyISO();
+const v =
+  t.id === 'copia' ? vistaCopia(e, hoy, null, urlComprar) : t.id === 'devolucion' ? vistaDevolucion(e, hoy, null, urlComprar) : vistaComprar(e, hoy);
+const descripciones: Record<string, string> = {
+  comprar: 'Concepto no oficial de Dicarch: comprar un bono de Fonasa en tres pasos, con el precio a la vista desde el comienzo.',
+  copia: 'Concepto no oficial de Dicarch: la copia de un bono de Fonasa, desde una pila con los días que le quedan a cada uno.',
+  devolucion: 'Concepto no oficial de Dicarch: pedir la devolución de un bono de Fonasa que no alcanzó a usar.',
+};
+---
+<Mesa sala={t.sala} tramite={t} description={descripciones[t.id]} dice={v.dice} luz={v.luz}>
+  <Fragment slot="respuestas" set:html={v.resp} />
+  {v.pasos && <ol class="mz-pasos" id="pasos" slot="pasos" aria-label="Pasos del bono" set:html={v.pasos} />}
+  <div class="mz-bono-raiz" data-ventanilla={t.id} data-comprar={urlComprar} hidden></div>
+  <Fragment set:html={v.cont} />
+  <p class="mz-sinjs">Esta ventanilla es una demostración que se mueve con JavaScript. Sin él, puede ver el primer papel, pero no contestar ni pagar.</p>
+</Mesa>
+
+<script>
+  import '../../scripts/mesa/bono';
+</script>

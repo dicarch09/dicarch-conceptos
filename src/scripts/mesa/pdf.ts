@@ -16,7 +16,8 @@ function leer(papel: Element): Linea[] {
   L.push(['t', limpio(h?.textContent) || 'Documento']);
   papel.querySelectorAll('.mz-fila, tr, .mz-mini').forEach((n) => {
     if (n.classList.contains('mz-fila')) {
-      L.push(['n', `${limpio(n.querySelector('dt')?.textContent)}: ${limpio(n.querySelector('dd')?.textContent)}`]);
+      const dd = n.querySelector<HTMLElement>('dd');
+      L.push(['n', `${limpio(n.querySelector('dt')?.textContent)}: ${limpio(dd?.innerText ?? dd?.textContent)}`]);
     } else if (n instanceof HTMLTableRowElement) {
       const celdas = [...n.cells].map((c) => limpio(c.textContent)).join('   |   ');
       L.push([n.parentElement?.tagName === 'THEAD' ? 's' : 'n', celdas]);
@@ -91,7 +92,8 @@ export function pdfDesde(papel: Element, nombre: string) {
   const url = URL.createObjectURL(new Blob([armarPdf(leer(papel))], { type: 'application/pdf' }));
   const a = document.createElement('a');
   a.href = url;
-  a.download = nombre + '.pdf';
+  // Sin tildes: algunos navegadores cambian por "download" los nombres con tilde.
+  a.download = nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '') + '.pdf';
   document.body.appendChild(a);
   a.click();
   a.remove();

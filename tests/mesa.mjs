@@ -16,7 +16,8 @@ const revisar = (ok, msg) => {
   }
 };
 const lista = rutas();
-const ventanilla = lista.find((r) => r.startsWith('/fonasa/sala/beneficiario/'));
+// Una ventanilla con papel de muestra (las del bono tienen su propia prueba: bono.mjs).
+const ventanilla = lista.find((r) => r.startsWith('/fonasa/sala/beneficiario/certificados/'));
 const oficina = lista.find((r) => r.startsWith('/fonasa/sala/empleador/'));
 
 async function pagina(ruta, opciones = {}) {

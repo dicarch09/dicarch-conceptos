@@ -23,9 +23,11 @@ interface Props {
   ranura?: string;
   /** Hay un papel listo para llevarse a la carpeta. */
   llevable?: boolean;
+  /** Luz de la ranura: tono (hsl) e intensidad. Por defecto la del lugar. */
+  luz?: { h: number; intensidad: number };
 }
 
-const { sala, tramite, description, titulo, dice, llevable = false } = Astro.props;
+const { sala, tramite, description, titulo, dice, llevable = false, luz } = Astro.props;
 const s = SALAS[sala];
 const ranura =
   Astro.props.ranura ?? (tramite ? (tramite.folleto ? 'Folletos' : tramite.id === 'totem' ? 'Tótem' : tramite.nombre) : 'Atención');
@@ -48,7 +50,7 @@ const tituloPagina = [tramite?.nombre ?? titulo, sala === 'hall' && !tramite && 
         <Puerta sala={sala} />
       </div>
       <Directorio sala={sala} actual={tramite} />
-      <section class:list={['mz-mesa', { 'mz-oficina': s.oficina, 'con-tramite': !!tramite }]} id="mesa" aria-label="Su mesa">
+      <section class:list={['mz-mesa', { 'mz-oficina': s.oficina, 'con-tramite': !!tramite }]} id="mesa" aria-label="Su mesa" style={luz ? `--h:${luz.h};--luz:${luz.intensidad}` : undefined}>
         <div class="mz-mostrador" aria-hidden="true"><span class="mz-ranura">{ranura}</span></div>
         <div class="mz-dialogo">
           <p id="dialogo" tabindex="-1">
@@ -56,16 +58,17 @@ const tituloPagina = [tramite?.nombre ?? titulo, sala === 'hall' && !tramite && 
           </p>
           <div class="mz-resp" id="resp" aria-label="Sus respuestas"><slot name="respuestas" /></div>
         </div>
+        <slot name="pasos" />
         <div class="mz-cont" id="cont"><slot /></div>
         <button class="mz-carpeta" id="carpeta" type="button">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3zM12 12v5M9.5 14.5L12 17l2.5-2.5" /></svg>
-          <span><b>Su carpeta</b>{llevable ? 'Toque o arrastre el papel hasta aquí para llevarlo en PDF' : 'Aquí se guardan en PDF los papeles que se lleva'}</span>
+          <span><b>Su carpeta</b><span id="carpeta-txt">{llevable ? 'Toque o arrastre el papel hasta aquí para llevarlo en PDF' : 'Aquí se guardan en PDF los papeles que se lleva'}</span></span>
           <span class="mz-cuenta" id="carpeta-cuenta" aria-hidden="true" hidden></span><span class="mz-sr" id="carpeta-sr"></span>
         </button>
       </section>
     </div>
     <div class="mz-aviso">
-      <p>Personas, profesionales, centros, folios y la mayoría de los valores son de ejemplo.</p>
+      <p>Personas, profesionales, centros, folios y la mayoría de los valores son de ejemplo. La consulta de medicina general en nivel 3 usa los montos de un bono real de julio de 2024.</p>
       <p>Nada de lo que hace aquí se envía a ninguna parte. Los PDF se arman en su propio teléfono y dicen que son de demostración. Se critica el sitio, no a quienes trabajan en Fonasa.</p>
     </div>
   </div>
@@ -73,5 +76,5 @@ const tituloPagina = [tramite?.nombre ?? titulo, sala === 'hall' && !tramite && 
 </Concepto>
 
 <script>
-  import '../../scripts/mesa';
+  import '../../scripts/mesa/lugar';
 </script>
