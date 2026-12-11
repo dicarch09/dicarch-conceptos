@@ -13,7 +13,7 @@ import { ROLES } from '../../data/mesa/salas';
 import type { Pregunta, Tramite } from '../../data/mesa/tramites';
 import type { Estado } from './estado';
 import type { Tramo } from './ident';
-import { chip as ficha, esc, fechaCorta, lector, pestana, tarjeta } from './papeles';
+import { cheque, chip as ficha, esc, fechaCorta, lector, lectorDevuelve, pestana, pieCertificado, tarjeta } from './papeles';
 import type { Vista } from './vista-bono';
 
 /** Lo que pasa en una ventanilla mientras se usa (no se guarda al salir). */
@@ -57,6 +57,18 @@ function identidad(t: Tramite): [string, string][] {
   // En el hall, las ventanillas públicas no necesitan saber quién es.
   return t.publico ? [] : [['Nombre', PERSONAS.ana.nombre]];
 }
+
+/**
+ * Fase 5: solicitudes en que vuelve plata. Al recibirlas, el lector dice
+ * cuánto y cae un cheque de demostración. Montos de ejemplo.
+ */
+const DEVUELVE: Record<string, (r: Record<string, string>) => number> = {
+  // Recuperar lo pagado a una Isapre: un mes de ejemplo por cada mes atrás.
+  isapre: (r) => 38500 * (({ 'el mes pasado': 1, 'hace dos meses': 2, 'hace tres meses': 3 } as Record<string, number>)[r.mes] ?? 1),
+  // Lo pagado de más: solo la suya o varias personas juntas.
+  exceso: (r) => (r.modo === 'Varias juntas' ? 64900 : 12630),
+};
+export const devuelve = (t: Tramite, m: Momento) => (DEVUELVE[t.id] ? DEVUELVE[t.id](m.r) : null);
 
 const pendiente = (t: Tramite, m: Momento): Pregunta | undefined => (t.molde?.preg ?? []).find((p) => !m.r[p.k]);
 
@@ -105,7 +117,12 @@ function lineaMolde(t: Tramite, m: Momento, e: Estado) {
   if (m.lector === 'Procesando…') return 'Un momento…';
   const pend = pendiente(t, m);
   if (pend) return (g.intro && !Object.keys(m.r).length ? g.intro + ' ' : '') + pend.q;
-  if (g.tipo === 'sol') return m.ok ? g.cierre || 'Recibido. Quedó ingresada con su folio. Llévese el comprobante a su carpeta.' : 'Revise sus datos y dígame, ¿todo bien?';
+  if (g.tipo === 'sol') {
+    if (!m.ok) return 'Revise sus datos y dígame, ¿todo bien?';
+    const vuelve = devuelve(t, m);
+    if (vuelve) return `Recibido. Se le devuelven ${pesos(vuelve)}. Aquí tiene un cheque de demostración para su carpeta.`;
+    return g.cierre || 'Recibido. Quedó ingresada con su folio. Llévese el comprobante a su carpeta.';
+  }
   if (g.tipo === 'pago' && g.talonario) {
     if (m.pagado) return 'Listo, ahí tiene el cupón cortado. Guárdelo en su carpeta.';
     const pag = e.cuotas[t.id] ?? 0;
@@ -134,13 +151,17 @@ function contMolde(t: Tramite, m: Momento, e: Estado, hoy: string) {
 
   if (g.tipo === 'sol') {
     const listo = !pend;
-    return `<article class="mz-papel mz-movible${m.ok ? ' mz-llegando' : ''}" aria-labelledby="papel-molde"${m.ok ? ` data-pdf="${esc(pdf)}"` : ''}>
+    // Si vuelve plata, el comprobante que se lleva es el cheque: la solicitud queda en la mesa.
+    const vuelve = m.ok ? devuelve(t, m) : null;
+    const lleva = m.ok && !vuelve;
+    const papel = `<article class="mz-papel${vuelve ? '' : ' mz-movible'}${lleva ? ' mz-llegando' : ''}" aria-labelledby="papel-molde"${lleva ? ` data-pdf="${esc(pdf)}"` : ''}>
       ${cab('papel-molde', t.nombre, m.ok ? 'Recibida' : 'Borrador', m.ok ? 'ok' : 'borrador')}
       <dl>${filas(id)}${filasPreg(t, m)}${filas(g.campos ?? [], sub)}${fecha}${m.ok ? fila('Folio', esc(m.folio!)) : ''}</dl>
       ${m.ok ? timbres(['Ingresada', 'En revisión', 'Resuelta'], 0) : ''}
       <p class="mz-mini">${m.ok ? 'Quedó ingresada. Demostración: no se envió nada.' : 'Demostración. Nada de esto se envía.'}</p>
-      ${m.ok ? pestana('llevar', 'Toque o arrastre a su carpeta para llevar el comprobante', of) : listo ? pestana('entregar', 'Toque o arrastre hacia la ventanilla para entregar', of) : ''}
+      ${lleva ? pestana('llevar', 'Toque o arrastre a su carpeta para llevar el comprobante', of) : m.ok ? '' : listo ? pestana('entregar', 'Toque o arrastre hacia la ventanilla para entregar', of) : ''}
     </article>`;
+    return vuelve ? papel + lectorDevuelve(vuelve) + cheque(vuelve, `CH-${m.folio!.replace(/\D/g, '')}`, hoy, of) : papel;
   }
 
   if (g.tipo === 'pago' && g.talonario) {
@@ -182,7 +203,7 @@ function contMolde(t: Tramite, m: Momento, e: Estado, hoy: string) {
     ${cab('papel-molde', t.nombre, g.tipo === 'cert' ? 'Vigente' : 'Al día', 'ok')}
     ${g.seg ? timbres(g.seg, g.at ?? 0) : ''}
     <dl>${filas(id)}${filasPreg(t, m)}${filas(g.campos ?? [], sub)}${fecha}</dl>
-    <p class="mz-mini">Datos de ejemplo.</p>
+    ${g.tipo === 'cert' ? pieCertificado(hoy) : '<p class="mz-mini">Datos de ejemplo.</p>'}
     ${pestana('llevar', 'Toque o arrastre a su carpeta para llevarlo en PDF', of)}
   </article>`;
 }
@@ -228,6 +249,7 @@ function propio(t: Tramite, m: Momento, hoy: string, tramo: Tramo): { dice: stri
         ${cab('papel-molde', 'Certificado de afiliación', 'Vigente', 'ok')}
         <dl>${fila('Nombre', `<button type="button" class="mz-enlace" data-a="otrocert">${esc(per.nombre)}<span class="mz-sr">. Pedirlo para otra persona</span></button>`)}
         ${fila('Calidad', esc(per.tipo))}${fila('Tramo', tramo)}${fila('Estado', 'Afiliado vigente')}${fila('Fecha de emisión', fechaCorta(hoy))}${fila('Folio', FOLIO_CERT[quien])}</dl>
+        ${pieCertificado(hoy)}
         ${pestana('llevar', 'Toque o arrastre a su carpeta para llevarlo en PDF')}
       </article>`,
     };
@@ -250,7 +272,7 @@ function propio(t: Tramite, m: Momento, hoy: string, tramo: Tramo): { dice: stri
         ${mesesAtras(hoy, n)
           .map((mes) => `<tr><td>${esc(mayus(mes))}</td><td>Empleador de ejemplo</td><td>Registrada</td></tr>`)
           .join('')}</tbody></table></div>
-        <p class="mz-mini">Cada cotización es el 7% de su sueldo. En el certificado real aparece el monto de cada mes.</p>
+        ${pieCertificado(hoy, 'Cada cotización es el 7% de su sueldo. En el certificado real aparece el monto de cada mes.')}
         ${pestana('llevar', 'Toque o arrastre a su carpeta para llevarlo en PDF')}
       </article>`,
     };

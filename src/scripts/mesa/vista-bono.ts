@@ -154,10 +154,16 @@ export function vistaDevolucion(e: Estado, hoy: string, dev: Devolucion | null, 
     };
   }
   const b = e.bonos.find((x) => x.folio === dev.folio)!;
+  const vuelve = P.devuelveBono(b);
   return {
-    dice: dev.ok ? 'Recibido. Su solicitud queda en revisión.' : 'Revise sus datos y dígame, ¿todo bien con la solicitud?',
+    dice: dev.ok
+      ? `Recibido. Se le devuelven ${pesos(vuelve)}. Aquí tiene un cheque de demostración para su carpeta.`
+      : 'Revise sus datos y dígame, ¿todo bien con la solicitud?',
     resp: dev.ok ? '' : P.chip('entregar', '', 'Sí, todo bien', { voz: true }) + P.chip('otradev', '', 'Mejor otro bono', { voz: true }),
-    cont: P.solicitudDev(b, dev.ok) + (dev.ok ? '' : P.pila(e.bonos, hoy, 'devolver', { elegido: dev.folio, soloVigentes: true })),
+    // Fase 5: al recibirse, el lector dice cuánto vuelve y un cheque cae por la ranura.
+    cont: dev.ok
+      ? P.solicitudDev(b, true) + P.lectorDevuelve(vuelve) + P.cheque(vuelve, `CH-${b.folio.replace(/\D/g, '')}`, hoy)
+      : P.solicitudDev(b, false) + P.pila(e.bonos, hoy, 'devolver', { elegido: dev.folio, soloVigentes: true }),
     luz: LUZ_TRAMITE,
   };
 }

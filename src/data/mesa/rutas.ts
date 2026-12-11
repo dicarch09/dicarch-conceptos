@@ -22,6 +22,3 @@ export const tramitesDe = (cat: string) => TRAMITES.filter((t) => t.cat === cat)
 
 export const tramitePorId = (id: string) => TRAMITES.find((t) => t.id === id);
 
-/** Fase en que se arma cada ventanilla (mientras tanto muestra un papel de muestra). */
-export const faseDe = (t: Tramite) =>
-  t.folleto ? 5 : t.id === 'totem' ? 4 : ['comprar', 'copia', 'devolucion'].includes(t.id) ? 2 : 3;
