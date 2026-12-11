@@ -666,3 +666,42 @@ html[data-tema=oscuro]{--m-muro:#1d2530;--m-muro-2:#18202a;--m-muro-lado:#141b24
 @media (prefers-reduced-motion:reduce){
   .js .mz-muro,.js .mz-mesa,.js .mz-vista{translate:none!important}
 }
+
+/* Plano de Santiago: Sucursales y Fonasa en terreno. Cada comuna es una respuesta.
+   El papel es claro también en modo oscuro, así que el plano usa un solo juego de colores. */
+.mz-plano .mz-sello{white-space:nowrap}
+.mz-plano-caja{margin:.55rem -.15rem .25rem}
+.mz-plano-marco{display:grid}
+.mz-plano-marco>svg{grid-area:1/1}
+.mz-plano-svg{display:block;width:100%;height:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mz-plano-encima{width:100%;height:100%;overflow:visible;pointer-events:none;will-change:transform}
+.mz-cm{fill:hsl(calc(var(--h) + var(--dh)) 62% var(--l));stroke:var(--m-papel);stroke-width:1.2;stroke-linejoin:round;cursor:pointer}
+.mz-cm:focus{outline:none}
+.mz-z-norte{--h:24}.mz-z-centro{--h:352}.mz-z-poniente{--h:44}.mz-z-oriente{--h:282}.mz-z-suroriente{--h:212}.mz-z-sur{--h:128}
+.mz-t1{--dh:0;--l:81%}.mz-t2{--dh:-8;--l:73%}.mz-t3{--dh:6;--l:66%}.mz-t4{--dh:10;--l:77%}.mz-t5{--dh:-4;--l:70%}
+.mz-cm.hueco{fill:hsl(215 20% 38%/.55)}
+.mz-cm.alza{pointer-events:none;transform-box:fill-box;transform-origin:50% 75%;transform:translateY(-6px) scale(var(--s,1.06));filter:brightness(1.06) saturate(1.1) drop-shadow(0 2px 1.5px rgb(0 0 0/.3)) drop-shadow(0 9px 8px rgb(0 0 0/.25));stroke-width:1;animation:mz-alza .18s cubic-bezier(.2,.8,.2,1)}
+.mz-cm.alza.foco{stroke:#1f5596;stroke-width:2.4}
+.mz-cm.elegida{fill:hsl(var(--hs,46) 92% 70%)}
+@keyframes mz-alza{from{transform:none;filter:none}}
+.mz-plano-tip{position:fixed;left:0;top:0;z-index:60;pointer-events:none;padding:.3rem .65rem;border-radius:8px;background:#18202b;color:#fff;font-size:.85rem;font-weight:600;line-height:1.2;white-space:nowrap;translate:-50% calc(-100% - 10px);box-shadow:0 1px 2px rgb(0 0 0/.2),0 6px 14px rgb(0 0 0/.2)}
+.mz-plano-tip small{display:block;font-weight:400;font-size:.75rem;opacity:.8}
+.mz-plano-tip::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:inherit;translate:-50% 0;rotate:45deg}
+.mz-plano-tip[hidden]{display:none}
+.mz-lista-com{width:100%}
+.mz-lista-com summary{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.45rem .85rem;border-radius:12px;border:1.5px solid var(--m-chip-borde);background:var(--m-chip);color:var(--m-chip-tinta);cursor:pointer;list-style:none;font-weight:600}
+.mz-lista-com summary::-webkit-details-marker{display:none}
+.mz-lista-com summary::after{content:"";width:.5rem;height:.5rem;margin:-.2rem .2rem 0 auto;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;transition:rotate .2s}
+.mz-lista-com[open] summary::after{rotate:225deg;margin-top:.25rem}
+.mz-lista-com summary:hover{background:var(--m-chip-hover)}
+.mz-lista-t{margin:.7rem 0 .35rem;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.mz-lista-ops{display:flex;flex-wrap:wrap;gap:.35rem}
+.js .mz .mz-lista-ops .mz-chip{display:inline-block;width:auto;min-height:36px;padding:.3rem .7rem;font-size:.92em}
+@media (prefers-reduced-motion:reduce){.mz-cm.alza{animation:none}.mz-lista-com summary::after{transition:none}}
+@media (min-width:64rem) and (min-height:36rem){
+  /* El plano usa el alto que queda bajo el muro (con un mínimo para que se pueda usar). */
+  .js .mz-plano-marco{justify-content:center}
+  .js .mz-plano-svg{width:auto;max-width:100%;max-height:max(19rem,calc(100dvh - 9.6rem - 27em))}
+  /* En escritorio la lista cabe en la ventanilla y se recorre por dentro. */
+  .js .mz-lista-com[open]{max-height:min(24em,calc(100dvh - 18em));overflow:auto;overscroll-behavior:contain;padding-right:.25em}
+}

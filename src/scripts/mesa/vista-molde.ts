@@ -9,6 +9,7 @@
 //   pago  pago: preguntas, lector y comprobante; con talonario, el cupón se corta
 //   cert  certificado: preguntas (si hay) y papel para llevarse
 import { PERSONAS, pesos, type PersonaId } from '../../data/mesa/bono';
+import { EN_PLANO, FUERA_DEL_PLANO } from '../../data/mesa/comunas';
 import { ROLES } from '../../data/mesa/salas';
 import type { Pregunta, Tramite } from '../../data/mesa/tramites';
 import type { Estado } from './estado';
@@ -84,6 +85,24 @@ const filasPreg = (t: Tramite, m: Momento) =>
       ),
     )
     .join('');
+
+/**
+ * El plano de Santiago, cuando la comuna se contesta en él. El dibujo no viaja
+ * en el JavaScript: lo pone el servidor (vista-plano.ts) y molde.ts lo guarda
+ * entre una repintada y otra.
+ */
+const plano = () => `<article class="mz-papel mz-plano" aria-labelledby="papel-molde">
+    ${cab('papel-molde', 'Plano de Santiago', 'Elija su comuna', 'borrador')}
+    <div class="mz-plano-caja"></div>
+    <p class="mz-mini">Dibujo de Dicarch para orientarse, no es un mapa oficial. Las otras ${FUERA_DEL_PLANO.length} comunas de la región están en la lista.</p>
+  </article>`;
+
+/** La lista de las 52 comunas, para quien no la encuentra en el plano o prefiere leer. */
+function listaComunas(p: Pregunta) {
+  const grupo = (titulo: string, nombres: string[]) =>
+    `<p class="mz-lista-t">${titulo}</p><div class="mz-lista-ops">${nombres.map((n) => chip('gres', `${p.k}:${p.ops.indexOf(n)}`, n)).join('')}</div>`;
+  return `<details class="mz-lista-com"><summary>Elegir de la lista de comunas</summary>${grupo('En el plano', EN_PLANO)}${grupo('Fuera del plano', FUERA_DEL_PLANO)}</details>`;
+}
 
 /** Timbres de avance. `ahora`: el paso actual se estampa hoy. */
 export function timbres(seg: string[], at: number) {
@@ -198,6 +217,7 @@ function contMolde(t: Tramite, m: Momento, e: Estado, hoy: string) {
 
   // Consulta o certificado.
   const sello = g.tipo === 'cert' ? 'Certificado' : 'Consulta';
+  if (pend?.mapa) return plano();
   if (pend) return `<article class="mz-papel" aria-labelledby="papel-molde">${cab('papel-molde', t.nombre, sello, 'borrador')}<dl>${filas(id)}${filasPreg(t, m)}</dl></article>`;
   return `<article class="mz-papel mz-movible mz-llegando" aria-labelledby="papel-molde" data-pdf="${esc(t.slug)}">${g.tipo === 'cert' ? marca : ''}
     ${cab('papel-molde', t.nombre, g.tipo === 'cert' ? 'Vigente' : 'Al día', 'ok')}
@@ -210,6 +230,7 @@ function contMolde(t: Tramite, m: Momento, e: Estado, hoy: string) {
 
 function respMolde(t: Tramite, m: Momento) {
   const pend = pendiente(t, m);
+  if (pend?.mapa) return listaComunas(pend);
   if (pend) return pend.ops.map((o, i) => chip('gres', `${pend.k}:${i}`, mayus(o))).join('');
   if (t.molde!.tipo === 'sol' && !m.ok) return chip('entregar', '', 'Sí, todo bien', true);
   return '';

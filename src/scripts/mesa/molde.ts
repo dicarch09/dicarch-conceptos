@@ -20,10 +20,21 @@ const hoy = hoyISO();
 const E = leer();
 const m = nuevoMomento();
 
+// El plano de Santiago (Sucursales y Fonasa en terreno): el dibujo lo trae la
+// página y se guarda aquí mientras no se ve, para no volver a pedirlo.
+let plano: Node[] = [];
+if (cont?.querySelector('.mz-plano-svg')) void import('./plano');
+
 function pintar(hablar = true) {
   if (!t || !cont || !resp || !mesa) return;
   const v = vistaMolde(t, m, E, hoy, tramoActual());
+  const caja = cont.querySelector('.mz-plano-caja');
+  if (caja?.childNodes.length) {
+    document.dispatchEvent(new Event('mz:plano-sale'));
+    plano = [...caja.childNodes];
+  }
   cont.innerHTML = v.cont;
+  cont.querySelector('.mz-plano-caja')?.append(...plano);
   resp.innerHTML = v.resp;
   if (RM.matches) cont.querySelectorAll('.mz-llegando').forEach((e) => e.classList.remove('mz-llegando'));
   mesa.style.setProperty('--h', String(v.luz.h));
@@ -70,7 +81,7 @@ const A: Record<string, Accion> = {
     delete m.r[k];
     m.ok = false;
     pintar();
-    enfocarSiguiente('#resp .mz-chip');
+    enfocarSiguiente('#cont .mz-cm[tabindex="0"], #resp .mz-chip');
   },
   // "Sí, todo bien": lo mismo que tocar la pestaña de entregar.
   entregar() {
@@ -103,6 +114,20 @@ mesa?.addEventListener('click', (e) => {
   const b = (e.target as Element).closest<HTMLButtonElement>('[data-a]');
   // Las pestañas de los papeles las maneja lugar.ts.
   if (!b || b.disabled || b.classList.contains('mz-pestana') || b.id === 'carpeta' || estaOcupado()) return;
+  // Una comuna del plano: se marca al tiro y el papel cambia en el cuadro siguiente,
+  // así el toque se ve en menos de 100 ms aunque el cambio de la mesa sea grande.
+  if (b.classList.contains('mz-cm')) {
+    ocupar(true);
+    b.classList.add('elegida');
+    $('.mz-plano-encima .alza')?.classList.add('elegida');
+    requestAnimationFrame(() =>
+      setTimeout(() => {
+        ocupar(false);
+        A.gres(b.dataset.v ?? '');
+      }),
+    );
+    return;
+  }
   A[b.dataset.a!]?.(b.dataset.v ?? '');
 });
 

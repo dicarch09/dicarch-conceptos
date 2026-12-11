@@ -5,7 +5,8 @@
 import Mesa from './Mesa.astro';
 import type { Tramite } from '../../data/mesa/tramites';
 import { estadoInicial, hoyISO } from '../../scripts/mesa/estado';
-import { nuevoMomento, vistaMolde } from '../../scripts/mesa/vista-molde';
+import { nuevoMomento, pendiente, vistaMolde } from '../../scripts/mesa/vista-molde';
+import { conPlano } from '../../scripts/mesa/vista-plano';
 
 interface Props {
   tramite: Tramite;
@@ -13,6 +14,9 @@ interface Props {
 
 const { tramite: t } = Astro.props;
 const v = vistaMolde(t, nuevoMomento(), estadoInicial(), hoyISO());
+// Si la comuna se contesta en el plano, el dibujo lo pone el servidor.
+const pend = pendiente(t, nuevoMomento());
+const cont = pend?.mapa ? conPlano(v.cont, pend) : v.cont;
 const que: Record<string, string> = {
   sol: 'una solicitud que llega ya llena y se entrega en un gesto',
   con: 'una consulta que responde en un papel, con su avance timbrado',
@@ -26,7 +30,7 @@ const descripcion = `Concepto no oficial de Dicarch: la ventanilla "${t.nombre}"
 <Mesa sala={t.sala} tramite={t} description={descripcion} dice={v.dice} luz={v.luz} llevable={v.cont.includes('data-pdf')}>
   <Fragment slot="respuestas" set:html={v.resp} />
   <div class="mz-molde-raiz" data-molde={JSON.stringify(t)} hidden></div>
-  <Fragment set:html={v.cont} />
+  <Fragment set:html={cont} />
   <p class="mz-sinjs">Esta ventanilla es una demostración que se mueve con JavaScript. Sin él, puede ver el primer papel, pero no contestar.</p>
 </Mesa>
 

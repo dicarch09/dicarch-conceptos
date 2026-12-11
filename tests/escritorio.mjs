@@ -126,7 +126,7 @@ for (const [w, h] of VENTANAS) {
 
   // Arrastrar el papel hacia el lado, hasta la carpeta.
   await p.goto(base + url('/atencion/sucursales'), { waitUntil: 'networkidle' });
-  await p.click('#resp [data-a=gres][data-v="comuna:0"]');
+  await p.click('#cont .mz-cm[aria-label="Ñuñoa"]');
   await p.waitForTimeout(700);
   const pe = await (await p.$('#cont .mz-pestana[data-a=llevar]')).boundingBox();
   const ca = await (await p.$('#carpeta')).boundingBox();
@@ -193,7 +193,7 @@ let peor = 0;
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
   await p.goto(base + url('/atencion/sucursales'), { waitUntil: 'networkidle' });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-  await p.click('#resp [data-a=gres][data-v="comuna:0"]');
+  await p.click('#cont .mz-cm[aria-label="Ñuñoa"]');
   await p.waitForTimeout(800);
   await p.click('#cont .mz-pestana[data-a=llevar]');
   await p.waitForTimeout(1500);
