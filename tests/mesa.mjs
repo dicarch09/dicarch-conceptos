@@ -16,9 +16,10 @@ const revisar = (ok, msg) => {
   }
 };
 const lista = rutas();
-// Una ventanilla con papel de muestra (las del bono tienen su propia prueba: bono.mjs).
-const ventanilla = lista.find((r) => r.startsWith('/fonasa/sala/beneficiario/certificados/'));
-const oficina = lista.find((r) => r.startsWith('/fonasa/sala/empleador/'));
+// Ventanillas que dejan un papel listo al llegar (el bono y los moldes tienen
+// sus propias pruebas: bono.mjs y molde.mjs).
+const ventanilla = lista.find((r) => r.endsWith('/sala/beneficiario/mi-fonasa/mis-cargas'));
+const oficina = lista.find((r) => r.endsWith('/sala/empleador/deudas/boletin-laboral'));
 
 async function pagina(ruta, opciones = {}) {
   const ctx = await nav.newContext({ ...VISTAS.cel, acceptDownloads: true, ...opciones });

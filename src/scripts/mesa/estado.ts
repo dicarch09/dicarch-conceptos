@@ -34,6 +34,8 @@ export interface Compra {
 export interface Estado {
   bonos: Bono[];
   compra: Compra;
+  /** Cuotas ya pagadas de cada talonario (por id de ventanilla). */
+  cuotas: Record<string, number>;
 }
 
 const CLAVE = 'mz-estado';
@@ -61,12 +63,15 @@ export const nuevaCompra = (): Compra => ({
 export const estadoInicial = (): Estado => ({
   bonos: BONOS_INICIALES.map((b) => ({ ...b, fecha: hoyISO(-b.hace), devuelto: false })),
   compra: nuevaCompra(),
+  // De ejemplo: la beneficiaria lleva 2 cuotas pagadas y la panadería 5.
+  cuotas: { cupones: 2, cuponesemp: 5 },
 });
 
 export function leer(): Estado {
   try {
     const e = JSON.parse(sessionStorage.getItem(CLAVE) || 'null');
-    if (e && Array.isArray(e.bonos) && e.compra) return e;
+    // Lo que falte (por ejemplo, de una visita anterior a esta versión) parte de cero.
+    if (e && Array.isArray(e.bonos) && e.compra) return { ...estadoInicial(), ...e };
   } catch {}
   return estadoInicial();
 }

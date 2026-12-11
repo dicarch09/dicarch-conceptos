@@ -231,6 +231,28 @@ export const sobre = (ev: PointerEvent, el: Element) => {
   return ev.clientX > r.left - 20 && ev.clientX < r.right + 20 && ev.clientY > r.top - 30 && ev.clientY < r.bottom + 20;
 };
 
+/** Pago de demostración: la tarjeta de ejemplo se arrastra hasta el lector. */
+export function conectarTarjeta(alPagar: () => void) {
+  cont?.addEventListener('pointerdown', (e) => {
+    const tar = (e.target as Element).closest<HTMLElement>('#tarjeta');
+    const lec = $('#lector');
+    if (!tar || !lec) return;
+    arrastrar(
+      tar,
+      e,
+      (dx, dy) => {
+        tar.style.transform = `translate(${dx}px,${dy}px) rotate(-6deg)`;
+        tar.style.zIndex = '5';
+      },
+      (_dx, _dy, movio, ev) => {
+        if (!movio) return;
+        if (sobre(ev, lec)) alPagar();
+        else tar.style.transform = tar.style.zIndex = '';
+      },
+    );
+  });
+}
+
 cont?.addEventListener('click', (e) => {
   const pe = (e.target as Element).closest<HTMLElement>('.mz-pestana');
   if (!pe) return;

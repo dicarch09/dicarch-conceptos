@@ -1,11 +1,14 @@
 ---
-// Página de una ventanilla. En la fase 1 todas dejan un papel de muestra en la
-// mesa, para probar la carpeta; cada fase siguiente arma las suyas de verdad.
+// Página de una ventanilla. Las del bono (fase 2) y las de molde (fase 3)
+// ya funcionan; las que faltan (tótem y folletos) dejan un papel de muestra
+// en la mesa, para probar la carpeta, hasta que se armen en su fase.
 import Mesa from './Mesa.astro';
 import VentanillaBono from './VentanillaBono.astro';
+import VentanillaMolde from './VentanillaMolde.astro';
 import { SALAS } from '../../data/mesa/salas';
 import { categoriaDe, faseDe } from '../../data/mesa/rutas';
 import type { Tramite } from '../../data/mesa/tramites';
+import { PROPIOS } from '../../scripts/mesa/vista-molde';
 
 interface Props {
   tramite: Tramite;
@@ -16,11 +19,12 @@ const s = SALAS[t.sala];
 const cat = categoriaDe(t);
 const oficina = s.oficina;
 const deBono = ['comprar', 'copia', 'devolucion'].includes(t.id);
+const deMolde = !!t.molde || PROPIOS.includes(t.id);
 // Nombre del PDF sin tildes ni espacios: algunos navegadores cambian por
 // "download" los nombres con ciertas letras con tilde.
 const nombrePdf = `muestra-${t.slug}`;
 ---
-{deBono ? <VentanillaBono tramite={t} /> : (
+{deBono ? <VentanillaBono tramite={t} /> : deMolde ? <VentanillaMolde tramite={t} /> : (
 <Mesa
   sala={t.sala}
   tramite={t}

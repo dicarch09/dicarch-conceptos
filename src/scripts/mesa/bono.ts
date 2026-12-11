@@ -4,7 +4,7 @@
 //   devolucion  la pila de bonos: se elige uno y se entrega la solicitud
 // Se carga solo en esas tres páginas. Lo que se compra o devuelve queda en
 // esta pestaña del navegador (estado.ts) y no sale del teléfono.
-import { $, RM, arrastrar, decir, enfocarSiguiente, espera, estaOcupado, ocupar, refrescarCarpeta, sobre, avisar } from './lugar';
+import { $, RM, arrastrar, avisar, conectarTarjeta, decir, enfocarSiguiente, espera, estaOcupado, ocupar, refrescarCarpeta } from './lugar';
 import { guardar, hoyISO, leer, nuevaCompra, type Compra } from './estado';
 import { falta, montoAPagar, vistaComprar, vistaCopia, vistaDevolucion, type Devolucion, type Vista } from './vista-bono';
 import type { PersonaId, PrestId } from '../../data/mesa/bono';
@@ -227,26 +227,9 @@ cont?.addEventListener('pointerdown', (e) => {
         else top.style.transform = '';
       },
     );
-    return;
-  }
-  const tar = el.closest<HTMLElement>('#tarjeta');
-  const lec = $('#lector');
-  if (tar && lec) {
-    arrastrar(
-      tar,
-      e,
-      (dx, dy) => {
-        tar.style.transform = `translate(${dx}px,${dy}px) rotate(-6deg)`;
-        tar.style.zIndex = '5';
-      },
-      (_dx, _dy, movio, ev) => {
-        if (!movio) return;
-        if (sobre(ev, lec)) void pagar();
-        else tar.style.transform = tar.style.zIndex = '';
-      },
-    );
   }
 });
+conectarTarjeta(() => void pagar());
 
 /* ---------- inicio ---------- */
 

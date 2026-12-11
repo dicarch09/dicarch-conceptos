@@ -1,0 +1,35 @@
+---
+// Ventanillas de molde (fase 3) y de flujo propio. El servidor pinta el primer
+// momento con las mismas funciones que usa el navegador
+// (src/scripts/mesa/vista-molde.ts); el script se carga solo en estas páginas.
+import Mesa from './Mesa.astro';
+import type { Tramite } from '../../data/mesa/tramites';
+import { estadoInicial, hoyISO } from '../../scripts/mesa/estado';
+import { nuevoMomento, vistaMolde } from '../../scripts/mesa/vista-molde';
+
+interface Props {
+  tramite: Tramite;
+}
+
+const { tramite: t } = Astro.props;
+const v = vistaMolde(t, nuevoMomento(), estadoInicial(), hoyISO());
+const que: Record<string, string> = {
+  sol: 'una solicitud que llega ya llena y se entrega en un gesto',
+  con: 'una consulta que responde en un papel, con su avance timbrado',
+  pago: 'un pago con el monto a la vista desde el comienzo',
+  cert: 'un certificado que llega listo para llevarse en PDF',
+};
+const descripcion = `Concepto no oficial de Dicarch: la ventanilla "${t.nombre}" de Fonasa, en formato mesa: ${
+  t.molde ? (t.molde.talonario ? 'el talonario de cuotas, que se corta al pagar' : que[t.molde.tipo]) : 'un papel que llega listo para llevarse en PDF'
+}.`;
+---
+<Mesa sala={t.sala} tramite={t} description={descripcion} dice={v.dice} luz={v.luz} llevable={v.cont.includes('data-pdf')}>
+  <Fragment slot="respuestas" set:html={v.resp} />
+  <div class="mz-molde-raiz" data-molde={JSON.stringify(t)} hidden></div>
+  <Fragment set:html={v.cont} />
+  <p class="mz-sinjs">Esta ventanilla es una demostración que se mueve con JavaScript. Sin él, puede ver el primer papel, pero no contestar.</p>
+</Mesa>
+
+<script>
+  import '../../scripts/mesa/molde';
+</script>
