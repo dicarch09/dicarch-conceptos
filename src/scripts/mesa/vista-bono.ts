@@ -4,6 +4,7 @@
 // Textos del prototipo (lineaBono, respuestas, contComprar, contCopia y
 // contDevolucion), que ya pasaron la guía de voz.
 import { PASOS, PREST, PROFS, montos, pesos, prof } from '../../data/mesa/bono';
+import type { Tramo } from './ident';
 import type { Compra, Estado } from './estado';
 import * as P from './papeles';
 
@@ -69,7 +70,17 @@ function opciones(c: Compra, f: Falta) {
 /** Monto que el lector cobra en el paso 3, si todavía no se paga. */
 export const montoAPagar = (c: Compra) => (c.paso === 3 && !c.pagado ? montos(c.prest!, prof(c.prof!).nivel).usted : null);
 
-export function vistaComprar(e: Estado, hoy: string, lectorTexto?: string): Vista {
+export function vistaComprar(e: Estado, hoy: string, lectorTexto?: string, tramo: Tramo = 'B'): Vista {
+  // Con tramo A no se compran bonos: la credencial lo avisa antes de perder tiempo.
+  if (tramo === 'A')
+    return {
+      dice: 'Con tramo A no necesita bono. Lo atienden en la red pública y ahí no paga.',
+      resp: P.chip('tramo', '', 'Volver a tramo B'),
+      cont: `<article class="mz-papel" aria-labelledby="papel-tramo"><div class="mz-papel-cab"><h2 id="papel-tramo">Su tramo es A</h2></div>
+        <p>Con tramo A no se compran bonos de libre elección. Su atención es en la red pública, en el consultorio o el hospital, y ahí no paga.</p>
+        <p class="mz-mini">La credencial lo avisa antes de que usted pierda tiempo.</p></article>`,
+      luz: LUZ_TRAMITE,
+    };
   const c = e.compra;
   const f = falta(c);
   let resp = '';

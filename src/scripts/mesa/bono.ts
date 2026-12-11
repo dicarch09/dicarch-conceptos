@@ -6,6 +6,7 @@
 // esta pestaña del navegador (estado.ts) y no sale del teléfono.
 import { $, RM, arrastrar, avisar, conectarTarjeta, decir, enfocarSiguiente, espera, estaOcupado, ocupar, refrescarCarpeta } from './lugar';
 import { guardar, hoyISO, leer, nuevaCompra, type Compra } from './estado';
+import { guardarIdent, leerIdent, tramoActual } from './ident';
 import { falta, montoAPagar, vistaComprar, vistaCopia, vistaDevolucion, type Devolucion, type Vista } from './vista-bono';
 import type { PersonaId, PrestId } from '../../data/mesa/bono';
 
@@ -26,7 +27,7 @@ let lectorTexto: string | undefined;
 function vista(): Vista {
   if (tipo === 'copia') return vistaCopia(E, hoy, copia, urlComprar);
   if (tipo === 'devolucion') return vistaDevolucion(E, hoy, dev, urlComprar);
-  return vistaComprar(E, hoy, lectorTexto);
+  return vistaComprar(E, hoy, lectorTexto, tramoActual());
 }
 
 /** Pinta la mesa. `hablar`: además cambia lo que dicen desde la ventanilla. */
@@ -35,7 +36,10 @@ function pintar(hablar = true) {
   const v = vista();
   cont.innerHTML = v.cont;
   resp.innerHTML = v.resp;
-  if (pasosEl && v.pasos) pasosEl.innerHTML = v.pasos;
+  if (pasosEl) {
+    pasosEl.hidden = !v.pasos;
+    if (v.pasos) pasosEl.innerHTML = v.pasos;
+  }
   mesa.style.setProperty('--h', String(v.luz.h));
   mesa.style.setProperty('--luz', String(v.luz.intensidad));
   if (hablar) decir(v.dice);
@@ -174,6 +178,11 @@ const A: Record<string, Accion> = {
   entregar() {
     $<HTMLButtonElement>('#cont .mz-pestana[data-a=entregar]')?.click();
   },
+  // Con tramo A: volver a tramo B desde la ventanilla.
+  tramo() {
+    const i = leerIdent();
+    if (i) guardarIdent({ ...i, tramo: 'B' });
+  },
   copiar(v) {
     copia = v;
     pintar();
@@ -230,6 +239,15 @@ cont?.addEventListener('pointerdown', (e) => {
   }
 });
 conectarTarjeta(() => void pagar());
+
+// La credencial cambió de tramo (aquí o en el panel de la cabecera).
+let tramoVisto = tramoActual();
+document.addEventListener('mz:ident', () => {
+  if (tipo !== 'comprar' || tramoActual() === tramoVisto) return;
+  tramoVisto = tramoActual();
+  pintar();
+  enfocarSiguiente();
+});
 
 /* ---------- inicio ---------- */
 

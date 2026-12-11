@@ -5,6 +5,7 @@
 // del navegador.
 import { $, RM, conectarTarjeta, decir, enfocarSiguiente, espera, estaOcupado, ocupar, refrescarCarpeta } from './lugar';
 import { guardar, hoyISO, leer } from './estado';
+import { tramoActual } from './ident';
 import { montoMolde, nuevoMomento, pendiente, vistaMolde } from './vista-molde';
 import type { Tramite } from '../../data/mesa/tramites';
 
@@ -21,7 +22,7 @@ const m = nuevoMomento();
 
 function pintar(hablar = true) {
   if (!t || !cont || !resp || !mesa) return;
-  const v = vistaMolde(t, m, E, hoy);
+  const v = vistaMolde(t, m, E, hoy, tramoActual());
   cont.innerHTML = v.cont;
   resp.innerHTML = v.resp;
   if (RM.matches) cont.querySelectorAll('.mz-llegando').forEach((e) => e.classList.remove('mz-llegando'));
@@ -115,6 +116,14 @@ document.addEventListener('mz:entregar', () => {
 });
 
 conectarTarjeta(() => void pagar());
+
+// Con otro tramo en la credencial, los papeles que lo dicen se repintan.
+let tramoVisto = tramoActual();
+document.addEventListener('mz:ident', () => {
+  if (tramoActual() === tramoVisto) return;
+  tramoVisto = tramoActual();
+  pintar(false);
+});
 
 // Repinta con la fecha de hoy y las cuotas que ya pagó (sin mover el foco).
 pintar();

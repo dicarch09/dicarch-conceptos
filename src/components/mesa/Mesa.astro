@@ -7,6 +7,7 @@ import Concepto from '../../layouts/Concepto.astro';
 import Cabecera from './Cabecera.astro';
 import Puerta from './Puerta.astro';
 import Directorio from './Directorio.astro';
+import Cerradura from './Cerradura.astro';
 import { SALAS, type SalaId } from '../../data/mesa/salas';
 import type { Tramite } from '../../data/mesa/tramites';
 import '../../styles/mesa.css';
@@ -25,10 +26,19 @@ interface Props {
   llevable?: boolean;
   /** Luz de la ranura: tono (hsl) e intensidad. Por defecto la del lugar. */
   luz?: { h: number; intensidad: number };
+  /**
+   * Pide la llave de ClaveÚnica antes de mostrar lo de la mesa (fase 4). Por
+   * defecto, en las salas y sus ventanillas. Con JavaScript, mientras la
+   * persona no entra, el CSS muestra la llave en vez del diálogo y los
+   * papeles; sin JavaScript se ve la ventanilla.
+   */
+  cerrada?: boolean;
 }
 
 const { sala, tramite, description, titulo, dice, llevable = false, luz } = Astro.props;
+const cerrada = Astro.props.cerrada ?? sala !== 'hall';
 const s = SALAS[sala];
+const diceLlave = `${tramite ? 'Antes de partir' : 'Para abrir su sala'} necesito saber quién es. Entre con su ClaveÚnica. Se lo pido una sola vez.`;
 const ranura =
   Astro.props.ranura ?? (tramite ? (tramite.folleto ? 'Folletos' : tramite.id === 'totem' ? 'Tótem' : tramite.nombre) : 'Atención');
 const tituloPagina = [tramite?.nombre ?? titulo, sala === 'hall' && !tramite && !titulo ? undefined : s.nombre]
@@ -37,7 +47,7 @@ const tituloPagina = [tramite?.nombre ?? titulo, sala === 'hall' && !tramite && 
 ---
 <Concepto slug="fonasa" description={description} titulo={tituloPagina || undefined}>
   <div class="mz" data-sala={sala}>
-    <Cabecera />
+    <Cabecera sala={sala} />
     <div class="mz-escena">
       <div class="mz-lugar">
         <div class="mz-placa">
@@ -50,7 +60,7 @@ const tituloPagina = [tramite?.nombre ?? titulo, sala === 'hall' && !tramite && 
         <Puerta sala={sala} />
       </div>
       <Directorio sala={sala} actual={tramite} />
-      <section class:list={['mz-mesa', { 'mz-oficina': s.oficina, 'con-tramite': !!tramite }]} id="mesa" aria-label="Su mesa" style={luz ? `--h:${luz.h};--luz:${luz.intensidad}` : undefined}>
+      <section class:list={['mz-mesa', { 'mz-oficina': s.oficina, 'con-tramite': !!tramite, cerrada }]} id="mesa" aria-label="Su mesa" style={luz ? `--h:${luz.h};--luz:${luz.intensidad}` : undefined}>
         <div class="mz-mostrador" aria-hidden="true"><span class="mz-ranura">{ranura}</span></div>
         <div class="mz-dialogo">
           <p id="dialogo" tabindex="-1">
@@ -60,6 +70,7 @@ const tituloPagina = [tramite?.nombre ?? titulo, sala === 'hall' && !tramite && 
         </div>
         <slot name="pasos" />
         <div class="mz-cont" id="cont"><slot /></div>
+        {cerrada && <Cerradura oficina={s.oficina} texto={diceLlave} />}
         <button class="mz-carpeta" id="carpeta" type="button">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3zM12 12v5M9.5 14.5L12 17l2.5-2.5" /></svg>
           <span><b>Su carpeta</b><span id="carpeta-txt">{llevable ? 'Toque o arrastre el papel hasta aquí para llevarlo en PDF' : 'Aquí se guardan en PDF los papeles que se lleva'}</span></span>

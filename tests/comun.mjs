@@ -61,3 +61,15 @@ export function muestra(lista) {
     return true;
   });
 }
+
+/**
+ * Entra con la llave de demostración en todas las páginas del contexto (como
+ * si ya hubiera pasado por ClaveÚnica). Solo la primera vez: después, lo que
+ * cambie la página (rol, tramo) se respeta.
+ */
+export const conCredencial = (ctx, rol = 'beneficiario') =>
+  ctx.addInitScript((r) => {
+    try {
+      if (!sessionStorage.getItem('mz-ident')) sessionStorage.setItem('mz-ident', JSON.stringify({ rol: r, tramo: 'B' }));
+    } catch {}
+  }, rol);

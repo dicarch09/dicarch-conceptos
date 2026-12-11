@@ -1,10 +1,11 @@
 ---
-// Página de una ventanilla. Las del bono (fase 2) y las de molde (fase 3)
-// ya funcionan; las que faltan (tótem y folletos) dejan un papel de muestra
-// en la mesa, para probar la carpeta, hasta que se armen en su fase.
+// Página de una ventanilla. Las del bono (fase 2), las de molde (fase 3) y el
+// tótem (fase 4) ya funcionan; los folletos dejan un papel de muestra en la
+// mesa, para probar la carpeta, hasta que se armen en la fase 5.
 import Mesa from './Mesa.astro';
 import VentanillaBono from './VentanillaBono.astro';
 import VentanillaMolde from './VentanillaMolde.astro';
+import VentanillaTotem from './VentanillaTotem.astro';
 import { SALAS } from '../../data/mesa/salas';
 import { categoriaDe, faseDe } from '../../data/mesa/rutas';
 import type { Tramite } from '../../data/mesa/tramites';
@@ -24,7 +25,7 @@ const deMolde = !!t.molde || PROPIOS.includes(t.id);
 // "download" los nombres con ciertas letras con tilde.
 const nombrePdf = `muestra-${t.slug}`;
 ---
-{deBono ? <VentanillaBono tramite={t} /> : deMolde ? <VentanillaMolde tramite={t} /> : (
+{deBono ? <VentanillaBono tramite={t} /> : deMolde ? <VentanillaMolde tramite={t} /> : t.id === 'totem' ? <VentanillaTotem tramite={t} /> : (
 <Mesa
   sala={t.sala}
   tramite={t}

@@ -1,0 +1,38 @@
+---
+// La llave de ClaveÚnica en la mesa (fase 4). Mientras la persona no entra,
+// el CSS la muestra en vez del diálogo y los papeles de la ventanilla
+// (html.js sin data-ident). Es una demostración: no hay campos, no se pide ni
+// se envía nada. El flujo lo mueve entrada.ts.
+interface Props {
+  oficina: boolean;
+  texto: string;
+}
+
+const { oficina, texto } = Astro.props;
+// La llave se entrega hacia la ventanilla: arriba, o abajo en las oficinas.
+const haciaArriba = !oficina;
+---
+<div class="mz-cerradura" id="cerradura">
+  <div class="mz-dialogo">
+    <p id="dialogo-c" tabindex="-1">
+      <span class="mz-sr">Desde la ventanilla le dicen: </span><span id="globo-c" aria-live="polite">{texto}</span>
+    </p>
+    <div class="mz-resp" id="resp-c" aria-label="Sus respuestas"></div>
+  </div>
+  <div class="mz-cont" id="cont-c">
+    <div class="mz-llave mz-movible" id="llave">
+      <button type="button" class:list={['mz-pestana', haciaArriba ? 'arriba' : 'abajo']} data-a="entrar">
+        <span aria-hidden="true">{haciaArriba ? '↑' : '↓'}</span> Toque o arrastre hacia la ventanilla para entrar
+      </button>
+      <div class="mz-llave-cuerpo">
+        <svg viewBox="0 0 120 60" aria-hidden="true"><defs><linearGradient id="laton" x1="0" x2="1"><stop offset="0" stop-color="#e9c873" /><stop offset="1" stop-color="#b98d2c" /></linearGradient></defs><circle cx="26" cy="30" r="20" fill="url(#laton)" stroke="#7a5a14" stroke-width="2" /><circle cx="26" cy="30" r="8" fill="#efe4c9" stroke="#7a5a14" stroke-width="2" /><path d="M46 26h66v8h-8v10h-8v-10h-6v7h-8v-7H46z" fill="url(#laton)" stroke="#7a5a14" stroke-width="2" stroke-linejoin="round" /></svg>
+        <div><h2>Su ClaveÚnica</h2><p>Es la llave para entrar a sus trámites. Se usa una sola vez y con eso se arma su credencial.</p></div>
+      </div>
+      <p class="mz-llave-aviso">Demostración. Este concepto no pide RUT, clave ni ClaveÚnica.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import '../../scripts/mesa/entrada';
+</script>

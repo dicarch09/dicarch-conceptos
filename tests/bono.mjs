@@ -10,7 +10,7 @@
 // claro y oscuro. Con "reducir movimiento", el mismo recorrido sin esperas.
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
-import { lanzar, rutas, servidor, VISTAS } from './comun.mjs';
+import { conCredencial, lanzar, rutas, servidor, VISTAS } from './comun.mjs';
 
 const require = createRequire(import.meta.url);
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -54,6 +54,7 @@ async function bajar(p, accion, donde) {
 async function recorrido(nombre, opciones, { axe = false } = {}) {
   // bypassCSP: la política del sitio no deja correr axe inyectado.
   const ctx = await nav.newContext({ ...VISTAS.cel, acceptDownloads: true, bypassCSP: axe, ...opciones });
+  await conCredencial(ctx);
   const p = await ctx.newPage();
   const errores = [];
   p.on('pageerror', (e) => errores.push(String(e)));
@@ -200,6 +201,7 @@ await recorrido('reducir movimiento', { reducedMotion: 'reduce' });
 let peor = 0;
 {
   const ctx = await nav.newContext({ ...VISTAS.cel });
+  await conCredencial(ctx);
   const p = await ctx.newPage();
   await p.addInitScript(() => {
     window.__toques = [];

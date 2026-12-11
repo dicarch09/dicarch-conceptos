@@ -1,6 +1,7 @@
 ---
-// Concepto Fonasa, formato mesa: la puerta con llave. La entrada con
-// ClaveÚnica (de demostración, sin campos que funcionen) se arma en la fase 4.
+// Concepto Fonasa, formato mesa: la puerta con llave (fase 4). Si la persona
+// no ha entrado, la mesa muestra la llave de ClaveÚnica (Cerradura.astro);
+// al volver con la credencial armada, o si ya había entrado, elige su sala.
 import Mesa from '../../components/mesa/Mesa.astro';
 import { ROLES_LISTA, SALAS } from '../../data/mesa/salas';
 import { urlSala } from '../../data/mesa/rutas';
@@ -9,8 +10,9 @@ import { urlSala } from '../../data/mesa/rutas';
   sala="hall"
   titulo="Abrir su sala"
   ranura="Puerta"
-  description="Concepto no oficial de Dicarch: la puerta para abrir su sala en Fonasa, en formato mesa."
-  dice="Mientras armamos la entrada con ClaveÚnica, elija la sala que quiere ver."
+  cerrada
+  description="Concepto no oficial de Dicarch: la puerta para abrir su sala en Fonasa, con una llave de ClaveÚnica de demostración que no pide ningún dato."
+  dice="¿Qué sala quiere abrir?"
 >
   <Fragment slot="respuestas">
     {ROLES_LISTA.map((r) => (
@@ -18,7 +20,8 @@ import { urlSala } from '../../data/mesa/rutas';
     ))}
   </Fragment>
   <article class="mz-papel" aria-labelledby="papel-titulo">
-    <div class="mz-papel-cab"><h2 id="papel-titulo">Abrir su sala</h2><span class="mz-sello borrador">Pronto</span></div>
-    <p>En el sitio real se entra con ClaveÚnica. En este concepto la entrada va a ser una demostración: no pide ni envía su RUT ni su clave.</p>
+    <div class="mz-papel-cab"><h2 id="papel-titulo">Su billetera</h2><span class="mz-sello ok">Lista</span></div>
+    <p>Trae tres credenciales de ejemplo, una por sala: beneficiaria, prestador y empleador.</p>
+    <p class="mz-mini">También la abre tocando su credencial, arriba a la derecha.</p>
   </article>
 </Mesa>
