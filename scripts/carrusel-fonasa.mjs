@@ -1,3 +1,7 @@
+// OJO (11 dic 2026): este script captura rutas del concepto anterior, que se
+// reemplazó por el formato mesa (docs/fonasa-mesa.md). Hay que actualizarlo
+// antes de volver a generar el carrusel.
+//
 // Genera las láminas del carrusel de Fonasa (1080×1350, PNG) en
 // docs/instagram/fonasa/. Uso, después de `npm run build`:
 //
