@@ -2,6 +2,8 @@
 // Directorio de la sala: pestañas por categoría y una fila de ventanillas.
 // Con JS es un tablist con flechas del teclado. Sin JS se ven todas las
 // categorías, una debajo de otra, con su título.
+// En escritorio (fase 6) el tablist es un cartel colgante de hospital, en dos
+// columnas con flechas hacia los lados; las ventanillas, una fila en el muro.
 import Icono from './Icono.astro';
 import { SALAS, type SalaId } from '../../data/mesa/salas';
 import { tramitesDe, urlTramite } from '../../data/mesa/rutas';
@@ -15,24 +17,31 @@ interface Props {
 const { sala, actual } = Astro.props;
 const cats = SALAS[sala].categorias;
 const elegida = actual?.cat ?? cats[0].id;
+const filas = Math.ceil(cats.length / 2);
+const FL_I = 'M19 12H5M11 6l-6 6 6 6';
+const FL_D = 'M5 12h14M13 6l6 6-6 6';
 ---
-<div class="mz-dir" role="tablist" aria-label="Directorio de la sala">
+<div class="mz-cartel">
+<div class="mz-dir" role="tablist" aria-label="Directorio de la sala" style={`--filas:${filas}`}>
   {
-    cats.map((c) => (
+    cats.map((c, i) => (
       <button
         type="button"
-        class="mz-tab"
+        class:list={['mz-tab', i < filas ? 'izq' : 'der']}
         role="tab"
         id={`tab-${c.id}`}
         aria-controls={`panel-${c.id}`}
         aria-selected={String(c.id === elegida)}
         tabindex={c.id === elegida ? 0 : -1}
       >
+        {i < filas && <svg class="mz-tab-fl" viewBox="0 0 24 24" aria-hidden="true"><path d={FL_I} /></svg>}
         {c.nombre}
         <span aria-hidden="true">{tramitesDe(c.id).length}</span>
+        {i >= filas && <svg class="mz-tab-fl" viewBox="0 0 24 24" aria-hidden="true"><path d={FL_D} /></svg>}
       </button>
     ))
   }
+</div>
 </div>
 {
   cats.map((c) => (
@@ -43,8 +52,8 @@ const elegida = actual?.cat ?? cats[0].id;
           <Icono d="M15 5l-7 7 7 7" size={18} />
         </button>
         <ul class="mz-cubiculos" aria-label={`Ventanillas de ${c.nombre.toLowerCase()}`}>
-          {tramitesDe(c.id).map((t) => (
-            <li>
+          {tramitesDe(c.id).map((t, i) => (
+            <li style={`--i:${i}`}>
               <a
                 class="mz-cubiculo"
                 href={urlTramite(t)}

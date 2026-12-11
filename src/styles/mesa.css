@@ -212,7 +212,10 @@ html:active-view-transition-type(sale)::view-transition-new(mz-escena){animation
   .mz *,.mz *::before,.mz *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
-/* Escritorio (desde 64rem, mesa a la derecha): fase 6. */
+/* Lo que solo existe en escritorio (fase 6, al final de este archivo). En el
+   celular el muro y el cartel no son cajas: sus hijos siguen en la columna. */
+.mz-cuarto,.mz-placa-marca,.mz-dintel,.mz-vano,.mz-tab-fl,.mz-carta-mesa{display:none}
+.mz-muro,.mz-cartel,.mz-lo-suyo{display:contents}
 
 /* Sin JavaScript no hay carpeta ni pestañas: no harían nada. */
 .mz-carpeta,.mz-pestana{display:none}
@@ -483,3 +486,182 @@ html:not([data-ident]) .mz-carta-mini{background:linear-gradient(135deg,#4a5566,
 /* Folleto del hall. */
 .mz-folleto{border-top:6px solid hsl(var(--fh,205) 60% 40%)}
 .mz-folleto .mz-sello.ok{color:hsl(var(--fh,205) 60% 30%)}
+
+/* ================= Fase 6: escritorio ================= */
+/* En pantallas anchas (y altas) todo cabe en la ventana, como en
+   docs/referencia/fonasa-escritorio-v1.html: al fondo el muro de la sala
+   (placa colgante, cartel del directorio, ventanillas y la puerta grande); la
+   mesa a lo ancho (ventanilla | papel | carpeta y credencial). Una sola luz,
+   la del lugar, nace en la ranura y alumbra muro, paredes, piso y mesa
+   (lugar.ts le dice a cada superficie dónde queda la ranura). Solo con
+   JavaScript: sin él se ve la columna del celular, que se lee entera. */
+:root{--m-muro:#e4eaf1;--m-muro-2:#d6dee8;--m-muro-lado:#cbd4df;--m-piso:#b9c3cf;--m-piso-2:#a7b2bf;--m-zocalo:#9aa7b6;--m-marco:#3a4150;--m-marco-2:#555e70;--m-cartel:#fbfcfd;--m-varilla:linear-gradient(#aab4c1,#8995a5);--li:.42;--vl:.6}
+html[data-tema=oscuro]{--m-muro:#1d2530;--m-muro-2:#18202a;--m-muro-lado:#141b24;--m-piso:#10161e;--m-piso-2:#0c1117;--m-zocalo:#2a3442;--m-marco:#0b0f14;--m-marco-2:#2c3644;--m-cartel:#e7ebf0;--m-varilla:#3a4352;--li:.32;--vl:.3}
+@media (prefers-color-scheme:dark){html:not([data-tema]){--m-muro:#1d2530;--m-muro-2:#18202a;--m-muro-lado:#141b24;--m-piso:#10161e;--m-piso-2:#0c1117;--m-zocalo:#2a3442;--m-marco:#0b0f14;--m-marco-2:#2c3644;--m-cartel:#e7ebf0;--m-varilla:#3a4352;--li:.32;--vl:.3}}
+
+@media (min-width:64rem) and (min-height:36rem){
+  .js .mz{max-width:none;padding:0 1.2rem 2rem}
+  .js .mz-top{padding:.35rem .2rem}
+  .js .mz .mz-cred{display:none}
+  .js .mz-aviso{max-width:60rem;margin:1rem auto 0}
+
+  /* La escena: muro arriba y mesa abajo; el cuarto (paredes y piso) detrás. */
+  .js .mz-escena{--muro-alto:17em;--borde-x:4.5%;position:relative;isolation:isolate;display:grid;grid-template-rows:minmax(var(--muro-alto),auto) 1fr;min-height:max(33rem,calc(100dvh - 6.4rem));font-size:clamp(.875rem,1.55vh + .125rem,1.125rem);border-radius:14px;overflow:clip;background:var(--m-piso-2)}
+  /* El cuarto y la madera de la mesa van en capas propias: lo que cambia en la mesa no los repinta. */
+  .js .mz-cuarto{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;will-change:transform}
+  .js .mz-lado,.js .mz-piso{position:absolute;inset:0}
+  .js .mz-lado.izq{--bg:linear-gradient(90deg,var(--m-muro-lado),var(--m-muro-2));clip-path:polygon(0 0,var(--borde-x) 0,var(--borde-x) var(--muro-alto),0 calc(var(--muro-alto) + 3em))}
+  .js .mz-lado.der{--bg:linear-gradient(270deg,var(--m-muro-lado),var(--m-muro-2));clip-path:polygon(100% 0,calc(100% - var(--borde-x)) 0,calc(100% - var(--borde-x)) var(--muro-alto),100% calc(var(--muro-alto) + 3em))}
+  .js .mz-piso{--bg:linear-gradient(var(--m-piso),var(--m-piso-2));clip-path:polygon(0 calc(var(--muro-alto) + 3em),var(--borde-x) var(--muro-alto),calc(100% - var(--borde-x)) var(--muro-alto),100% calc(var(--muro-alto) + 3em),100% 100%,0 100%)}
+  /* La luz de la sala: el mismo círculo en cada superficie, así no se corta. */
+  .js .mz-lit,.js .mz-mesa::before{background-image:radial-gradient(circle var(--lr,900px) at var(--lx,-9999px) var(--ly,-9999px),hsl(var(--hs) 95% 66%/var(--li)),hsl(var(--hs) 95% 66%/calc(var(--li)*.45)) 35%,hsl(var(--hs) 95% 66%/0) 100%),var(--bg)}
+
+  /* El muro: puerta a un lado; placa y cartel colgados; ventanillas abajo. */
+  .js .mz-muro{grid-row:1;position:relative;display:grid;min-height:var(--muro-alto);margin:0 calc(var(--borde-x) - 6px);padding:.9em 1.6em 0;overflow:hidden;--bg:linear-gradient(var(--m-muro),var(--m-muro-2));border-bottom:.45em solid var(--m-zocalo);grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"pu pl di" "pu . ." "pu cu cu";column-gap:1.6em;translate:calc(var(--px,0) * -5px) 0;transition:translate .6s cubic-bezier(.2,.7,.2,1);will-change:translate}
+  .js .mz[data-sala=hall] .mz-muro{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"pl di pu" ". . pu" "cu cu pu"}
+  .js .mz-lugar{display:contents}
+
+  /* Letreros colgantes: dos varillas al techo. */
+  .js .mz-placa::before,.js .mz-placa::after,.js .mz-cartel::before,.js .mz-cartel::after{content:"";position:absolute;bottom:100%;width:2px;height:40em;background:var(--m-varilla)}
+  .js .mz-placa::before,.js .mz-cartel::before{left:16%}
+  .js .mz-placa::after,.js .mz-cartel::after{right:16%}
+  /* Placa del lugar: letrero de hospital con banda de color y borde curvo. Sin
+     fondo propio: la sombra sigue la curva y no sobra blanco abajo. */
+  .js .mz-placa{grid-area:pl;position:relative;align-self:start;margin-top:.35em;padding:0;min-width:14em;max-width:19em;background:none;box-shadow:none;border-radius:.35em .35em 0 0;text-align:center;filter:drop-shadow(0 1px 1px rgb(0 0 0/.12)) drop-shadow(0 8px 10px rgb(0 0 0/.16))}
+  .js .mz-placa-marca{display:flex;align-items:center;justify-content:center;gap:.4em;padding:.4em .8em .3em;border-radius:.35em .35em 0 0;background:var(--m-cartel);color:#22466d;font-size:.66em;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .js .mz-placa-marca .mz-punto{width:1.25em;height:1.25em}
+  .js .mz .mz-placa h1{padding:.35em 1.1em 1em;background:linear-gradient(170deg,hsl(var(--pc)),hsl(var(--pc)/.9) 60%,hsl(var(--pc)));color:#fff;border-radius:0 0 50% 50%/0 0 1.15em 1.15em;font-size:1.32em;font-weight:600;line-height:1.1;letter-spacing:.01em}
+  .js .mz-placa small{margin-top:.25em;color:#fff;font-size:.58em;opacity:.95}
+
+  /* Cartel del directorio: dos columnas con flechas, divisor y cinta de color. */
+  .js .mz-cartel{grid-area:di;display:block;position:relative;align-self:start;justify-self:start;min-width:0;margin-top:.35em}
+  .js .mz-dir{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--filas),auto);grid-auto-flow:column;column-gap:2.4em;row-gap:.1em;min-width:24em;margin:0;padding:.5em .8em .85em;border-radius:.25em;background:var(--m-cartel);box-shadow:0 1px 2px rgb(0 0 0/.12),0 10px 18px rgb(0 0 0/.16)}
+  .js .mz-dir::before{content:"";position:absolute;left:calc(50% - .14em);top:.7em;bottom:1em;width:.28em;border-radius:3px;background:#1e4a78}
+  .js .mz-dir::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.38em;border-radius:0 0 .25em .25em;background:linear-gradient(100deg,hsl(212 62% 47%) 0 47%,hsl(128 38% 45%) 49%)}
+  .js .mz .mz-tab{justify-content:flex-start;gap:.55em;min-height:max(2.1em,1.75rem);padding:.15em .7em;border-radius:999px;color:#1d3a5c;font-size:.8em;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;transition:background .35s,color .35s,box-shadow .35s}
+  .js .mz-tab.der{justify-self:end}
+  .js .mz-tab span{font-size:.85em;opacity:.8;font-weight:600}
+  .js .mz-tab-fl{display:block;flex:none;width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:rotate .35s cubic-bezier(.3,1.4,.5,1)}
+  .js .mz-tab:hover:not([aria-selected=true]){background:rgb(30 74 120/.08)}
+  /* Lo elegido va del color de la luz del lugar, con letras negras; la flecha apunta a las ventanillas. */
+  .js .mz .mz-tab[aria-selected=true]{background:hsl(var(--hs) 92% 72%);color:#111;box-shadow:0 0 16px hsl(var(--hs) 95% 62%/.5)}
+  .js .mz-tab.izq[aria-selected=true] .mz-tab-fl{rotate:-90deg}
+  .js .mz-tab.der[aria-selected=true] .mz-tab-fl{rotate:90deg}
+
+  /* Ventanillas: una fila al pie del muro. */
+  .js .mz-panel{grid-area:cu;align-self:end;min-width:0;margin:0;padding:0;border-radius:0;background:none}
+  .js .mz-cubiculos{gap:.8em;padding:.6em .3em .45em}
+  .js .mz .mz-cubiculo{width:7.6em}
+  .js .mz-cub,.js .mz-fol{height:4.1em}
+  .js .mz-cub-vent{height:2.2em}
+  .js .mz-cubiculo b{margin-top:.4em;font-size:.8em}
+  .js .mz-fol strong{font-size:.85em}
+  .js .mz-flecha{top:1em;height:3.6em}
+  .js .mz-cubiculo:hover .mz-cub-vent,.js .mz-cubiculo:focus-visible .mz-cub-vent{background:hsl(var(--hs) 85% 88%);color:#111}
+  .js .mz-cubiculo[aria-current=page] .mz-cub-vent{background:hsl(var(--hs) 92% 72%);color:#111;box-shadow:0 0 18px hsl(var(--hs) 95% 62%/.55)}
+  .js .mz-panel.mz-recien li{animation:mz-aparece .45s calc(.05s + var(--i,0) * 55ms) backwards}
+
+  /* La puerta: marco amplio, dintel, hojas de vidrio y el otro lugar al fondo. */
+  .js .mz .mz-puerta{grid-area:pu;position:relative;align-self:stretch;display:flex;flex-direction:column;align-items:stretch;gap:0;width:clamp(10em,16vw,16em);min-height:0;padding:0;border:0;border-radius:0;background:none;color:#fff;text-align:center;font-size:1em;perspective:none}
+  .js .mz-puerta .mz-marco{display:none}
+  .js .mz-dintel{display:block;padding:.3em .5em;border-radius:6px 6px 0 0;background:var(--m-marco);color:#fff;font-size:.82em;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+  .js .mz .mz-dintel small{display:block;color:#fff;font-size:.85em;font-weight:500;letter-spacing:0;opacity:.85}
+  .js .mz-vano{position:relative;flex:1;display:block;border:.55em solid var(--m-marco);border-bottom:0;overflow:hidden;background:var(--v-lado)}
+  .js .mz-vista{position:absolute;inset:-10%;display:block;translate:calc(var(--px,0) * -12px) calc(var(--py,0) * -5px);transition:translate .6s cubic-bezier(.2,.7,.2,1),transform .5s}
+  .mz-vista .v-muro{position:absolute;left:12%;right:12%;top:0;height:52%;background:var(--v-muro)}
+  .mz-vista .v-piso{position:absolute;left:0;right:0;bottom:0;height:48%;background:var(--v-piso);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+  .mz-vista .v-cosa{position:absolute;bottom:42%;border-radius:3px 3px 0 0;background:var(--v-cosa)}
+  .mz-vista .v-cosa.v-mesa{left:8%;right:8%;bottom:4%;height:20%;background:var(--v-piso);filter:brightness(.85);border-radius:4px}
+  /* La luz que se ve por la puerta es la del otro lugar. */
+  .mz-vista .v-luz{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 30%,hsl(var(--vh) 95% 75%/var(--vl)),transparent 72%)}
+  .mz-puerta[data-vista=hall]{--vh:210;--v-muro:#f4efe4;--v-lado:#e7dfcd;--v-piso:#cdbf9f;--v-cosa:#2f6bb0}
+  .mz-puerta[data-vista=sala]{--vh:40;--v-muro:#e4eaf1;--v-lado:#d2dae4;--v-piso:#c9a57a;--v-cosa:#8e9fb3}
+  html[data-tema=oscuro] .mz-puerta[data-vista=hall]{--v-muro:#2b2a26;--v-lado:#22211d;--v-piso:#3a3226;--v-cosa:#3b6eaa}
+  html[data-tema=oscuro] .mz-puerta[data-vista=sala]{--v-muro:#1d2530;--v-lado:#141b24;--v-piso:#5a4430;--v-cosa:#3a4758}
+  .js .mz-hoja-v{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(100deg,rgb(255 255 255/.32),rgb(200 220 240/.18) 40%,rgb(255 255 255/.28));border:1px solid rgb(255 255 255/.35);box-shadow:inset 0 0 0 .2em rgb(60 70 85/.35);transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+  html[data-tema=oscuro] .mz-hoja-v{background:linear-gradient(100deg,rgb(255 255 255/.1),rgb(150 180 220/.06) 40%,rgb(255 255 255/.08));border-color:rgb(255 255 255/.12)}
+  @media (prefers-color-scheme:dark){
+    html:not([data-tema]) .mz-puerta[data-vista=hall]{--v-muro:#2b2a26;--v-lado:#22211d;--v-piso:#3a3226;--v-cosa:#3b6eaa}
+    html:not([data-tema]) .mz-puerta[data-vista=sala]{--v-muro:#1d2530;--v-lado:#141b24;--v-piso:#5a4430;--v-cosa:#3a4758}
+    html:not([data-tema]) .mz-hoja-v{background:linear-gradient(100deg,rgb(255 255 255/.1),rgb(150 180 220/.06) 40%,rgb(255 255 255/.08));border-color:rgb(255 255 255/.12)}
+  }
+  .mz-hoja-v.i{left:0}.mz-hoja-v.d{right:0}
+  .mz-hoja-v::after{content:"";position:absolute;top:46%;width:.25em;height:2.2em;border-radius:2px;background:var(--m-marco-2)}
+  .mz-hoja-v.i::after{right:.4em}.mz-hoja-v.d::after{left:.4em}
+  .mz-puerta:hover .mz-hoja-v.i,.mz-puerta:focus-visible .mz-hoja-v.i,.mz-puerta.abierta .mz-hoja-v.i{transform:translateX(-82%)}
+  .mz-puerta:hover .mz-hoja-v.d,.mz-puerta:focus-visible .mz-hoja-v.d,.mz-puerta.abierta .mz-hoja-v.d{transform:translateX(82%)}
+  .mz-puerta:hover .mz-vista,.mz-puerta:focus-visible .mz-vista{transform:scale(1.06)}
+  .js .mz-puerta-txt{position:absolute;left:50%;bottom:.7em;z-index:2;transform:translateX(-50%);padding:.35em .85em;border-radius:999px;background:var(--m-marco);color:#fff;font-size:.82em;font-weight:600;line-height:1.15;white-space:nowrap;box-shadow:var(--m-sombra);transition:transform .25s}
+  .js .mz .mz-puerta-txt small{color:#dce3ec;font-size:.85em}
+  .js .mz-puerta:hover .mz-puerta-txt,.js .mz-puerta:focus-visible .mz-puerta-txt{transform:translateX(-50%) translateY(-.2em)}
+  .js .mz .mz-puerta:focus-visible{outline:none}
+  .js .mz-puerta:focus-visible .mz-vano{outline:3px solid var(--m-acento);outline-offset:3px}
+
+  /* La mesa a lo ancho: ventanilla | papel | carpeta y credencial. */
+  .js .mz-mesa{grid-row:2;--cols:minmax(15em,1fr) minmax(21em,1.3fr) minmax(11em,.62fr);display:grid;grid-template-columns:var(--cols);grid-template-rows:2.6em auto 1fr;grid-template-areas:"mo mo mo" "dl pa ca" "dl co ca";column-gap:2em;margin:2.2em 1.2% 0;padding:0 2.2em 1.8em;border-radius:0;background:none;box-shadow:none;overflow:visible;translate:calc(var(--px,0) * 5px) calc(var(--py,0) * 3px);transition:translate .6s cubic-bezier(.2,.7,.2,1);will-change:translate}
+  .js .mz[data-sala=hall] .mz-mesa{--h:210}
+  .js .mz-mesa::before{inset:2.6em 0 0;opacity:1;--bg:linear-gradient(175deg,var(--m-mesa),var(--m-mesa-2));--lx:var(--mlx);--ly:var(--mly);clip-path:polygon(2.2% 0,97.8% 0,100% calc(100% - 1.1em),100% 100%,0 100%,0 calc(100% - 1.1em));box-shadow:var(--m-sombra);transition:none;will-change:transform}
+  .js .mz-mesa::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:-1;height:1.1em;background:var(--m-mesa-borde)}
+  .js .mz-mostrador{grid-area:mo;display:grid;grid-template-columns:var(--cols);column-gap:2em;align-items:end;height:auto;margin:0 -1em;padding:0 1em;border-radius:.6em .6em 0 0;--bg:linear-gradient(var(--m-mostrador),var(--m-mostrador-2))}
+  .js .mz .mz-ranura{justify-self:center;width:78%;max-width:none;height:1.9em;padding:0 .5em;border-radius:9px 9px 0 0;background:hsl(var(--h) 92% 72%);color:#111;font-size:.8em;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:inset 0 -3px 0 rgb(0 0 0/.12),0 0 24px hsl(var(--h) 95% 62%/.6)}
+  /* Oficinas: la mesa invertida, con la ventanilla abajo. */
+  .js .mz-oficina{grid-template-rows:auto 1fr 2.6em;grid-template-areas:"dl pa ca" "dl co ca" "mo mo mo";padding-top:1em;padding-bottom:1.4em}
+  .js .mz-oficina::before{inset:0 0 4em;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  .js .mz-oficina::after{display:none}
+  .js .mz-oficina .mz-mostrador{align-items:start;margin-top:1.2em;border-radius:0 0 .6em .6em}
+  .js .mz-oficina .mz .mz-ranura,.js .mz .mz-oficina .mz-ranura{border-radius:0 0 9px 9px}
+
+  /* Zona 1: lo que le dicen y sus respuestas, en columna. */
+  .js .mz-mesa .mz-dialogo{grid-area:dl;align-self:start;position:sticky;top:3.4rem;max-width:none;margin:.9em 0 1em}
+  .js .mz-oficina .mz-dialogo{position:static;align-self:end}
+  .js .mz-resp{flex-direction:column;flex-wrap:nowrap;gap:.45em;margin-top:.7em}
+  .js .mz .mz-resp .mz-chip{display:block;width:100%}
+  /* Las respuestas entran juntas (una sola animación: liviana); lugar.ts la repite cuando cambian. */
+  .js .mz-resp{animation:mz-aparece .35s .1s backwards}
+  /* Zona 2: los pasos y el papel. */
+  .js .mz-mesa>.mz-pasos{grid-area:pa;margin:.9em 0 0}
+  .js .mz-mesa .mz-cont{grid-area:co;justify-self:center;width:100%;max-width:32em;min-width:0;margin:.9em 0 1em}
+  /* Zona 3: la carpeta, alta como una carpeta de verdad, y la credencial bajo ella. */
+  .js .mz-lo-suyo{grid-area:ca;display:flex;flex-direction:column;align-items:center;gap:1.3em;align-self:start;position:sticky;top:3.4rem;padding-top:1.6em}
+  .js .mz-oficina .mz-lo-suyo{position:static;padding:.4em 0 1em}
+  .js .mz-oficina .mz-carpeta{order:0;margin:0}
+  .js .mz .mz-carpeta{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.3em;width:100%;min-height:8em;margin:0;padding:1.6em .9em .9em;border-radius:.6em .6em .8em .8em;font-size:.9em;rotate:1.2deg;transition:rotate .25s,translate .25s,box-shadow .25s}
+  .js .mz-carpeta::before{left:.9em;top:-.7em;width:38%;height:1.1em;border-radius:.4em .4em 0 0}
+  .js .mz-carpeta:hover{rotate:.4deg;translate:0 -.2em}
+  .js .mz-carpeta.lista{transform:none;scale:1.05}
+  .js .mz-cuenta{left:auto;right:.7em;top:.6em}
+  .js .mz-carta-mesa{display:flex;flex-direction:column;position:relative;width:min(100%,15em);aspect-ratio:1.586;padding:.75em .85em;border:0;border-radius:.8em;background:linear-gradient(135deg,#1f4f8a,#2a6e58 60%,#2f7a4e);color:#fff;text-align:left;cursor:pointer;overflow:hidden;box-shadow:0 2px 3px rgb(0 0 0/.25),0 10px 22px rgb(0 0 0/.25);rotate:-3deg;transition:rotate .25s,translate .25s,box-shadow .25s}
+  .js .mz-carta-mesa.prestador{background:linear-gradient(135deg,#2c5468,#4d6180)}
+  .js .mz-carta-mesa.empleador{background:linear-gradient(135deg,#454b5e,#7d5f33)}
+  html.js:not([data-ident]) .mz-carta-mesa{background:linear-gradient(135deg,#4a5566,#5f6b7d)}
+  .js .mz-carta-mesa::after{content:"";position:absolute;right:-20%;bottom:-45%;width:85%;aspect-ratio:1;border-radius:50%;background:rgb(255 255 255/.08)}
+  .js .mz-carta-mesa:hover,.js .mz-carta-mesa:focus-visible{rotate:-1deg;translate:0 -.4em;box-shadow:0 4px 6px rgb(0 0 0/.25),0 18px 30px rgb(0 0 0/.3)}
+  .js .mz-carta-mesa.pulso{animation:mz-pulso 1.2s ease-out 2}
+  .mz-cm-cab{display:flex;justify-content:space-between;font-size:.62em;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  .mz-cm-chip{width:1.9em;height:1.4em;margin-top:.5em;border-radius:.3em;background:linear-gradient(135deg,#f0d78a,#c9a44a)}
+  .mz-cm-nom{position:relative;z-index:1;margin-top:auto;padding-right:3em;font-weight:700;font-size:.95em;line-height:1.15}
+  .mz-cm-nom small{display:block;font-weight:400;font-size:.8em}
+  .mz-cm-sello{position:absolute;right:.7em;bottom:.7em;z-index:1;display:grid;place-items:center;width:2.6em;height:2.6em;border-radius:50%;background:#fff;color:#1f4f8a;font-weight:800;font-size:.95em}
+
+  /* El papel vuela a la carpeta, que está a la derecha (lugar.ts calcula hacia dónde). */
+  .js .mz-mesa .mz-baja{transform:translate(var(--vx,0),var(--vy,16rem)) scale(.25) rotate(8deg)!important}
+
+  /* Cruzar la puerta: la cámara entra por ella y aparece el otro lugar.
+     El hall tiene la puerta a la derecha; las salas, a la izquierda. */
+  html:active-view-transition-type(entra)::view-transition-old(mz-escena){transform-origin:86% 28%;animation:mz-cruza .6s cubic-bezier(.55,0,.75,.2) both}
+  html:active-view-transition-type(sale)::view-transition-old(mz-escena){transform-origin:14% 28%;animation:mz-cruza .6s cubic-bezier(.55,0,.75,.2) both}
+  html:active-view-transition-type(entra)::view-transition-new(mz-escena),
+  html:active-view-transition-type(sale)::view-transition-new(mz-escena){animation:mz-llega-lugar .55s .25s cubic-bezier(.2,.7,.2,1) both}
+  html:active-view-transition-type(entra) .mz-placa,html:active-view-transition-type(sale) .mz-placa,
+  html:active-view-transition-type(entra) .mz-cartel,html:active-view-transition-type(sale) .mz-cartel{animation:mz-aparece .45s .3s backwards}
+  html:active-view-transition-type(entra) .mz-panel li,html:active-view-transition-type(sale) .mz-panel li{animation:mz-aparece .4s calc(.35s + var(--i,0) * 45ms) backwards}
+}
+/* La profundidad (lugar.ts) se pone solo en el muro, la mesa y la vista de la
+   puerta, y no se hereda: mover el mouse no recalcula toda la escena. */
+@property --px{syntax:"<number>";inherits:false;initial-value:0}
+@property --py{syntax:"<number>";inherits:false;initial-value:0}
+@keyframes mz-cruza{55%{opacity:1}to{transform:scale(2.4);opacity:0}}
+@keyframes mz-llega-lugar{from{transform:scale(.86);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .js .mz-muro,.js .mz-mesa,.js .mz-vista{translate:none!important}
+}
