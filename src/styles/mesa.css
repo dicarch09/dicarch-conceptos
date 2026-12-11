@@ -398,6 +398,7 @@ html.js:not([data-ident]) .mz-mesa.cerrada>:not(.mz-mostrador,.mz-cerradura){dis
 .mz-formando .mz-tramo-sello{animation:mz-sello .45s 1.75s cubic-bezier(.3,1.6,.5,1) backwards}
 @keyframes mz-carta{from{transform:translateY(-6rem) rotate(-8deg) scale(.6);opacity:0}}
 @keyframes mz-aparece{from{opacity:0;transform:translateY(.4rem)}}
+@keyframes mz-asoma{from{opacity:.25;transform:translateY(.2rem)}}
 @keyframes mz-sello{from{opacity:0;transform:scale(2.2) rotate(-20deg)}}
 
 /* Credencial: colores de la familia de Fonasa, no los exactos. Dice "Concepto". */
@@ -538,10 +539,10 @@ html[data-tema=oscuro]{--m-muro:#1d2530;--m-muro-2:#18202a;--m-muro-lado:#141b24
   .js .mz-dir{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--filas),auto);grid-auto-flow:column;column-gap:2.4em;row-gap:.1em;min-width:24em;margin:0;padding:.5em .8em .85em;border-radius:.25em;background:var(--m-cartel);box-shadow:0 1px 2px rgb(0 0 0/.12),0 10px 18px rgb(0 0 0/.16)}
   .js .mz-dir::before{content:"";position:absolute;left:calc(50% - .14em);top:.7em;bottom:1em;width:.28em;border-radius:3px;background:#1e4a78}
   .js .mz-dir::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.38em;border-radius:0 0 .25em .25em;background:linear-gradient(100deg,hsl(212 62% 47%) 0 47%,hsl(128 38% 45%) 49%)}
-  .js .mz .mz-tab{justify-content:flex-start;gap:.55em;min-height:max(2.1em,1.75rem);padding:.15em .7em;border-radius:999px;color:#1d3a5c;font-size:.8em;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;transition:background .35s,color .35s,box-shadow .35s}
+  .js .mz .mz-tab{justify-content:flex-start;gap:.55em;min-height:max(2.1em,1.75rem);padding:.15em .7em;border-radius:999px;color:#1d3a5c;font-size:.8em;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;transition:background .12s,color .12s,box-shadow .12s}
   .js .mz-tab.der{justify-self:end}
   .js .mz-tab span{font-size:.85em;opacity:.8;font-weight:600}
-  .js .mz-tab-fl{display:block;flex:none;width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:rotate .35s cubic-bezier(.3,1.4,.5,1)}
+  .js .mz-tab-fl{display:block;flex:none;width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:rotate .2s cubic-bezier(.3,1.4,.5,1)}
   .js .mz-tab:hover:not([aria-selected=true]){background:rgb(30 74 120/.08)}
   /* Lo elegido va del color de la luz del lugar, con letras negras; la flecha apunta a las ventanillas. */
   .js .mz .mz-tab[aria-selected=true]{background:hsl(var(--hs) 92% 72%);color:#111;box-shadow:0 0 16px hsl(var(--hs) 95% 62%/.5)}
@@ -559,7 +560,7 @@ html[data-tema=oscuro]{--m-muro:#1d2530;--m-muro-2:#18202a;--m-muro-lado:#141b24
   .js .mz-flecha{top:1em;height:3.6em}
   .js .mz-cubiculo:hover .mz-cub-vent,.js .mz-cubiculo:focus-visible .mz-cub-vent{background:hsl(var(--hs) 85% 88%);color:#111}
   .js .mz-cubiculo[aria-current=page] .mz-cub-vent{background:hsl(var(--hs) 92% 72%);color:#111;box-shadow:0 0 18px hsl(var(--hs) 95% 62%/.55)}
-  .js .mz-panel.mz-recien li{animation:mz-aparece .45s calc(.05s + var(--i,0) * 55ms) backwards}
+  .js .mz-panel.mz-recien li{animation:mz-asoma .18s calc(var(--i,0) * 25ms) backwards}
 
   /* La puerta: marco amplio, dintel, hojas de vidrio y el otro lugar al fondo. */
   .js .mz .mz-puerta{grid-area:pu;position:relative;align-self:stretch;display:flex;flex-direction:column;align-items:stretch;gap:0;width:clamp(10em,16vw,16em);min-height:0;padding:0;border:0;border-radius:0;background:none;color:#fff;text-align:center;font-size:1em;perspective:none}
