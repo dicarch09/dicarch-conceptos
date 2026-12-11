@@ -1,0 +1,41 @@
+---
+// Página de una ventanilla. En la fase 1 todas dejan un papel de muestra en la
+// mesa, para probar la carpeta; cada fase siguiente arma las suyas de verdad.
+import Mesa from './Mesa.astro';
+import { SALAS } from '../../data/mesa/salas';
+import { categoriaDe, faseDe } from '../../data/mesa/rutas';
+import type { Tramite } from '../../data/mesa/tramites';
+
+interface Props {
+  tramite: Tramite;
+}
+
+const { tramite: t } = Astro.props;
+const s = SALAS[t.sala];
+const cat = categoriaDe(t);
+const oficina = s.oficina;
+const nombrePdf = `Muestra ${t.nombre.replace(/[:/\\]/g, '')}`.replace(/\s+/g, ' ').trim();
+---
+<Mesa
+  sala={t.sala}
+  tramite={t}
+  description={`Concepto no oficial de Dicarch: la ventanilla "${t.nombre}" de Fonasa, en formato mesa.`}
+  dice="Esta ventanilla se está armando. Le dejo un papel de muestra para que pruebe su carpeta."
+  llevable
+>
+  <article class="mz-papel mz-movible mz-llegando" data-pdf={nombrePdf} aria-labelledby="papel-titulo">
+    <div class="mz-papel-cab">
+      <h2 id="papel-titulo">{t.nombre}</h2>
+      <span class="mz-sello borrador">Muestra</span>
+    </div>
+    <dl>
+      <div class="mz-fila"><dt>Lugar</dt><dd>{s.nombre}</dd></div>
+      <div class="mz-fila"><dt>Sección</dt><dd>{cat.nombre}</dd></div>
+      <div class="mz-fila"><dt>Se arma en</dt><dd>Fase {faseDe(t)}</dd></div>
+    </dl>
+    <p class="mz-mini">Papel de muestra para probar su carpeta.</p>
+    <button type="button" class="mz-pestana">
+      <span aria-hidden="true">{oficina ? '↑' : '↓'}</span> Toque o arrastre hasta su carpeta para llevarlo en PDF
+    </button>
+  </article>
+</Mesa>

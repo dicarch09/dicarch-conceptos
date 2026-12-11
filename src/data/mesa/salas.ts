@@ -7,6 +7,8 @@ export type RolId = Exclude<SalaId, 'hall'>;
 
 export interface Categoria {
   id: string;
+  /** Parte de la dirección. */
+  slug: string;
   nombre: string;
 }
 
@@ -41,8 +43,8 @@ export const SALAS: Record<SalaId, Sala> = {
     nombre: 'Hall de entrada',
     bajada: 'Tótem, atención y folletos para todos',
     categorias: [
-      { id: 'atencion', nombre: 'Atención' },
-      { id: 'cob', nombre: 'Coberturas' },
+      { id: 'atencion', slug: 'atencion', nombre: 'Atención' },
+      { id: 'cob', slug: 'coberturas', nombre: 'Coberturas' },
     ],
     oficina: false,
   },
@@ -51,12 +53,12 @@ export const SALAS: Record<SalaId, Sala> = {
     nombre: 'Sala de beneficiarios',
     bajada: sub('beneficiario'),
     categorias: [
-      { id: 'bonos', nombre: 'Bonos' },
-      { id: 'cert', nombre: 'Certificados' },
-      { id: 'mi', nombre: 'Mi Fonasa' },
-      { id: 'cotiz', nombre: 'Cotizaciones' },
-      { id: 'deudas', nombre: 'Deudas y préstamos' },
-      { id: 'seg', nombre: 'Seguimiento' },
+      { id: 'bonos', slug: 'bonos', nombre: 'Bonos' },
+      { id: 'cert', slug: 'certificados', nombre: 'Certificados' },
+      { id: 'mi', slug: 'mi-fonasa', nombre: 'Mi Fonasa' },
+      { id: 'cotiz', slug: 'cotizaciones', nombre: 'Cotizaciones' },
+      { id: 'deudas', slug: 'deudas-y-prestamos', nombre: 'Deudas y préstamos' },
+      { id: 'seg', slug: 'seguimiento', nombre: 'Seguimiento' },
     ],
     oficina: false,
   },
@@ -65,10 +67,10 @@ export const SALAS: Record<SalaId, Sala> = {
     nombre: 'Sala de prestadores',
     bajada: sub('prestador'),
     categorias: [
-      { id: 'pconv', nombre: 'Convenio' },
-      { id: 'ppagos', nombre: 'Pagos' },
-      { id: 'pbonos', nombre: 'Bonos' },
-      { id: 'pcert', nombre: 'Certificados' },
+      { id: 'pconv', slug: 'convenio', nombre: 'Convenio' },
+      { id: 'ppagos', slug: 'pagos', nombre: 'Pagos' },
+      { id: 'pbonos', slug: 'bonos', nombre: 'Bonos' },
+      { id: 'pcert', slug: 'certificados', nombre: 'Certificados' },
     ],
     oficina: true,
   },
@@ -77,15 +79,12 @@ export const SALAS: Record<SalaId, Sala> = {
     nombre: 'Sala de empleadores',
     bajada: sub('empleador'),
     categorias: [
-      { id: 'epagar', nombre: 'Pagar y declarar' },
-      { id: 'edeudas', nombre: 'Deudas' },
-      { id: 'ecorr', nombre: 'Correcciones' },
+      { id: 'epagar', slug: 'pagar-y-declarar', nombre: 'Pagar y declarar' },
+      { id: 'edeudas', slug: 'deudas', nombre: 'Deudas' },
+      { id: 'ecorr', slug: 'correcciones', nombre: 'Correcciones' },
     ],
     oficina: true,
   },
 };
 
 export const ROLES_LISTA = Object.values(ROLES);
-
-/** Rutas: el hall es /fonasa y cada sala /fonasa/sala/<rol> (sin barra final). */
-export const urlSala = (id: SalaId) => (id === 'hall' ? '/fonasa' : `/fonasa/sala/${id}`);

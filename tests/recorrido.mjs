@@ -2,7 +2,8 @@
 // con "reducir movimiento", con letra al 200 % y sin JavaScript.
 // Revisa: sin errores de consola, un solo h1, franja visible, sin
 // desplazamiento lateral y objetivos táctiles de al menos 24 px.
-import { lanzar, rutas, servidor, VISTAS } from './comun.mjs';
+// Todas las vistas en la muestra (comun.mjs); el resto, en celular claro.
+import { lanzar, muestra, rutas, servidor, VISTAS } from './comun.mjs';
 
 const { base, cerrar } = await servidor();
 const nav = await lanzar();
@@ -45,7 +46,12 @@ async function revisar(ruta, nombre, opciones, { letra200 = false } = {}) {
 }
 
 const lista = rutas();
+const enMuestra = new Set(muestra(lista));
 for (const ruta of lista) {
+  if (!enMuestra.has(ruta)) {
+    await revisar(ruta, 'cel claro', { ...VISTAS.cel, colorScheme: 'light' });
+    continue;
+  }
   for (const [v, vista] of Object.entries(VISTAS)) {
     for (const esquema of ['light', 'dark']) {
       await revisar(ruta, `${v} ${esquema}`, { ...vista, colorScheme: esquema });

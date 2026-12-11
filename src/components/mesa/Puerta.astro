@@ -1,0 +1,17 @@
+---
+// Puerta entre el hall y las salas. En el hall: "Abrir su sala" (con
+// cerradura, pide ClaveÚnica). En una sala: "Salir al hall".
+import type { SalaId } from '../../data/mesa/salas';
+
+interface Props {
+  sala: SalaId;
+}
+
+const { sala } = Astro.props;
+const enHall = sala === 'hall';
+const href = enHall ? '/fonasa/entrar' : '/fonasa';
+---
+<a class="mz-puerta" href={href} data-puerta={enHall ? 'entra' : 'sale'}>
+  <span class="mz-marco" aria-hidden="true"><span class:list={['mz-hoja-p', { llave: enHall }]}></span></span>
+  <span>{enHall ? 'Abrir su sala' : 'Salir al hall'}<small>{enHall ? 'Con su ClaveÚnica' : 'Puerta del hall'}</small></span>
+</a>

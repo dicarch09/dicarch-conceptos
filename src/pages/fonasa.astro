@@ -1,11 +1,20 @@
 ---
 // Concepto Fonasa, formato mesa: el hall de entrada.
 import Mesa from '../components/mesa/Mesa.astro';
+import { ROLES_LISTA, SALAS } from '../data/mesa/salas';
+import { urlSala } from '../data/mesa/rutas';
 ---
-<Mesa sala="hall" description="Concepto no oficial de Dicarch: Fonasa como una oficina, donde la ventanilla le pasa el papel ya lleno y usted lo revisa en su mesa.">
-  <article class="mz-hoja">
-    <h2>Su mesa</h2>
-    <p>Esta mesa se está armando. Pronto podrá sacar número en el tótem, elegir una ventanilla o leer un folleto.</p>
-    <p class="mz-nota">Las salas de beneficiarios, prestadores y empleadores ya tienen su dirección.</p>
+<Mesa
+  sala="hall"
+  description="Concepto no oficial de Dicarch: Fonasa como una oficina, donde la ventanilla le pasa el papel ya lleno y usted lo revisa en su mesa."
+  dice="Hola. Saque número en el tótem, o elija una ventanilla o un folleto."
+>
+  <article class="mz-papel" aria-labelledby="papel-titulo">
+    <div class="mz-papel-cab"><h2 id="papel-titulo">Su mesa</h2></div>
+    <p>Aquí llegan los papeles que le pasan por la ranura. Usted los revisa y se lleva a su carpeta los que quiera.</p>
+    <p>Arriba están las ventanillas del hall. Para lo suyo, abra su sala por la puerta.</p>
+    <p class="mz-mini">Para mirar sin entrar: {ROLES_LISTA.map((r, i) => (
+      <>{i > 0 && (i === ROLES_LISTA.length - 1 ? ' o ' : ', ')}<a href={urlSala(r.id)}>{SALAS[r.id].nombre.toLowerCase()}</a></>
+    ))}.</p>
   </article>
 </Mesa>

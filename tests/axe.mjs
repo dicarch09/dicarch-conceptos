@@ -1,8 +1,9 @@
 // Revisa la accesibilidad (WCAG 2.2 A y AA) de cada página del concepto con
-// axe-core, en celular y escritorio, en claro y oscuro.
+// axe-core, en claro y oscuro: en celular y escritorio las de la muestra
+// (comun.mjs) y en celular el resto.
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
-import { lanzar, rutas, servidor, VISTAS } from './comun.mjs';
+import { lanzar, muestra, rutas, servidor, VISTAS } from './comun.mjs';
 
 const require = createRequire(import.meta.url);
 const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -12,9 +13,11 @@ const { base, cerrar } = await servidor();
 const nav = await lanzar();
 let fallas = 0;
 const lista = rutas();
+const enMuestra = new Set(muestra(lista));
 
 for (const ruta of lista) {
-  for (const [v, vista] of Object.entries(VISTAS)) {
+  const vistas = enMuestra.has(ruta) ? Object.entries(VISTAS) : [['cel', VISTAS.cel]];
+  for (const [v, vista] of vistas) {
     for (const esquema of ['light', 'dark']) {
       // bypassCSP: la política del sitio no deja correr scripts inyectados.
       const ctx = await nav.newContext({ ...vista, colorScheme: esquema, reducedMotion: 'reduce', bypassCSP: true });

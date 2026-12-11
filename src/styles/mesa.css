@@ -1,21 +1,25 @@
-/* Concepto Fonasa, formato mesa. Colores tomados del prototipo
+/* Concepto Fonasa, formato mesa. Colores y formas tomados del prototipo
    (docs/referencia/fonasa-mesa-v8.html): de la familia de Fonasa, no los
    exactos (regla 3). Letra del sistema: sin fuentes externas.
-   La franja y el pie siguen siendo de Dicarch (global.css). */
+   La franja y el pie siguen siendo de Dicarch (global.css).
+   Modo oscuro: los componentes solo usan variables; los valores oscuros van
+   dos veces, para el botón (data-tema) y para la preferencia del sistema. */
 
 :root{
   --m-tinta:#18202b;--m-tinta-2:#4a5566;--m-fondo:#eef2f6;
   --m-papel:#fffdf7;--m-papel-tinta:#1d232c;--m-papel-suave:#5a6372;--m-papel-linea:#ddd5c3;
   --m-mesa:#c9a57a;--m-mesa-2:#b68e60;--m-mesa-borde:#8a6540;
+  --m-of-mesa:#e2e7ee;--m-of-mesa-2:#cfd6df;--m-of-borde:#6f7b8b;
   --m-mostrador:#8e9fb3;--m-mostrador-2:#7a8ca1;--m-ranura:#18212c;
   --m-cub:#d3dce6;--m-cub-techo:#9fb0c3;--m-cub-meson:#8a9bb0;--m-vidrio:#eaf1f8;--m-cub-ico:#2e425a;
   --m-carpeta:#e8c77d;--m-carpeta-2:#d9b25e;--m-carpeta-tinta:#3e2f10;
   --m-acento:#1f5596;--m-acento-tinta:#fff;--m-superficie:#e1e8f0;
+  --m-dir:#cfd8e3;--m-dir-sombra:inset 0 1px 3px rgb(0 0 0/.12);--m-dir-tinta:#2b3848;--m-dir-on:#fff;--m-dir-on-tinta:#18202b;
+  --m-dlg-s:85%;--m-dlg-l:91%;--m-dlg-tinta:#18202b;
+  --m-chip:rgb(255 255 255/.6);--m-chip-hover:rgb(255 255 255/.9);--m-chip-tinta:#18202b;--m-chip-sub:#4f5a68;
+  --m-chip-borde:hsl(var(--h,210) 35% 40%/.6);--m-chip-on:#18202b;--m-chip-on-tinta:#fff;--m-chip-on-sub:#d5dde6;
   --m-sombra:0 1px 2px rgb(0 0 0/.14),0 8px 18px rgb(0 0 0/.12);
   --m-r:14px;
-  /* Luz de cada paso del bono: nombre, forma y color, nunca el color solo. */
-  --m-luz-1:#2f6bd0;--m-luz-2:#2f8f57;--m-luz-3:#d9a514;
-  /* Variables comunes de los conceptos (global.css). */
   --fx-fondo:var(--m-fondo);--fx-texto:var(--m-tinta);--fx-titulo:var(--m-tinta);
   --fx-enlace:var(--m-acento);--fx-foco:var(--m-acento);
   --fx-primario:var(--m-acento);--fx-sobre-primario:var(--m-acento-tinta);
@@ -25,12 +29,16 @@ html[data-tema=oscuro]{
   --m-tinta:#e8edf3;--m-tinta-2:#a9b4c2;--m-fondo:#0f141b;
   --m-papel:#ece6d8;--m-papel-linea:#c9bfa9;
   --m-mesa:#5a4430;--m-mesa-2:#4a3725;--m-mesa-borde:#2c2117;
+  --m-of-mesa:#2d343e;--m-of-mesa-2:#242a33;--m-of-borde:#11151a;
   --m-mostrador:#3a4758;--m-mostrador-2:#2f3a49;--m-ranura:#06090d;
   --m-cub:#2a3442;--m-cub-techo:#3f4d60;--m-cub-meson:#4a596d;--m-vidrio:#1a2533;--m-cub-ico:#c9d8ea;
   --m-carpeta:#a88a4a;--m-carpeta-2:#8f733a;--m-carpeta-tinta:#fff6df;
   --m-acento:#8dbaf2;--m-acento-tinta:#0d1a2b;--m-superficie:#19212c;
+  --m-dir:#0a0f15;--m-dir-sombra:none;--m-dir-tinta:#d6dee8;--m-dir-on:#19212c;--m-dir-on-tinta:#e8edf3;
+  --m-dlg-s:38%;--m-dlg-l:21%;--m-dlg-tinta:#eef2f6;
+  --m-chip:rgb(255 255 255/.08);--m-chip-hover:rgb(255 255 255/.16);--m-chip-tinta:#eef2f6;--m-chip-sub:#c3ccd7;
+  --m-chip-borde:hsl(var(--h,210) 50% 70%/.5);--m-chip-on:#eef2f6;--m-chip-on-tinta:#18202b;--m-chip-on-sub:#3b4656;
   --m-sombra:0 1px 2px rgb(0 0 0/.5),0 8px 18px rgb(0 0 0/.35);
-  --m-luz-1:#7fb0ff;--m-luz-2:#6fd39a;--m-luz-3:#f2c84b;
   --fx-esquema:dark;
 }
 @media (prefers-color-scheme:dark){
@@ -38,21 +46,27 @@ html[data-tema=oscuro]{
     --m-tinta:#e8edf3;--m-tinta-2:#a9b4c2;--m-fondo:#0f141b;
     --m-papel:#ece6d8;--m-papel-linea:#c9bfa9;
     --m-mesa:#5a4430;--m-mesa-2:#4a3725;--m-mesa-borde:#2c2117;
+    --m-of-mesa:#2d343e;--m-of-mesa-2:#242a33;--m-of-borde:#11151a;
     --m-mostrador:#3a4758;--m-mostrador-2:#2f3a49;--m-ranura:#06090d;
     --m-cub:#2a3442;--m-cub-techo:#3f4d60;--m-cub-meson:#4a596d;--m-vidrio:#1a2533;--m-cub-ico:#c9d8ea;
     --m-carpeta:#a88a4a;--m-carpeta-2:#8f733a;--m-carpeta-tinta:#fff6df;
     --m-acento:#8dbaf2;--m-acento-tinta:#0d1a2b;--m-superficie:#19212c;
+    --m-dir:#0a0f15;--m-dir-sombra:none;--m-dir-tinta:#d6dee8;--m-dir-on:#19212c;--m-dir-on-tinta:#e8edf3;
+    --m-dlg-s:38%;--m-dlg-l:21%;--m-dlg-tinta:#eef2f6;
+    --m-chip:rgb(255 255 255/.08);--m-chip-hover:rgb(255 255 255/.16);--m-chip-tinta:#eef2f6;--m-chip-sub:#c3ccd7;
+    --m-chip-borde:hsl(var(--h,210) 50% 70%/.5);--m-chip-on:#eef2f6;--m-chip-on-tinta:#18202b;--m-chip-on-sub:#3b4656;
     --m-sombra:0 1px 2px rgb(0 0 0/.5),0 8px 18px rgb(0 0 0/.35);
-    --m-luz-1:#7fb0ff;--m-luz-2:#6fd39a;--m-luz-3:#f2c84b;
     --fx-esquema:dark;
   }
 }
 
 .mz{max-width:34rem;margin:0 auto;padding:0 .75rem 2.5rem;line-height:1.45}
+@media (width>=48rem){.mz{max-width:44rem}}
 .mz button{font:inherit;color:inherit}
 .mz :focus-visible{outline:3px solid var(--m-acento);outline-offset:2px}
+.mz-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* Cabecera: marca, credencial y modo oscuro. */
+/* ---------- cabecera ---------- */
 .mz-top{display:flex;align-items:center;gap:.6rem;padding:.8rem 0 .4rem}
 .mz .mz-marca{display:flex;align-items:center;gap:.6rem;line-height:1.15;margin-right:auto;color:inherit;text-decoration:none;min-height:44px}
 .mz-marca b{font-weight:700}
@@ -67,29 +81,140 @@ html[data-tema=oscuro] .mz-luna{display:none}
 .mz-tema{display:none}
 .js .mz-tema{display:grid}
 
-/* Placa del lugar. */
-.mz-placa{display:inline-block;margin:.4rem 0 .6rem;padding:.45rem .65rem;border-radius:8px;background:var(--m-superficie);border:1px solid color-mix(in srgb,var(--m-tinta) 14%,transparent)}
-.mz-placa h1{margin:0;font-size:1.1rem;line-height:1.2}
-.mz-placa small{display:block;margin-top:.15rem;font-size:.8rem;font-weight:400;color:var(--m-tinta-2)}
+/* ---------- lugar: placa y puerta ---------- */
+.mz-lugar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.7rem}
+.mz-placa{padding:.25rem .6rem;border-radius:6px;background:var(--m-superficie);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--m-tinta) 12%,transparent)}
+.mz .mz-placa h1{margin:0;font-size:1.05rem;line-height:1.25}
+.mz-placa small{display:block;font-size:.75rem;font-weight:400;color:var(--m-tinta-2)}
+.mz .mz-puerta{flex:none;display:flex;align-items:center;gap:.55rem;min-height:56px;padding:.3rem .75rem .3rem .4rem;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--m-tinta) 22%,transparent);background:var(--m-superficie);color:var(--m-tinta);text-decoration:none;line-height:1.15;font-weight:600;font-size:.88rem;perspective:200px}
+.mz-puerta small{display:block;font-weight:400;font-size:.72rem;color:var(--m-tinta-2)}
+.mz-marco{display:block;flex:none;padding:2px 2px 0;border-radius:4px 4px 0 0;background:#2a2f37}
+.mz-hoja-p{display:block;position:relative;width:1.75rem;height:2.6rem;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#8a6a45,#a7835a);box-shadow:inset 0 0 0 2px rgb(0 0 0/.18);transform-origin:left center;transition:transform .35s}
+.mz-hoja-p::before{content:"";position:absolute;inset:.25rem .25rem 1.3rem;border-radius:2px;background:rgb(255 255 255/.18)}
+.mz-hoja-p::after{content:"";position:absolute;right:.22rem;top:55%;width:.3rem;height:.3rem;border-radius:50%;background:#f1d27a}
+.mz-hoja-p.llave::after{width:.3rem;height:.5rem;border-radius:2px 2px 50% 50%;background:#1d1d1d;box-shadow:0 0 0 2px #f1d27a}
+.mz-puerta:hover .mz-hoja-p,.mz-puerta:focus-visible .mz-hoja-p{transform:rotateY(-35deg)}
 
-/* Mesa de madera con el mostrador y la ranura arriba. */
-.mz-mesa{border-radius:16px;overflow:hidden;background:linear-gradient(180deg,var(--m-mesa),var(--m-mesa-2));box-shadow:var(--m-sombra);border-bottom:6px solid var(--m-mesa-borde)}
-.mz-mostrador{position:relative;height:2.6rem;background:linear-gradient(180deg,var(--m-mostrador),var(--m-mostrador-2));border-bottom:6px solid var(--m-mesa-borde)}
-.mz-ranura{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(17rem,70%);height:1.9rem;border-radius:8px 8px 0 0;background:var(--m-ranura)}
-.mz-sobre{padding:1rem .75rem 1.1rem}
-.mz-hoja{background:var(--m-papel);color:var(--m-papel-tinta);border-radius:3px;padding:.9rem 1rem;box-shadow:var(--m-sombra);transform:rotate(-.4deg)}
-.mz .mz-hoja h2{margin:0 0 .5rem;padding-bottom:.35rem;border-bottom:2px solid var(--m-papel-tinta);font-size:1rem;text-transform:uppercase;letter-spacing:.04em;color:var(--m-papel-tinta)}
-.mz-hoja p{margin:.4rem 0 0}
-.mz-hoja .mz-nota{font-size:.8rem;color:var(--m-papel-suave)}
-/* El papel es claro también en modo oscuro: sus enlaces van en azul oscuro. */
-.mz .mz-hoja a{color:#1f5596}
+/* ---------- directorio y ventanillas ---------- */
+.mz-dir{display:none;grid-template-columns:repeat(auto-fit,minmax(6.6rem,1fr));gap:.3rem;margin-top:.5rem;padding:.35rem;border-radius:14px;background:var(--m-dir);box-shadow:var(--m-dir-sombra)}
+.js .mz-dir{display:grid}
+.mz-tab{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--m-dir-tinta);text-align:left;padding:.4rem .6rem;cursor:pointer;font-size:.86rem;font-weight:600;line-height:1.15;display:flex;justify-content:space-between;align-items:center;gap:.3rem}
+.mz-tab span{font-size:.72rem;opacity:.75;font-weight:500}
+.mz-tab[aria-selected=true]{background:var(--m-dir-on);color:var(--m-dir-on-tinta);box-shadow:0 1px 3px rgb(0 0 0/.15)}
+.mz-panel{margin-top:.35rem;border-radius:16px;background:var(--m-superficie);padding:.2rem .4rem}
+.mz .mz-panel h2{margin:.5rem .4rem 0;font-size:.95rem}
+.js .mz-panel h2{display:none}
+.js .mz-panel:not(.activo){display:none}
+.mz-cub-wrap{position:relative}
+.mz-cubiculos{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:.9rem .3rem .8rem;margin:0;list-style:none}
+.mz-cubiculos::-webkit-scrollbar{display:none}
+.mz-cubiculos li{flex:none;scroll-snap-align:center}
+.mz-con-flechas .mz-cubiculos{padding-inline:1.25rem;scroll-padding:0 1.25rem}
+.mz .mz-cubiculo{display:block;width:6.6rem;color:var(--m-tinta);text-decoration:none;text-align:center}
+.mz-cub{display:block;height:4.4rem;padding:.4rem .45rem 0;border-radius:7px 7px 3px 3px;background:var(--m-cub);box-shadow:var(--m-sombra);transition:transform .25s}
+.mz-cub-techo{display:block;height:.45rem;border-radius:3px;background:var(--m-cub-techo)}
+.mz-cub-vent{display:grid;place-items:center;height:2.45rem;margin-top:.3rem;border-radius:6px 6px 0 0;background:var(--m-vidrio);color:var(--m-cub-ico);transition:background .3s}
+.mz-cub-meson{display:block;height:.55rem;margin:0 -.45rem;border-radius:0 0 3px 3px;background:var(--m-cub-meson)}
+.mz-cubiculo b{display:block;font-size:.85rem;font-weight:600;margin-top:.45rem;line-height:1.2}
+.mz-cubiculo:hover .mz-cub{transform:translateY(-2px)}
+.mz-cubiculo[aria-current=page] .mz-cub{transform:translateY(-4px);outline:3px solid var(--m-acento);outline-offset:3px}
+.mz-cubiculo[aria-current=page] .mz-cub-vent{background:hsl(46 95% 78%);color:#3d2c05}
+.mz-fol{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:4.4rem;padding:.5rem .55rem;border-radius:4px 10px 4px 4px;background:var(--m-papel);color:var(--m-papel-tinta);box-shadow:var(--m-sombra);text-align:left;overflow:hidden;transform:perspective(300px) rotateY(-8deg);transition:transform .25s}
+.mz-fol::before{content:"";position:absolute;inset:0 0 auto 0;height:1.3rem;background:hsl(var(--fh) 70% 45%)}
+.mz-fol::after{content:"";position:absolute;top:0;bottom:0;left:33%;width:1px;background:rgb(0 0 0/.1);box-shadow:2.2rem 0 0 rgb(0 0 0/.1)}
+.mz-fol strong{position:relative;font-size:.85rem;line-height:1.1}
+.mz-cubiculo[aria-current=page] .mz-fol{transform:translateY(-4px);outline:3px solid var(--m-acento);outline-offset:3px}
+.mz-flecha{position:absolute;top:1.6rem;z-index:3;display:grid;place-items:center;width:30px;height:62px;border:0;background:var(--m-superficie);color:var(--m-tinta);cursor:pointer;transition:opacity .2s}
+.mz-flecha.izq{left:-12px;border-radius:12px 0 0 12px;box-shadow:-3px 0 6px rgb(0 0 0/.12)}
+.mz-flecha.der{right:-12px;border-radius:0 12px 12px 0;box-shadow:3px 0 6px rgb(0 0 0/.12)}
+.mz-flecha[disabled]{opacity:.35;cursor:default}
 
-/* Salas de oficina: mesa con color de oficina. */
-.mz-oficina{--m-mesa:#e2e7ee;--m-mesa-2:#cfd6df;--m-mesa-borde:#6f7b8b}
-html[data-tema=oscuro] .mz-oficina{--m-mesa:#36404d;--m-mesa-2:#2d3641;--m-mesa-borde:#1b2129}
-@media (prefers-color-scheme:dark){html:not([data-tema]) .mz-oficina{--m-mesa:#36404d;--m-mesa-2:#2d3641;--m-mesa-borde:#1b2129}}
+/* ---------- mesa ---------- */
+.mz-mesa{--h:40;--luz:.18;display:flex;flex-direction:column;position:relative;isolation:isolate;margin-top:.4rem;border-radius:var(--m-r);background:linear-gradient(170deg,var(--m-mesa),var(--m-mesa-2));padding:0 .75rem 1rem;box-shadow:var(--m-sombra);overflow:hidden}
+.mz-mesa::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 55% at 50% 0,hsl(var(--h) 95% 70%),transparent 75%);opacity:var(--luz);transition:opacity .6s}
+.mz-mesa.con-tramite{--luz:.3}
+.mz-mostrador{margin:0 -.75rem;height:2.9rem;background:linear-gradient(var(--m-mostrador),var(--m-mostrador-2));display:flex;justify-content:center;align-items:flex-end;border-bottom:6px solid var(--m-mesa-borde)}
+.mz-ranura{width:62%;max-width:17rem;height:2rem;border-radius:9px 9px 0 0;background:var(--m-ranura);box-shadow:inset 0 5px 10px rgb(0 0 0/.6),0 0 22px hsl(var(--h) 95% 65%/calc(var(--luz)*1.2));color:rgb(255 255 255/.9);font-size:.78rem;font-weight:600;display:grid;place-items:center;letter-spacing:.03em;text-align:center;padding:0 .4rem;line-height:1.1}
+.mz-dialogo{--fd:hsl(var(--h) var(--m-dlg-s) var(--m-dlg-l));position:relative;width:100%;margin:.75rem auto 0;max-width:27rem;background:var(--fd);color:var(--m-dlg-tinta);border-radius:16px;padding:.75rem .9rem;box-shadow:0 0 0 1px hsl(var(--h) 45% 60%/.45),0 0 26px hsl(var(--h) 90% 65%/.35),var(--m-sombra);transition:background .5s,box-shadow .5s}
+.mz-dialogo::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;background:var(--fd);transform:translateX(-50%) rotate(45deg)}
+.mz-dialogo>p{position:relative;margin:0;font-size:1rem}
+.mz-dialogo>p:focus{outline:none}
+.mz-resp{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
+.mz-resp:empty{display:none}
+.mz .mz-chip{display:inline-block;min-height:44px;padding:.45rem .85rem;border-radius:12px;border:1.5px solid var(--m-chip-borde);background:var(--m-chip);color:var(--m-chip-tinta);cursor:pointer;text-align:left;line-height:1.2;text-decoration:none}
+.mz-chip small{display:block;color:var(--m-chip-sub);font-size:.78rem}
+.mz-chip:hover{background:var(--m-chip-hover)}
+.mz-chip[aria-pressed=true]{background:var(--m-chip-on);color:var(--m-chip-on-tinta);border-color:var(--m-chip-on)}
+.mz-chip[aria-pressed=true] small{color:var(--m-chip-on-sub)}
+.mz-cont{margin-top:.9rem}
 
-.mz-aviso{margin-top:1rem;font-size:.85rem;color:var(--m-tinta-2)}
-.mz-aviso p{margin:.4rem 0 0}
+/* ---------- papeles ---------- */
+.mz-movible{position:relative}
+.mz-papel{position:relative;overflow:hidden;background:var(--m-papel);color:var(--m-papel-tinta);border-radius:4px;box-shadow:var(--m-sombra);padding:1rem .95rem;transform:rotate(-.4deg)}
+.mz-papel-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;border-bottom:2px solid var(--m-papel-tinta);padding-bottom:.4rem;margin-bottom:.3rem}
+.mz .mz-papel h2{margin:0;font-size:.95rem;letter-spacing:.03em;text-transform:uppercase;line-height:1.2;color:var(--m-papel-tinta)}
+.mz-papel p{margin:.4rem 0 0}
+.mz .mz-papel a{color:#1f5596}
+.mz-sello{flex:none;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:2px solid currentColor;border-radius:4px;padding:.05rem .35rem;transform:rotate(3deg)}
+.mz-sello.borrador{color:#7a4e0e}
+.mz-papel dl{margin:0}
+.mz-fila{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.42rem 0;border-bottom:1px dashed var(--m-papel-linea)}
+.mz-fila dt{color:var(--m-papel-suave);font-size:.82rem}
+.mz-fila dd{margin:0;font-weight:600;text-align:right}
+.mz-mini{font-size:.75rem;color:var(--m-papel-suave);margin:.5rem 0 0}
+.mz-papel:has(.mz-pestana){display:flex;flex-direction:column}
+.mz-pestana{display:flex;align-items:center;justify-content:center;gap:.4rem;width:auto;min-height:44px;margin:.8rem -.95rem -1rem;padding:.4rem;border:0;border-radius:0 0 4px 4px;background:#efe2bf;color:#4d3d1c;font-size:.8rem;font-weight:600;touch-action:none;cursor:grab}
+.mz-oficina .mz-pestana{order:-1;margin:-1rem -.95rem .7rem;border-radius:4px 4px 0 0}
+.mz-llegando{animation:mz-llega .55s cubic-bezier(.2,.8,.2,1) backwards}
+.mz-oficina .mz-llegando{animation-name:mz-llega-abajo}
+@keyframes mz-llega{from{transform:translateY(-14rem) scale(.55);opacity:0}}
+@keyframes mz-llega-abajo{from{transform:translateY(14rem) scale(.55);opacity:0}}
+.mz-baja{transform:translateY(16rem) scale(.6) rotate(4deg)!important;opacity:0;transition:transform .5s ease-in,opacity .5s ease-in}
+.mz-oficina .mz-baja{transform:translateY(-16rem) scale(.6) rotate(-4deg)!important}
+
+/* ---------- carpeta ---------- */
+.mz-carpeta{position:relative;display:flex;align-items:center;gap:.7rem;width:100%;min-height:3.6rem;margin-top:1.4rem;padding:.7rem .9rem;border:0;border-radius:4px 10px 10px 10px;background:linear-gradient(var(--m-carpeta),var(--m-carpeta-2));color:var(--m-carpeta-tinta);box-shadow:var(--m-sombra);cursor:pointer;text-align:left;font-size:.85rem;transition:transform .2s,box-shadow .2s}
+.mz-carpeta::before{content:"";position:absolute;left:0;top:-.7rem;width:7rem;height:.8rem;border-radius:6px 6px 0 0;background:var(--m-carpeta)}
+.mz-carpeta svg{flex:none}
+.mz-carpeta b{display:block;font-size:.95rem}
+.mz-carpeta.lista{transform:translateY(-4px) scale(1.02);box-shadow:0 0 0 4px hsl(46 95% 60%/.8),var(--m-sombra)}
+.mz-cuenta{position:absolute;left:5.4rem;top:-1rem;min-width:1.6rem;height:1.6rem;padding:0 .4rem;border-radius:999px;background:var(--m-carpeta-tinta);color:var(--m-carpeta);font-size:.75rem;font-weight:700;display:grid;place-items:center}
+
+/* Salas de oficina: mesa gris, ventanilla abajo y carpeta arriba. */
+.mz-oficina{--h:205;--m-mesa:var(--m-of-mesa);--m-mesa-2:var(--m-of-mesa-2);--m-mesa-borde:var(--m-of-borde);padding:.2rem .75rem 0}
+.mz-oficina::before{background:radial-gradient(90% 55% at 50% 100%,hsl(var(--h) 95% 70%),transparent 75%)}
+.mz-oficina .mz-mostrador{order:5;margin-top:1rem;border-bottom:0;border-top:6px solid var(--m-mesa-borde);align-items:flex-start}
+.mz-oficina .mz-ranura{border-radius:0 0 9px 9px;box-shadow:inset 0 -5px 10px rgb(0 0 0/.6),0 0 22px hsl(var(--h) 95% 65%/calc(var(--luz)*1.2))}
+.mz-oficina .mz-dialogo{order:4}
+.mz-oficina .mz-dialogo::before{top:auto;bottom:-7px}
+.mz-oficina .mz-cont{order:2}
+.mz-oficina .mz-carpeta{order:1;margin-top:1.1rem}
+
+/* ---------- aviso y avisito flotante ---------- */
+.mz-aviso{margin-top:1.4rem;font-size:.8rem;color:var(--m-tinta-2)}
+.mz-aviso p{margin:.3rem 0}
+.mz-toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:#18202b;color:#fff;padding:.6rem 1rem;border-radius:10px;font-size:.9rem;box-shadow:var(--m-sombra);max-width:90vw;opacity:0;pointer-events:none;transition:opacity .3s;z-index:30}
+.mz-toast.si{opacity:1}
+
+/* ---------- profundidad entre hall y salas (View Transitions) ---------- */
+@view-transition{navigation:auto}
+.mz-escena{view-transition-name:mz-escena}
+html:active-view-transition-type(entra)::view-transition-old(mz-escena),
+html:active-view-transition-type(sale)::view-transition-old(mz-escena){animation:mz-se-va .3s ease-in both}
+html:active-view-transition-type(entra)::view-transition-new(mz-escena){animation:mz-entrar .55s cubic-bezier(.2,.8,.2,1) both}
+html:active-view-transition-type(sale)::view-transition-new(mz-escena){animation:mz-salir .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes mz-entrar{from{transform:scale(.9) translateY(14px);opacity:.25;filter:blur(1.5px)}}
+@keyframes mz-salir{from{transform:scale(1.07) translateY(-8px);opacity:.25;filter:blur(1.5px)}}
+@keyframes mz-se-va{to{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  .mz *,.mz *::before,.mz *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 
 /* Escritorio (desde 64rem, mesa a la derecha): fase 6. */
+
+/* Sin JavaScript no hay carpeta ni pestañas: no harían nada. */
+.mz-carpeta,.mz-pestana{display:none}
+.js .mz-carpeta,.js .mz-pestana{display:flex}
+.mz [hidden],.mz-cuenta[hidden]{display:none!important}

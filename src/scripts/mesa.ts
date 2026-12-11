@@ -1,0 +1,237 @@
+// Concepto Fonasa, formato mesa: lo que se mueve en cada página.
+// - Directorio: pestañas con teclado (flechas, Inicio, Fin) y flechas a los
+//   lados cuando las ventanillas no caben.
+// - Carpeta: el papel con pestaña se lleva tocando o arrastrando; se arma un
+//   PDF en el teléfono. La cuenta vive solo en esta pestaña del navegador.
+// - Puertas: al entrar a una sala la escena se acerca; al salir, se aleja.
+// Todo es opcional: sin JavaScript la página se lee entera.
+
+const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
+const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/* ---------- directorio ---------- */
+
+const tabs = $$<HTMLButtonElement>('.mz-tab');
+
+function elegir(tab: HTMLButtonElement, enfocar = false) {
+  for (const t of tabs) {
+    const si = t === tab;
+    t.setAttribute('aria-selected', String(si));
+    t.tabIndex = si ? 0 : -1;
+    const panel = document.getElementById(t.getAttribute('aria-controls')!);
+    panel?.classList.toggle('activo', si);
+  }
+  if (enfocar) tab.focus();
+  const panel = document.getElementById(tab.getAttribute('aria-controls')!);
+  const ul = panel && $<HTMLUListElement>('.mz-cubiculos', panel);
+  if (ul) {
+    ul.scrollLeft = 0;
+    requestAnimationFrame(() => flechas(ul));
+  }
+}
+
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => elegir(tab));
+  tab.addEventListener('keydown', (e) => {
+    const n = tabs.length;
+    const j =
+      e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+    if (j < 0) return;
+    e.preventDefault();
+    elegir(tabs[j], true);
+  });
+});
+
+/** Muestra las flechas solo si las ventanillas no caben, y apaga la del borde. */
+function flechas(ul: HTMLElement) {
+  const wrap = ul.parentElement!;
+  const izq = $<HTMLButtonElement>('.mz-flecha.izq', wrap)!;
+  const der = $<HTMLButtonElement>('.mz-flecha.der', wrap)!;
+  const sobra = ul.scrollWidth - ul.clientWidth > 4;
+  wrap.classList.toggle('mz-con-flechas', sobra);
+  izq.hidden = der.hidden = !sobra;
+  izq.disabled = ul.scrollLeft <= 2;
+  der.disabled = ul.scrollLeft >= ul.scrollWidth - ul.clientWidth - 2;
+}
+
+for (const ul of $$('.mz-cubiculos')) {
+  const wrap = ul.parentElement!;
+  ul.addEventListener('scroll', () => flechas(ul), { passive: true });
+  for (const lado of ['izq', 'der'] as const) {
+    $(`.mz-flecha.${lado}`, wrap)?.addEventListener('click', () =>
+      ul.scrollBy({ left: (lado === 'izq' ? -1 : 1) * Math.max(120, ul.clientWidth * 0.8), behavior: RM.matches ? 'auto' : 'smooth' }),
+    );
+  }
+  // La ventanilla abierta queda al centro de su fila (sin mover la página).
+  const actual = $('[aria-current="page"]', ul);
+  if (actual) {
+    const li = actual.parentElement!;
+    ul.scrollLeft = li.offsetLeft - (ul.clientWidth - li.offsetWidth) / 2;
+  }
+  flechas(ul);
+}
+addEventListener('resize', () => $$('.mz-cubiculos').forEach(flechas));
+
+/* ---------- carpeta ---------- */
+
+const carpeta = $<HTMLButtonElement>('#carpeta');
+const cuenta = $('#carpeta-cuenta');
+const toast = $('#toast');
+const enOficina = !!$('.mz-mesa.mz-oficina');
+let ocupado = false;
+
+function leerCuenta() {
+  try {
+    return Number(sessionStorage.getItem('mz-carpeta')) || 0;
+  } catch {
+    return 0;
+  }
+}
+function pintarCuenta(n: number) {
+  if (!cuenta) return;
+  cuenta.hidden = n === 0;
+  cuenta.textContent = String(n);
+  // El nombre del botón es su texto visible; la cuenta se agrega al final.
+  const sr = $('#carpeta-sr');
+  if (sr) sr.textContent = n ? `. Lleva ${n === 1 ? 'un papel' : `${n} papeles`}` : '';
+}
+
+let tToast: ReturnType<typeof setTimeout> | undefined;
+function avisar(texto: string) {
+  if (!toast) return;
+  toast.textContent = texto;
+  toast.classList.add('si');
+  clearTimeout(tToast);
+  tToast = setTimeout(() => toast.classList.remove('si'), 3500);
+}
+
+const papel = () => $<HTMLElement>('#cont [data-pdf]');
+
+async function llevar() {
+  const p = papel();
+  if (!p || ocupado || !carpeta) return;
+  ocupado = true;
+  const nombre = p.dataset.pdf!;
+  carpeta.classList.add('lista');
+  if (!RM.matches) {
+    p.classList.add('mz-baja');
+    await espera(450);
+  }
+  try {
+    const { pdfDesde } = await import('./pdf');
+    pdfDesde(p, nombre);
+    const n = leerCuenta() + 1;
+    try {
+      sessionStorage.setItem('mz-carpeta', String(n));
+    } catch {}
+    pintarCuenta(n);
+    avisar(`Guardado en su carpeta: ${nombre}.pdf`);
+  } catch {
+    avisar('No se pudo armar el PDF. Pruebe de nuevo.');
+  }
+  carpeta.classList.remove('lista');
+  p.classList.remove('mz-baja');
+  p.style.transform = p.style.zIndex = '';
+  ocupado = false;
+}
+
+pintarCuenta(leerCuenta());
+carpeta?.addEventListener('click', () => {
+  if (papel()) return void llevar();
+  const n = leerCuenta();
+  avisar(n ? `Su carpeta tiene ${n === 1 ? 'un papel' : `${n} papeles`} de esta visita.` : 'Su carpeta está vacía. Aquí se guardan los papeles que se lleva.');
+});
+
+/* Arrastre de la pestaña: hacia la carpeta (abajo; arriba en las oficinas). */
+function arrastrar(
+  el: HTMLElement,
+  mover: (dx: number, dy: number, ev: PointerEvent) => void,
+  soltar: (dx: number, dy: number, movio: boolean, ev: PointerEvent) => void,
+) {
+  el.addEventListener('pointerdown', (e) => {
+    if (e.button > 0 || ocupado) return;
+    const x0 = e.clientX;
+    const y0 = e.clientY;
+    let dx = 0;
+    let dy = 0;
+    let movio = false;
+    try {
+      el.setPointerCapture(e.pointerId);
+    } catch {}
+    const mv = (ev: PointerEvent) => {
+      dx = ev.clientX - x0;
+      dy = ev.clientY - y0;
+      if (Math.abs(dx) + Math.abs(dy) > 8) movio = true;
+      if (movio) mover(dx, dy, ev);
+    };
+    const up = (ev: PointerEvent) => {
+      el.removeEventListener('pointermove', mv);
+      el.removeEventListener('pointerup', up);
+      el.removeEventListener('pointercancel', up);
+      // Un arrastre no cuenta como toque.
+      if (movio) el.addEventListener('click', (x) => (x.stopPropagation(), x.preventDefault()), { capture: true, once: true });
+      soltar(dx, dy, movio, ev);
+    };
+    el.addEventListener('pointermove', mv);
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+  });
+}
+
+const sobre = (ev: PointerEvent, el: Element) => {
+  const r = el.getBoundingClientRect();
+  return ev.clientX > r.left - 20 && ev.clientX < r.right + 20 && ev.clientY > r.top - 30 && ev.clientY < r.bottom + 20;
+};
+
+for (const pe of $$<HTMLButtonElement>('#cont .mz-pestana')) {
+  const mov = pe.closest<HTMLElement>('[data-pdf]');
+  if (!mov || !carpeta) continue;
+  const hacia = enOficina ? -1 : 1; // la carpeta queda abajo, o arriba en las oficinas
+  pe.addEventListener('click', () => void llevar());
+  arrastrar(
+    pe,
+    (dx, dy, ev) => {
+      const yy = hacia > 0 ? Math.max(0, dy) : Math.min(0, dy);
+      mov.style.transform = `translate(${dx * 0.3}px,${yy}px) rotate(${dx * 0.02}deg)`;
+      mov.style.zIndex = '10';
+      carpeta.classList.toggle('lista', dy * hacia > 60 || sobre(ev, carpeta));
+    },
+    (_dx, dy, movio, ev) => {
+      if (!movio) return;
+      carpeta.classList.remove('lista');
+      if (dy * hacia > 90 || sobre(ev, carpeta)) return void llevar();
+      mov.style.transform = mov.style.zIndex = '';
+    },
+  );
+}
+
+/* ---------- llegar a una ventanilla ---------- */
+
+// Si llegó tocando una ventanilla de esta misma oficina, el foco va a lo que le
+// dicen (sin saltar la página, salvo que no se vea).
+try {
+  const de = document.referrer ? new URL(document.referrer) : null;
+  const dialogo = $('#dialogo');
+  if (de && de.origin === location.origin && de.pathname.startsWith('/fonasa') && $('.mz-mesa.con-tramite') && dialogo) {
+    dialogo.focus({ preventScroll: true });
+    const r = dialogo.getBoundingClientRect();
+    if (r.bottom > innerHeight) $('#mesa')?.scrollIntoView({ block: 'start' });
+  }
+} catch {}
+
+/* ---------- puertas: entrar se acerca, salir se aleja ---------- */
+
+// Chrome y Edge: la transición entre páginas sabe de qué sala viene.
+const sala = (p: string) => (p.startsWith('/fonasa/sala/') ? p.split('/')[3] : p.startsWith('/fonasa') ? 'hall' : '');
+addEventListener('pagereveal', (e: Event) => {
+  const vt = (e as Event & { viewTransition?: { types?: Set<string> } }).viewTransition;
+  const nav = (window as unknown as { navigation?: { activation?: { from?: { url?: string } } } }).navigation;
+  const desde = nav?.activation?.from?.url;
+  if (!vt?.types || !desde) return;
+  const a = sala(new URL(desde).pathname);
+  const b = sala(location.pathname);
+  if (!a || a === b) return;
+  vt.types.add(b === 'hall' ? 'sale' : 'entra');
+});

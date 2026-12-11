@@ -1,0 +1,78 @@
+---
+// Directorio de la sala: pestañas por categoría y una fila de ventanillas.
+// Con JS es un tablist con flechas del teclado. Sin JS se ven todas las
+// categorías, una debajo de otra, con su título.
+import Icono from './Icono.astro';
+import { SALAS, type SalaId } from '../../data/mesa/salas';
+import { tramitesDe, urlTramite } from '../../data/mesa/rutas';
+import type { Tramite } from '../../data/mesa/tramites';
+
+interface Props {
+  sala: SalaId;
+  actual?: Tramite;
+}
+
+const { sala, actual } = Astro.props;
+const cats = SALAS[sala].categorias;
+const elegida = actual?.cat ?? cats[0].id;
+---
+<div class="mz-dir" role="tablist" aria-label="Directorio de la sala">
+  {
+    cats.map((c) => (
+      <button
+        type="button"
+        class="mz-tab"
+        role="tab"
+        id={`tab-${c.id}`}
+        aria-controls={`panel-${c.id}`}
+        aria-selected={String(c.id === elegida)}
+        tabindex={c.id === elegida ? 0 : -1}
+      >
+        {c.nombre}
+        <span aria-hidden="true">{tramitesDe(c.id).length}</span>
+      </button>
+    ))
+  }
+</div>
+{
+  cats.map((c) => (
+    <div class:list={['mz-panel', { activo: c.id === elegida }]} id={`panel-${c.id}`} role="tabpanel" aria-labelledby={`tab-${c.id}`}>
+      <h2>{c.nombre}</h2>
+      <div class="mz-cub-wrap">
+        <button type="button" class="mz-flecha izq" aria-label="Ver ventanillas anteriores" hidden>
+          <Icono d="M15 5l-7 7 7 7" size={18} />
+        </button>
+        <ul class="mz-cubiculos" aria-label={`Ventanillas de ${c.nombre.toLowerCase()}`}>
+          {tramitesDe(c.id).map((t) => (
+            <li>
+              <a
+                class="mz-cubiculo"
+                href={urlTramite(t)}
+                aria-current={t.id === actual?.id ? 'page' : undefined}
+                aria-label={t.folleto ? `Folleto ${t.nombre}, ${t.folleto.bajada}` : undefined}
+              >
+                {t.folleto ? (
+                  <span class="mz-fol" style={`--fh:${t.folleto.tono}`} aria-hidden="true">
+                    <strong>{t.nombre}</strong>
+                  </span>
+                ) : (
+                  <span class="mz-cub" aria-hidden="true">
+                    <span class="mz-cub-techo" />
+                    <span class="mz-cub-vent">
+                      <Icono d={t.icono!} />
+                    </span>
+                    <span class="mz-cub-meson" />
+                  </span>
+                )}
+                <b>{t.folleto ? t.folleto.bajada : t.nombre}</b>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <button type="button" class="mz-flecha der" aria-label="Ver más ventanillas" hidden>
+          <Icono d="M9 5l7 7-7 7" size={18} />
+        </button>
+      </div>
+    </div>
+  ))
+}

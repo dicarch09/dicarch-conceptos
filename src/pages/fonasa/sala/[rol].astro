@@ -10,10 +10,14 @@ export function getStaticPaths() {
 const rol = Astro.params.rol as RolId;
 const s = SALAS[rol];
 ---
-<Mesa sala={rol} description={`Concepto no oficial de Dicarch: ${s.nombre.toLowerCase()} de Fonasa, en formato mesa.`}>
-  <article class="mz-hoja">
-    <h2>Su mesa</h2>
-    <p>Esta sala se está armando. Aquí van a estar {s.categorias.map((c) => c.nombre).join(', ')}.</p>
-    <p class="mz-nota"><a href="/fonasa">Volver al hall</a></p>
+<Mesa
+  sala={rol}
+  description={`Concepto no oficial de Dicarch: ${s.nombre.toLowerCase()} de Fonasa, en formato mesa.`}
+  dice={`Está en la ${s.nombre.toLowerCase()}. Elija una ventanilla.`}
+>
+  <article class="mz-papel" aria-labelledby="papel-titulo">
+    <div class="mz-papel-cab"><h2 id="papel-titulo">Su mesa</h2></div>
+    <p>Arriba está el directorio de la sala: {s.categorias.map((c) => c.nombre.toLowerCase()).join(', ')}.</p>
+    <p>Elija una ventanilla y el papel le llega aquí, ya lleno con sus datos.</p>
   </article>
 </Mesa>

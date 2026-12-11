@@ -42,3 +42,22 @@ export const VISTAS = {
   cel: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true },
   pc: { viewport: { width: 1366, height: 800 }, deviceScaleFactor: 1 },
 };
+
+/** Lugares del concepto: hall, puerta y salas (no las ventanillas). */
+export const esLugar = (r) => r === '/fonasa' || r === '/fonasa/entrar' || /^\/fonasa\/sala\/[^/]+$/.test(r);
+
+/**
+ * Muestra para las pruebas pesadas: los lugares y la primera ventanilla de
+ * cada categoría. Las ventanillas de una fase comparten plantilla, así que
+ * el resto se revisa en una sola vista.
+ */
+export function muestra(lista) {
+  const vistas = new Set();
+  return lista.filter((r) => {
+    if (esLugar(r)) return true;
+    const cat = r.slice(0, r.lastIndexOf('/'));
+    if (vistas.has(cat)) return false;
+    vistas.add(cat);
+    return true;
+  });
+}
