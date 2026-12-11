@@ -342,3 +342,26 @@ html[data-tema=oscuro] .mz-pasos{--m-pasos-tinta:#efe5d3}
 /* Los botones de papel llevan la tinta del papel (".mz button" hereda la de la mesa). */
 .mz .mz-hoja,.mz .mz-pestana{color:var(--m-papel-tinta)}
 .mz .mz-pestana{color:#4d3d1c}
+
+/* ================= Fase 3: moldes ================= */
+
+.mz-papel+.mz-papel,.mz-papel+.mz-movible,.mz-talonario+*{margin-top:.9rem}
+.mz-timbres{display:flex;justify-content:space-between;gap:.4rem;margin:.8rem 0 .2rem;padding:0;list-style:none}
+.mz-timbre{flex:1;max-width:5.4rem;aspect-ratio:1;display:grid;place-content:center;text-align:center;border-radius:50%;border:2px dashed var(--m-papel-linea);color:var(--m-papel-suave);font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1.1;padding:.3rem}
+.mz-timbre small{display:block;font-size:.6rem;font-weight:600;letter-spacing:0;text-transform:none;margin-top:.15rem}
+.mz-timbre.hecho{border:2.5px solid #2d6b3c;color:#2d6b3c;transform:rotate(-6deg)}
+.mz-timbre.hoy{border:3px double #1d4f8c;color:#1d4f8c;background:rgb(29 79 140/.06);transform:rotate(5deg);animation:mz-estampar .45s .35s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes mz-estampar{from{transform:scale(1.9) rotate(-14deg);opacity:0}}
+.mz-talonario{position:relative;background:var(--m-papel);color:var(--m-papel-tinta);border-radius:6px;padding:.8rem;box-shadow:var(--m-sombra)}
+.mz .mz-talonario h2{margin:0 0 .5rem;font-size:.95rem;text-transform:uppercase;letter-spacing:.03em;color:var(--m-papel-tinta)}
+.mz-cupones{display:grid;grid-template-columns:repeat(6,1fr);gap:.3rem;margin:0;padding:0;list-style:none}
+.mz-cup{aspect-ratio:3/4;display:grid;place-items:center;border:1.5px solid #c9bfa9;border-radius:4px;background:#fff6dc;color:#4d3d1c;font-size:.66rem;font-weight:700;text-align:center;line-height:1.1}
+.mz-cup.pagada{border-style:dashed;background:transparent;color:#665b45;font-weight:600}
+.mz-cup.hoy{background:#ffe39a;border-color:#b98a12;box-shadow:0 0 0 3px hsl(46 95% 60%/.55)}
+.mz-cup.cortando{animation:mz-cortar .75s ease-in forwards}
+@keyframes mz-cortar{40%{transform:translateY(-6px) rotate(-4deg)}to{transform:translate(40px,120px) rotate(24deg);opacity:0}}
+.mz-papel.mz-cupon{border-left:3px dotted #b9ad93;background:#fff6dc;color:#1d232c}
+.mz-triptico{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.9rem;margin-top:.5rem}
+.mz-triptico section{border-top:3px solid hsl(var(--fh,205) 70% 45%);padding-top:.45rem}
+.mz .mz-triptico h3{margin:0 0 .25rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--m-papel-suave)}
+.mz-triptico p{margin:0;font-size:.95rem}
