@@ -137,13 +137,18 @@ html[data-tema=oscuro] .colgado::before,html[data-tema=oscuro] .colgado::after{b
 .colgado::before{left:16%}.colgado::after{right:16%}
 .perno{position:absolute;top:-.55em;width:.5em;height:.7em;border-radius:2px;background:linear-gradient(90deg,#9aa4b1,#e9edf2 45%,#8b95a2)}
 .perno.i{left:calc(16% - .22em)}.perno.d{right:calc(16% - .22em)}
-.placa,.cartel{background:#fbfcfd;box-shadow:0 1px 2px rgb(0 0 0/.12),0 10px 18px rgb(0 0 0/.16)}
-html[data-tema=oscuro] .placa,html[data-tema=oscuro] .cartel{background:#e7ebf0;box-shadow:0 10px 24px rgb(0 0 0/.5)}
+.cartel,.placa-marca{background:#fbfcfd}
+.cartel{box-shadow:0 1px 2px rgb(0 0 0/.12),0 10px 18px rgb(0 0 0/.16)}
+html[data-tema=oscuro] .cartel,html[data-tema=oscuro] .placa-marca{background:#e7ebf0}
+html[data-tema=oscuro] .cartel{box-shadow:0 10px 24px rgb(0 0 0/.5)}
+/* la placa no tiene fondo propio: la sombra sigue su borde curvo, sin blanco sobrante abajo */
+.placa{filter:drop-shadow(0 1px 1px rgb(0 0 0/.12)) drop-shadow(0 8px 10px rgb(0 0 0/.16))}
+html[data-tema=oscuro] .placa{filter:drop-shadow(0 8px 14px rgb(0 0 0/.5))}
 
 /* placa del lugar: letrero de hospital, con banda de color y borde curvo */
 .placa{--pc:145 45% 31%;min-width:15em;max-width:20em;border-radius:.35em .35em 0 0;text-align:center}
 .cuarto.hall .placa{--pc:212 58% 35%}
-.placa-marca{display:flex;align-items:center;justify-content:center;gap:.4em;padding:.4em .8em .3em;font-size:.66em;font-weight:800;letter-spacing:.12em;color:#22466d;text-transform:uppercase}
+.placa-marca{border-radius:.35em .35em 0 0;display:flex;align-items:center;justify-content:center;gap:.4em;padding:.4em .8em .3em;font-size:.66em;font-weight:800;letter-spacing:.12em;color:#22466d;text-transform:uppercase}
 .placa-marca .punto{width:1.25em;height:1.25em}
 .placa-banda{padding:.4em 1.1em 1.05em;color:#fff;background:linear-gradient(170deg,hsl(var(--pc)),hsl(var(--pc) / .9) 60%,hsl(var(--pc)));border-radius:0 0 50% 50%/0 0 1.15em 1.15em}
 .placa h1{margin:0;font-size:1.32em;font-weight:600;line-height:1.1;letter-spacing:.01em}
