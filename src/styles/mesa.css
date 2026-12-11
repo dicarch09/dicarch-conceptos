@@ -506,7 +506,7 @@ html[data-tema=oscuro]{--m-muro:#1d2530;--m-muro-2:#18202a;--m-muro-lado:#141b24
   .js .mz-aviso{max-width:60rem;margin:1rem auto 0}
 
   /* La escena: muro arriba y mesa abajo; el cuarto (paredes y piso) detrás. */
-  .js .mz-escena{--muro-alto:17em;--borde-x:4.5%;position:relative;isolation:isolate;display:grid;grid-template-rows:var(--muro-alto) 1fr;min-height:max(33rem,calc(100dvh - 6.4rem));font-size:clamp(.875rem,1.55vh + .125rem,1.125rem);border-radius:14px;overflow:clip;background:var(--m-piso-2)}
+  .js .mz-escena{--muro-alto:17em;--borde-x:4.5%;position:relative;isolation:isolate;display:grid;grid-template-rows:minmax(var(--muro-alto),auto) 1fr;min-height:max(33rem,calc(100dvh - 6.4rem));font-size:clamp(.875rem,1.55vh + .125rem,1.125rem);border-radius:14px;overflow:clip;background:var(--m-piso-2)}
   /* El cuarto y la madera de la mesa van en capas propias: lo que cambia en la mesa no los repinta. */
   .js .mz-cuarto{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;will-change:transform}
   .js .mz-lado,.js .mz-piso{position:absolute;inset:0}
@@ -517,7 +517,7 @@ html[data-tema=oscuro]{--m-muro:#1d2530;--m-muro-2:#18202a;--m-muro-lado:#141b24
   .js .mz-lit,.js .mz-mesa::before{background-image:radial-gradient(circle var(--lr,900px) at var(--lx,-9999px) var(--ly,-9999px),hsl(var(--hs) 95% 66%/var(--li)),hsl(var(--hs) 95% 66%/calc(var(--li)*.45)) 35%,hsl(var(--hs) 95% 66%/0) 100%),var(--bg)}
 
   /* El muro: puerta a un lado; placa y cartel colgados; ventanillas abajo. */
-  .js .mz-muro{grid-row:1;position:relative;display:grid;height:var(--muro-alto);margin:0 calc(var(--borde-x) - 6px);padding:.9em 1.6em 0;overflow:hidden;--bg:linear-gradient(var(--m-muro),var(--m-muro-2));border-bottom:.45em solid var(--m-zocalo);grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"pu pl di" "pu . ." "pu cu cu";column-gap:1.6em;translate:calc(var(--px,0) * -5px) 0;transition:translate .6s cubic-bezier(.2,.7,.2,1);will-change:translate}
+  .js .mz-muro{grid-row:1;position:relative;display:grid;min-height:var(--muro-alto);margin:0 calc(var(--borde-x) - 6px);padding:.9em 1.6em 0;overflow:hidden;--bg:linear-gradient(var(--m-muro),var(--m-muro-2));border-bottom:.45em solid var(--m-zocalo);grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"pu pl di" "pu . ." "pu cu cu";column-gap:1.6em;translate:calc(var(--px,0) * -5px) 0;transition:translate .6s cubic-bezier(.2,.7,.2,1);will-change:translate}
   .js .mz[data-sala=hall] .mz-muro{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"pl di pu" ". . pu" "cu cu pu"}
   .js .mz-lugar{display:contents}
 
