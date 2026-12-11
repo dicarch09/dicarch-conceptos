@@ -1,0 +1,11 @@
+{
+  "name": "dicarch-conceptos-pruebas",
+  "private": true,
+  "type": "module",
+  "description": "Pruebas en navegador (Playwright, axe-core) y medición con Lighthouse. Van aparte para no sumarlas al build de Railway.",
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "lighthouse": "^12.0.0",
+    "playwright": "1.63.0"
+  }
+}

@@ -1,0 +1,37 @@
+# Revisa cada cambio: presupuesto de peso, reglas, servidor, recorrido en
+# navegador, accesibilidad (axe-core) y Lighthouse con celular simulado.
+# Si algo se pasa del presupuesto, el cambio queda en rojo.
+name: Verificar
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tests/package-lock.json
+      - run: npm ci
+      - name: Build, presupuesto, reglas y servidor
+        run: npm run verificar
+      - name: Instalar herramientas de prueba
+        run: |
+          npm run pruebas:instalar
+          cd tests && npx playwright install --with-deps chromium
+      - name: Recorrido y accesibilidad
+        run: npm run probar
+      - name: Lighthouse (celular simulado, red lenta)
+        run: npm run medir

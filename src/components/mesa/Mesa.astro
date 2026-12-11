@@ -1,0 +1,34 @@
+---
+// Concepto Fonasa, formato mesa: el lugar (placa) y la mesa con la ranura.
+// En la fase 0 la mesa solo muestra un papel; el resto llega en la fase 1.
+import Concepto from '../../layouts/Concepto.astro';
+import Cabecera from './Cabecera.astro';
+import { SALAS, type SalaId } from '../../data/mesa/salas';
+import '../../styles/mesa.css';
+
+interface Props {
+  sala: SalaId;
+  description: string;
+}
+
+const { sala, description } = Astro.props;
+const s = SALAS[sala];
+---
+<Concepto slug="fonasa" description={description} titulo={sala === 'hall' ? undefined : s.nombre}>
+  <div class="mz">
+    <Cabecera />
+    <div class="mz-placa">
+      <h1>{s.nombre}<small>{s.bajada}</small></h1>
+    </div>
+    <section class:list={['mz-mesa', { 'mz-oficina': s.oficina }]} aria-label="Su mesa">
+      <div class="mz-mostrador" aria-hidden="true"><span class="mz-ranura"></span></div>
+      <div class="mz-sobre">
+        <slot />
+      </div>
+    </section>
+    <div class="mz-aviso">
+      <p>Personas, profesionales, centros, folios y la mayoría de los valores son de ejemplo.</p>
+      <p>Nada de lo que hace aquí se envía a ninguna parte. Se critica el sitio, no a quienes trabajan en Fonasa.</p>
+    </div>
+  </div>
+</Concepto>

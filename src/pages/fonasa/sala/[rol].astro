@@ -1,0 +1,19 @@
+---
+// Concepto Fonasa, formato mesa: una sala por rol.
+import Mesa from '../../../components/mesa/Mesa.astro';
+import { ROLES_LISTA, SALAS, type RolId } from '../../../data/mesa/salas';
+
+export function getStaticPaths() {
+  return ROLES_LISTA.map((r) => ({ params: { rol: r.id } }));
+}
+
+const rol = Astro.params.rol as RolId;
+const s = SALAS[rol];
+---
+<Mesa sala={rol} description={`Concepto no oficial de Dicarch: ${s.nombre.toLowerCase()} de Fonasa, en formato mesa.`}>
+  <article class="mz-hoja">
+    <h2>Su mesa</h2>
+    <p>Esta sala se está armando. Aquí van a estar {s.categorias.map((c) => c.nombre).join(', ')}.</p>
+    <p class="mz-nota"><a href="/fonasa">Volver al hall</a></p>
+  </article>
+</Mesa>

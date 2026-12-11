@@ -13,7 +13,10 @@
     "verificar": "npm run build && npm run presupuesto && npm run reglas && npm test",
     "reglas": "node scripts/reglas.mjs",
     "carrusel": "node scripts/carrusel-fonasa.mjs",
-    "capturas": "node scripts/capturas-portada.mjs"
+    "capturas": "node scripts/capturas-portada.mjs",
+    "pruebas:instalar": "npm --prefix tests ci",
+    "probar": "node tests/recorrido.mjs && node tests/axe.mjs",
+    "medir": "node tests/lighthouse.mjs"
   },
   "engines": {
     "node": ">=22.0.0"
