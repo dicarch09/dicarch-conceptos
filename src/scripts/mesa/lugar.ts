@@ -6,6 +6,8 @@
 // - Puertas: al entrar a una sala la escena se acerca; al salir, se aleja.
 // Todo es opcional: sin JavaScript la página se lee entera.
 
+import { leerIdent, type Ident } from './ident';
+
 export const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
 export const RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -76,12 +78,13 @@ addEventListener('resize', () => $$('.mz-cubiculos').forEach(flechas));
 
 /* ---------- carpeta y pestañas ---------- */
 // Los papeles cambian mientras se usa una ventanilla, así que los toques y
-// arrastres se escuchan en la mesa (#cont) y no en cada pestaña.
+// arrastres se escuchan en la mesa (#mesa) y no en cada pestaña.
 
 const carpeta = $<HTMLButtonElement>('#carpeta');
 const cuenta = $('#carpeta-cuenta');
 const toast = $('#toast');
 const cont = $('#cont');
+const mesa = $('#mesa');
 const globo = $('#globo');
 const enOficina = !!$('.mz-mesa.mz-oficina');
 let ocupado = false;
@@ -169,18 +172,22 @@ async function llevar() {
   ocupado = false;
 }
 
-/** Entrega el papel: sube hacia la ranura (baja en las oficinas) y avisa a la ventanilla. */
+/**
+ * Entrega el papel: sube hacia la ranura (baja en las oficinas) y avisa a la
+ * ventanilla con el evento "mz:" + la acción de la pestaña (mz:entregar, o
+ * mz:entrar para la llave de ClaveÚnica).
+ */
 async function entregar(pe: HTMLElement) {
   const p = pe.closest<HTMLElement>('.mz-movible');
   if (!p || ocupado) return;
   ocupado = true;
-  decir('Déjeme revisar…');
+  if (pe.dataset.a === 'entregar') decir('Déjeme revisar…');
   if (!RM.matches) {
     p.classList.add('mz-sube');
     await espera(800);
   }
   ocupado = false;
-  document.dispatchEvent(new CustomEvent('mz:entregar', { detail: p }));
+  document.dispatchEvent(new CustomEvent(`mz:${pe.dataset.a}`, { detail: p }));
 }
 
 pintarCuenta(leerCuenta());
@@ -253,18 +260,20 @@ export function conectarTarjeta(alPagar: () => void) {
   });
 }
 
-cont?.addEventListener('click', (e) => {
-  const pe = (e.target as Element).closest<HTMLElement>('.mz-pestana');
+// Pestañas de los papeles de la mesa (y de la llave, cuando la sala está cerrada).
+const pestanaDe = (e: Event) => (e.target as Element).closest<HTMLElement>('.mz-cont .mz-pestana');
+mesa?.addEventListener('click', (e) => {
+  const pe = pestanaDe(e);
   if (!pe) return;
-  if (pe.dataset.a === 'entregar') void entregar(pe);
-  else void llevar();
+  if (pe.dataset.a === 'llevar') void llevar();
+  else void entregar(pe);
 });
 
-cont?.addEventListener('pointerdown', (e) => {
-  const pe = (e.target as Element).closest<HTMLElement>('.mz-pestana');
+mesa?.addEventListener('pointerdown', (e) => {
+  const pe = pestanaDe(e);
   const mov = pe?.closest<HTMLElement>('.mz-movible');
   if (!pe || !mov || !carpeta) return;
-  const lleva = pe.dataset.a !== 'entregar';
+  const lleva = pe.dataset.a === 'llevar';
   // Hacia dónde va: la carpeta queda abajo y la ventanilla arriba; en las oficinas, al revés.
   const hacia = (lleva ? 1 : -1) * (enOficina ? -1 : 1);
   arrastrar(
@@ -313,3 +322,10 @@ addEventListener('pagereveal', (e: Event) => {
   if (!a || a === b) return;
   vt.types.add(b === 'hall' ? 'sale' : 'entra');
 });
+
+/* ---------- puerta del hall: con la credencial lista, lleva directo a su sala ---------- */
+
+const puerta = $<HTMLAnchorElement>('.mz-puerta[data-puerta=entra]');
+const abrirPuerta = (i: Ident | null) => void (puerta && i && (puerta.href = `/fonasa/sala/${i.rol}`));
+abrirPuerta(leerIdent());
+document.addEventListener('mz:ident', (e) => abrirPuerta((e as CustomEvent<Ident>).detail));

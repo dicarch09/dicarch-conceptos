@@ -12,6 +12,7 @@ import { PERSONAS, pesos, type PersonaId } from '../../data/mesa/bono';
 import { ROLES } from '../../data/mesa/salas';
 import type { Pregunta, Tramite } from '../../data/mesa/tramites';
 import type { Estado } from './estado';
+import type { Tramo } from './ident';
 import { chip as ficha, esc, fechaCorta, lector, pestana, tarjeta } from './papeles';
 import type { Vista } from './vista-bono';
 
@@ -209,7 +210,7 @@ function mesesAtras(hoy: string, n: number) {
   });
 }
 
-function propio(t: Tramite, m: Momento, hoy: string): { dice: string; resp: string; cont: string } {
+function propio(t: Tramite, m: Momento, hoy: string, tramo: Tramo): { dice: string; resp: string; cont: string } {
   const ana = PERSONAS.ana;
   if (t.id === 'certificado') {
     const quien = m.elegido as PersonaId | undefined;
@@ -226,7 +227,7 @@ function propio(t: Tramite, m: Momento, hoy: string): { dice: string; resp: stri
       cont: `<article class="mz-papel mz-movible mz-llegando" aria-labelledby="papel-molde" data-pdf="certificado-${quien}">${marca}
         ${cab('papel-molde', 'Certificado de afiliación', 'Vigente', 'ok')}
         <dl>${fila('Nombre', `<button type="button" class="mz-enlace" data-a="otrocert">${esc(per.nombre)}<span class="mz-sr">. Pedirlo para otra persona</span></button>`)}
-        ${fila('Calidad', esc(per.tipo))}${fila('Tramo', 'B')}${fila('Estado', 'Afiliado vigente')}${fila('Fecha de emisión', fechaCorta(hoy))}${fila('Folio', FOLIO_CERT[quien])}</dl>
+        ${fila('Calidad', esc(per.tipo))}${fila('Tramo', tramo)}${fila('Estado', 'Afiliado vigente')}${fila('Fecha de emisión', fechaCorta(hoy))}${fila('Folio', FOLIO_CERT[quien])}</dl>
         ${pestana('llevar', 'Toque o arrastre a su carpeta para llevarlo en PDF')}
       </article>`,
     };
@@ -273,7 +274,7 @@ function propio(t: Tramite, m: Momento, hoy: string): { dice: string; resp: stri
     resp: '',
     cont: `<article class="mz-papel mz-llegando" aria-labelledby="papel-afiliacion">
         ${cab('papel-afiliacion', 'Su afiliación', 'Vigente', 'ok')}
-        <dl>${fila('Nombre', esc(ana.nombre))}${fila('Tramo', 'B')}${fila('Carga', 'Tomás, 7 años')}</dl>
+        <dl>${fila('Nombre', esc(ana.nombre))}${fila('Tramo', tramo)}${fila('Carga', 'Tomás, 7 años')}</dl>
         <p class="mz-mini">Usted ya está en Fonasa. Para afiliar a otra persona, ella tiene que entrar con su propia ClaveÚnica.</p>
       </article>
       <article class="mz-papel mz-movible mz-folleto" style="--fh:205" aria-labelledby="papel-molde" data-pdf="folleto-afiliarse">
@@ -291,8 +292,8 @@ function propio(t: Tramite, m: Momento, hoy: string): { dice: string; resp: stri
 
 /* ---------- vista ---------- */
 
-export function vistaMolde(t: Tramite, m: Momento, e: Estado, hoy: string): Vista {
-  if (PROPIOS.includes(t.id)) return { ...propio(t, m, hoy), luz: luzDe(t) };
+export function vistaMolde(t: Tramite, m: Momento, e: Estado, hoy: string, tramo: Tramo = 'B'): Vista {
+  if (PROPIOS.includes(t.id)) return { ...propio(t, m, hoy, tramo), luz: luzDe(t) };
   return { dice: lineaMolde(t, m, e), resp: respMolde(t, m), cont: contMolde(t, m, e, hoy), luz: luzDe(t) };
 }
 

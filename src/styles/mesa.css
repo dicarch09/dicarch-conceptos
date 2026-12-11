@@ -365,3 +365,94 @@ html[data-tema=oscuro] .mz-pasos{--m-pasos-tinta:#efe5d3}
 .mz-triptico section{border-top:3px solid hsl(var(--fh,205) 70% 45%);padding-top:.45rem}
 .mz .mz-triptico h3{margin:0 0 .25rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--m-papel-suave)}
 .mz-triptico p{margin:0;font-size:.95rem}
+
+/* ================= Fase 4: credencial, llave y tótem ================= */
+
+/* Con o sin entrada: el texto correcto antes del primer pintado (Concepto.astro marca data-ident). */
+html[data-ident] .mz-no-ident,html:not([data-ident]) .mz-si-ident{display:none}
+
+/* Sala cerrada: mientras no entra, la llave en vez del diálogo y los papeles. */
+.mz-cerradura{display:none}
+html.js:not([data-ident]) .mz-mesa.cerrada .mz-cerradura{display:contents}
+html.js:not([data-ident]) .mz-mesa.cerrada>:not(.mz-mostrador,.mz-cerradura){display:none}
+
+.mz-llave{position:relative;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(160deg,#fbf6ea,#efe4c9);color:#2b2414;border-radius:14px;padding:1rem .95rem;box-shadow:var(--m-sombra);max-width:24rem;margin:0 auto}
+.mz-llave .mz-pestana.abajo{order:5}
+.mz-llave-cuerpo{display:flex;align-items:center;gap:.9rem}
+.mz-llave svg{flex:none;width:6.5rem;height:auto;filter:drop-shadow(0 3px 3px rgb(0 0 0/.25))}
+.mz .mz-llave h2{margin:0;font-size:1rem;color:#2b2414}
+.mz-llave p{margin:.25rem 0 0;font-size:.85rem;color:#5b4d2c}
+.mz .mz-llave-aviso{margin-top:.7rem;font-size:.8rem;font-weight:600;color:#7a2d2d}
+.mz-afuera{border:2px dashed rgb(255 255 255/.75);border-radius:14px;padding:1rem;color:#fff;background:rgb(0 0 0/.55);text-align:center}
+.mz-afuera svg{display:block;margin:0 auto .5rem}
+.mz .mz-afuera h2{margin:0 0 .4rem;font-size:1.05rem;color:#fff}
+.mz-afuera p{margin:.35rem 0 0;font-size:.88rem}
+.mz-formando{display:grid;place-items:center;padding:.4rem 0 .8rem}
+.mz-formando .mz-carta{width:min(20rem,100%);animation:mz-carta .5s ease-out backwards}
+.mz-formando .mz-carta-chip{animation:mz-aparece .35s .5s backwards}
+.mz-formando .mz-carta-nombre{animation:mz-aparece .45s .9s backwards}
+.mz-formando .mz-carta-pie>span:first-child{animation:mz-aparece .45s 1.3s backwards}
+.mz-formando .mz-tramo-sello{animation:mz-sello .45s 1.75s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes mz-carta{from{transform:translateY(-6rem) rotate(-8deg) scale(.6);opacity:0}}
+@keyframes mz-aparece{from{opacity:0;transform:translateY(.4rem)}}
+@keyframes mz-sello{from{opacity:0;transform:scale(2.2) rotate(-20deg)}}
+
+/* Credencial: colores de la familia de Fonasa, no los exactos. Dice "Concepto". */
+.mz-carta{position:relative;border-radius:16px;padding:1rem 1rem .9rem;color:#fff;overflow:hidden;aspect-ratio:1.6;display:flex;flex-direction:column;box-shadow:var(--m-sombra)}
+.mz-carta::after{content:"";position:absolute;inset:auto -20% -40% 30%;height:80%;border-radius:50%;background:rgb(255 255 255/.07);pointer-events:none}
+.mz-carta,.mz-carta-atras,.mz-carta-mini{background:linear-gradient(135deg,#1f4f8a,#2a6e58 70%,#2f7a4e)}
+.mz-carta.prestador,.mz-carta-atras.prestador,.mz-carta-mini.prestador{background:linear-gradient(135deg,#2c5468,#4d6180)}
+.mz-carta.empleador,.mz-carta-atras.empleador,.mz-carta-mini.empleador{background:linear-gradient(135deg,#454b5e,#7d5f33)}
+.mz-carta.vacia{background:linear-gradient(135deg,#4a5566,#5f6b7d)}
+.mz-carta-cab{display:flex;justify-content:space-between;gap:.5rem;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.mz-carta-chip{width:2.4rem;height:1.8rem;border-radius:5px;margin:.7rem 0 .2rem;background:linear-gradient(135deg,#f1dc9a,#c9a74e);box-shadow:inset 0 0 0 1px rgb(0 0 0/.15)}
+.mz .mz-carta-nombre{font-size:1.15rem;font-weight:700;margin:auto 0 0;line-height:1.2;color:#fff;letter-spacing:0;text-transform:none}
+.mz-carta-pie{display:flex;align-items:flex-end;justify-content:space-between;gap:.5rem;font-size:.8rem;margin-top:.2rem}
+.mz-tramo-sello{flex:none;display:grid;place-content:center;width:3.2rem;height:3.2rem;border-radius:50%;background:#fff;color:#1d4f8c;font-weight:800;font-size:1.6rem;line-height:1;box-shadow:0 4px 10px rgb(0 0 0/.25);text-align:center}
+.mz-tramo-sello small{display:block;font-size:.55rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4a5566}
+
+/* La credencial chica de la cabecera. */
+.mz-cred{display:none}
+.js .mz .mz-cred{flex:none;display:flex;align-items:center;gap:.5rem;min-width:8.6rem;min-height:44px;padding:.25rem .55rem .25rem .3rem;border-radius:12px;border:1px solid color-mix(in srgb,var(--m-tinta) 20%,transparent);background:transparent;color:var(--m-tinta);cursor:pointer;line-height:1.1;text-align:left;font-size:.8rem}
+.mz-cred small{display:block;color:var(--m-tinta-2);font-size:.72rem}
+.mz-carta-mini{position:relative;width:2.6rem;height:1.7rem;border-radius:5px;box-shadow:var(--m-sombra);flex:none;overflow:hidden}
+html:not([data-ident]) .mz-carta-mini{background:linear-gradient(135deg,#4a5566,#5f6b7d)}
+.mz-carta-mini::before{content:"";position:absolute;left:.3rem;top:.35rem;width:.55rem;height:.42rem;border-radius:2px;background:#e8cf86}
+.mz-carta-mini b{position:absolute;right:.25rem;bottom:.1rem;color:#fff;font-size:.8rem}
+.mz-cred.pulso{animation:mz-pulso 1.2s ease-out 2}
+@keyframes mz-pulso{40%{box-shadow:0 0 0 6px hsl(150 60% 50%/.5)}}
+@media (max-width:24rem){.mz-marca small{display:none}}
+
+/* Panel de la credencial (popover): la billetera y una hoja con su resumen. */
+.mz-cred-panel{position:fixed;inset:5.2rem .75rem auto auto;margin:0;padding:0;border:0;background:transparent;color:var(--m-tinta);width:min(21rem,calc(100vw - 1.5rem));max-height:calc(100dvh - 6rem);overflow:auto;filter:drop-shadow(0 14px 24px rgb(0 0 0/.3))}
+.mz-cred-hoja{margin:-.6rem .5rem 0;padding:1.2rem .9rem .9rem;background:var(--m-papel);color:var(--m-papel-tinta);border-radius:0 0 12px 12px;font-size:.9rem}
+.mz-cred-hoja p{margin:.3rem 0 0}
+.mz .mz-cred-hoja h3{margin:0 0 .4rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:var(--m-papel-suave)}
+.mz-cred-hoja dl{margin:0 0 .3rem}
+.mz .mz-cred-hoja .mz-chip{margin-top:.7rem;width:100%;justify-content:center;background:#fff;color:var(--m-papel-tinta);border-color:#6b5a40}
+.mz .mz-cred-hoja .mz-chip:hover{background:#f3eee2}
+.mz .mz-cred-hoja a.mz-chip{display:flex;text-decoration:none}
+.mz-barra{display:flex;height:.7rem;border-radius:999px;overflow:hidden;margin:.5rem 0 .2rem;border:1px solid #1d232c}
+.mz-barra i{display:block}
+.mz-billetera{display:flex;flex-direction:column}
+.mz .mz-carta-atras{position:relative;display:block;height:3.1rem;margin:0 calc(var(--i)*.5rem) -.95rem;padding:.6rem 1rem 0;border-radius:14px 14px 0 0;color:#fff;text-decoration:none;box-shadow:0 -2px 6px rgb(0 0 0/.25);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.mz-carta-atras .mz-carta-cab{font-size:.68rem;white-space:nowrap}
+.mz-carta-atras:hover,.mz-carta-atras:focus-visible{transform:translateY(-4px)}
+.mz-carta-atras.pasa{z-index:3;transform:translateY(2.6rem) scale(1.04)}
+.mz-billetera .mz-carta{z-index:1}
+
+/* Tótem y número. */
+.mz-totem{max-width:20rem;margin:0 auto;background:#2a3340;border-radius:18px 18px 8px 8px;padding:.75rem;box-shadow:var(--m-sombra)}
+.mz-totem-pantalla{background:#eef4fa;color:#18202b;border-radius:10px;padding:.75rem}
+.mz .mz-totem h2{margin:0 0 .3rem;font-size:1rem;text-align:center;color:#18202b}
+.mz .mz-op{display:flex;align-items:center;width:100%;min-height:44px;margin-top:.4rem;border:0;border-radius:8px;background:#1d4f8c;color:#fff;font-weight:600;cursor:pointer;text-align:left;padding:.45rem .6rem}
+.mz-op b{flex:none;display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;margin-right:.55rem;border-radius:6px;background:rgb(255 255 255/.2)}
+.mz-totem-ya{font-size:.85rem;text-align:center;margin:.2rem 0;color:#4a5566}
+.mz-totem-pie{height:.7rem;margin:.6rem auto 0;width:40%;border-radius:4px;background:#161c24}
+.mz-ticket{position:relative;max-width:17rem;margin:1rem auto 0;background:#fff;color:#18202b;padding:1rem .9rem;border-radius:3px;box-shadow:var(--m-sombra);text-align:center;border-top:2px dashed #b9c2cd}
+.mz .mz-ticket h2{margin:0;font:800 2.6rem/1 ui-monospace,Menlo,Consolas,monospace;color:#18202b}
+.mz-ticket h2 small{display:block;font:400 .85rem/1.4 system-ui,sans-serif;color:#4a5566;margin-bottom:.25rem}
+.mz-ticket p{margin:.4rem 0 0;font-size:.85rem;color:#4a5566}
+.mz-ticket ul{list-style:none;margin:0;padding:0}
+.mz .mz-ir{display:block;min-height:44px;margin-top:.45rem;border:1.5px solid #c2cad4;border-radius:10px;background:#f4f7fa;color:#18202b;text-align:left;padding:.45rem .7rem;text-decoration:none;font-weight:600}
+.mz-ir small{display:block;color:#5a6372;font-size:.75rem;font-weight:400}

@@ -1,0 +1,38 @@
+---
+// El tótem del hall (fase 4). El servidor pinta la pantalla con las
+// opciones; el número lo entrega totem.ts.
+import Mesa from './Mesa.astro';
+import { SALAS } from '../../data/mesa/salas';
+import { tramitePorId, urlTramite } from '../../data/mesa/rutas';
+import { INTENCIONES, type Tramite } from '../../data/mesa/tramites';
+import { vistaTotem, type OpcionTotem } from '../../scripts/mesa/vista-totem';
+
+interface Props {
+  tramite: Tramite;
+}
+
+const { tramite: t } = Astro.props;
+const ops: OpcionTotem[] = INTENCIONES.map((i) => ({
+  letra: i.letra,
+  nombre: i.nombre,
+  ir: i.ids.map((id) => {
+    const d = tramitePorId(id)!;
+    return { nombre: d.nombre, lugar: SALAS[d.sala].nombre, url: urlTramite(d), clave: d.sala !== 'hall' };
+  }),
+}));
+const v = vistaTotem(ops, null);
+---
+<Mesa
+  sala={t.sala}
+  tramite={t}
+  description="Concepto no oficial de Dicarch: el tótem de Fonasa pregunta qué viene a hacer y le dice qué ventanillas lo atienden, aunque estén en salas distintas."
+  dice={v.dice}
+>
+  <div class="mz-totem-raiz" data-totem={JSON.stringify(ops)} hidden></div>
+  <Fragment set:html={v.cont} />
+  <p class="mz-sinjs">El tótem es una demostración que se mueve con JavaScript. Sin él, use el directorio de arriba para elegir una ventanilla.</p>
+</Mesa>
+
+<script>
+  import '../../scripts/mesa/totem';
+</script>

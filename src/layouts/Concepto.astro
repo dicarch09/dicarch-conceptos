@@ -18,9 +18,10 @@ const concepto = conceptos.find((c) => c.slug === slug);
 if (!concepto) throw new Error(`Concepto desconocido: "${slug}". Agrégalo en src/data/conceptos.ts.`);
 ---
 <Base title={`${titulo ? titulo + ' · ' : ''}${concepto.nombre}: concepto no oficial · Dicarch`} description={description} noindex concepto>
-  <!-- Aplica el modo claro u oscuro y el tamaño de letra guardados antes del primer pintado. -->
+  <!-- Aplica el modo claro u oscuro y el tamaño de letra guardados antes del primer pintado.
+       Fonasa: si ya entró con la llave de demostración en esta pestaña (data-ident). -->
   <script is:inline slot="head">
-    (() => { try { const r = document.documentElement, t = localStorage.getItem('tema'), l = localStorage.getItem('letra'); if (t === 'claro' || t === 'oscuro') r.dataset.tema = t; if (l === '1' || l === '2') r.dataset.letra = l; } catch {} })();
+    (() => { try { const r = document.documentElement, t = localStorage.getItem('tema'), l = localStorage.getItem('letra'); if (t === 'claro' || t === 'oscuro') r.dataset.tema = t; if (l === '1' || l === '2') r.dataset.letra = l; if (sessionStorage.getItem('mz-ident')) r.dataset.ident = '1'; } catch {} })();
   </script>
   <Franja slot="franja" concepto={concepto} />
   <slot />

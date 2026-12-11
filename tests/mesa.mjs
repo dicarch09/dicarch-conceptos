@@ -2,7 +2,7 @@
 // flechas de las ventanillas, la carpeta (tocar y arrastrar) con su PDF, y
 // cómo queda todo sin JavaScript. Mide además cuánto tarda en responder un
 // toque (presupuesto: 100 ms).
-import { lanzar, rutas, servidor, VISTAS } from './comun.mjs';
+import { conCredencial, lanzar, rutas, servidor, VISTAS } from './comun.mjs';
 
 const { base, cerrar } = await servidor();
 const nav = await lanzar();
@@ -23,6 +23,7 @@ const oficina = lista.find((r) => r.endsWith('/sala/empleador/deudas/boletin-lab
 
 async function pagina(ruta, opciones = {}) {
   const ctx = await nav.newContext({ ...VISTAS.cel, acceptDownloads: true, ...opciones });
+  await conCredencial(ctx);
   const p = await ctx.newPage();
   const errores = [];
   p.on('pageerror', (e) => errores.push(String(e)));

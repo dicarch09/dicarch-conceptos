@@ -1,17 +1,39 @@
 ---
-// Concepto Fonasa, formato mesa: marca y botón de modo oscuro.
-// La credencial se agrega en la fase 4.
+// Concepto Fonasa, formato mesa: marca, credencial (fase 4) y modo oscuro.
+// La credencial dice "Sin identificar" hasta que la persona entra con la
+// llave; el CSS elige el texto antes del primer pintado (html[data-ident]).
+// Al tocarla se abre la billetera (popover del navegador: se cierra con Esc
+// o tocando afuera).
+import type { SalaId } from '../../data/mesa/salas';
+import { mini } from '../../scripts/mesa/vista-cred';
+
+interface Props {
+  sala: SalaId;
+}
+
+const { sala } = Astro.props;
+const rol = sala === 'hall' ? 'beneficiario' : sala;
+const m = mini(rol, 'B');
 ---
 <header class="mz-top">
   <a class="mz-marca" href="/fonasa">
     <span class="mz-punto" aria-hidden="true"></span>
     <span><b>Fonasa en una mesa</b><small>Concepto de Dicarch</small></span>
   </a>
+  <button type="button" class="mz-cred" id="cred" popovertarget="cred-panel" data-rol={rol} data-sala={sala}>
+    <span class:list={['mz-carta-mini', rol]} aria-hidden="true"><b class="mz-si-ident" id="cred-letra">{m.letra}</b><b class="mz-no-ident">?</b></span>
+    <span>Credencial<small><span class="mz-si-ident" id="cred-txt">{m.texto}</span><span class="mz-no-ident">Sin identificar</span></small></span>
+  </button>
+  <div class="mz-cred-panel" id="cred-panel" popover role="dialog" aria-label="Su credencial"></div>
   <button type="button" class="mz-icono mz-tema" aria-pressed="false" aria-label="Modo oscuro">
     <svg class="mz-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
     <svg class="mz-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
   </button>
 </header>
+
+<script>
+  import '../../scripts/mesa/cred';
+</script>
 
 <script>
   // Cambia entre claro y oscuro y lo guarda (Concepto.astro lo aplica antes de pintar).

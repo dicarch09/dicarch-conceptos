@@ -19,7 +19,7 @@ const pedidas = process.argv.slice(2);
 const todas = rutas();
 const lista = pedidas.length
   ? pedidas
-  : [...todas.filter(esLugar), todas.find((r) => r.startsWith('/fonasa/atencion/')), todas.find((r) => r.startsWith('/fonasa/sala/empleador/')), ...todas.filter((r) => /\/bonos\/(comprar|copia|devolucion)$/.test(r)), todas.find((r) => r.endsWith('/cuotas-del-prestamo'))].filter(Boolean);
+  : [...todas.filter(esLugar), todas.find((r) => r.startsWith('/fonasa/atencion/')), todas.find((r) => r.startsWith('/fonasa/sala/empleador/')), ...todas.filter((r) => /\/bonos\/(comprar|copia|devolucion)$/.test(r)), todas.find((r) => r.endsWith('/cuotas-del-prestamo')), todas.find((r) => r.endsWith('/atencion/totem'))].filter(Boolean);
 const { base, cerrar } = await servidor();
 const chrome = await chromeLauncher.launch({
   chromePath: rutaChromium(),

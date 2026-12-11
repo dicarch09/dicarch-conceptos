@@ -1,6 +1,8 @@
 ---
 // Puerta entre el hall y las salas. En el hall: "Abrir su sala" (con
-// cerradura, pide ClaveÚnica). En una sala: "Salir al hall".
+// cerradura, pide ClaveÚnica) o, si ya entró, "Ir a su sala" (el CSS elige
+// con html[data-ident] y lugar.ts la lleva directo a su sala). En una sala:
+// "Salir al hall".
 import type { SalaId } from '../../data/mesa/salas';
 
 interface Props {
@@ -13,5 +15,9 @@ const href = enHall ? '/fonasa/entrar' : '/fonasa';
 ---
 <a class="mz-puerta" href={href} data-puerta={enHall ? 'entra' : 'sale'}>
   <span class="mz-marco" aria-hidden="true"><span class:list={['mz-hoja-p', { llave: enHall }]}></span></span>
-  <span>{enHall ? 'Abrir su sala' : 'Salir al hall'}<small>{enHall ? 'Con su ClaveÚnica' : 'Puerta del hall'}</small></span>
+  {enHall ? (
+    <span><span class="mz-no-ident">Abrir su sala<small>Con su ClaveÚnica</small></span><span class="mz-si-ident">Ir a su sala<small>Ya entró con ClaveÚnica</small></span></span>
+  ) : (
+    <span>Salir al hall<small>Puerta del hall</small></span>
+  )}
 </a>
