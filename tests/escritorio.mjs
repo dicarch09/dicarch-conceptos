@@ -148,11 +148,13 @@ for (const [w, h] of VENTANAS) {
   revisar(pn.height > 50 && pn.bottom <= cm.top + 1 && pn.top >= 0, donde(`la billetera no se abre sobre la credencial (${JSON.stringify({ cm, pn })})`));
   await p.keyboard.press('Escape');
 
-  // El mouse corre apenas el muro y la mesa.
+  // El mouse corre apenas el muro y la mesa (justo después de un toque la escena
+  // se queda quieta un momento, para que la respuesta llegue primero).
+  await p.waitForTimeout(800);
   await p.mouse.move(100, 400);
   await p.mouse.move(1300, 500, { steps: 4 });
   await p.waitForTimeout(100);
-  revisar(!!(await p.$eval('.mz-muro', (e) => e.style.getPropertyValue('--px'))), donde('el mouse no da profundidad'));
+  revisar(!!(await p.$eval('.mz-muro', (e) => e.style.translate)), donde('el mouse no da profundidad'));
   await ctx.close();
 }
 
@@ -188,11 +190,13 @@ let peor = 0;
   };
   await p.goto(base + '/fonasa/sala/beneficiario', { waitUntil: 'networkidle' });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await p.evaluate(() => (window.__toques = [])); // solo cuentan los toques, no la carga de la página
   for (const t of await p.$$('.mz-tab')) await t.click();
   await medir();
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
   await p.goto(base + url('/atencion/sucursales'), { waitUntil: 'networkidle' });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await p.evaluate(() => (window.__toques = [])); // solo cuentan los toques, no la carga de la página
   await p.click('#cont .mz-cm[aria-label="Ñuñoa"]');
   await p.waitForTimeout(800);
   await p.click('#cont .mz-pestana[data-a=llevar]');
@@ -201,6 +205,7 @@ let peor = 0;
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
   await p.goto(base + url('/bonos/comprar'), { waitUntil: 'networkidle' });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await p.evaluate(() => (window.__toques = [])); // solo cuentan los toques, no la carga de la página
   await p.click('#resp .mz-chip');
   await p.waitForTimeout(800);
   const t = await medir();

@@ -518,7 +518,7 @@ html[data-tema=oscuro]{--m-muro:#1d2530;--m-muro-2:#18202a;--m-muro-lado:#141b24
   .js .mz-lit,.js .mz-mesa::before{background-image:radial-gradient(circle var(--lr,900px) at var(--lx,-9999px) var(--ly,-9999px),hsl(var(--hs) 95% 66%/var(--li)),hsl(var(--hs) 95% 66%/calc(var(--li)*.45)) 35%,hsl(var(--hs) 95% 66%/0) 100%),var(--bg)}
 
   /* El muro: puerta a un lado; placa y cartel colgados; ventanillas abajo. */
-  .js .mz-muro{grid-row:1;position:relative;display:grid;min-height:var(--muro-alto);margin:0 calc(var(--borde-x) - 6px);padding:.9em 1.6em 0;overflow:hidden;--bg:linear-gradient(var(--m-muro),var(--m-muro-2));border-bottom:.45em solid var(--m-zocalo);grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"pu pl di" "pu . ." "pu cu cu";column-gap:1.6em;translate:calc(var(--px,0) * -5px) 0;transition:translate .6s cubic-bezier(.2,.7,.2,1);will-change:translate}
+  .js .mz-muro{grid-row:1;position:relative;display:grid;min-height:var(--muro-alto);margin:0 calc(var(--borde-x) - 6px);padding:.9em 1.6em 0;overflow:hidden;--bg:linear-gradient(var(--m-muro),var(--m-muro-2));border-bottom:.45em solid var(--m-zocalo);grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"pu pl di" "pu . ." "pu cu cu";column-gap:1.6em;transition:translate .6s cubic-bezier(.2,.7,.2,1);will-change:translate}
   .js .mz[data-sala=hall] .mz-muro{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"pl di pu" ". . pu" "cu cu pu"}
   .js .mz-lugar{display:contents}
 
@@ -568,7 +568,7 @@ html[data-tema=oscuro]{--m-muro:#1d2530;--m-muro-2:#18202a;--m-muro-lado:#141b24
   .js .mz-dintel{display:block;padding:.3em .5em;border-radius:6px 6px 0 0;background:var(--m-marco);color:#fff;font-size:.82em;font-weight:700;letter-spacing:.04em;white-space:nowrap}
   .js .mz .mz-dintel small{display:block;color:#fff;font-size:.85em;font-weight:500;letter-spacing:0;opacity:.85}
   .js .mz-vano{position:relative;flex:1;display:block;border:.55em solid var(--m-marco);border-bottom:0;overflow:hidden;background:var(--v-lado)}
-  .js .mz-vista{position:absolute;inset:-10%;display:block;translate:calc(var(--px,0) * -12px) calc(var(--py,0) * -5px);transition:translate .6s cubic-bezier(.2,.7,.2,1),transform .5s}
+  .js .mz-vista{position:absolute;inset:-10%;display:block;transition:translate .6s cubic-bezier(.2,.7,.2,1),transform .5s}
   .mz-vista .v-muro{position:absolute;left:12%;right:12%;top:0;height:52%;background:var(--v-muro)}
   .mz-vista .v-piso{position:absolute;left:0;right:0;bottom:0;height:48%;background:var(--v-piso);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
   .mz-vista .v-cosa{position:absolute;bottom:42%;border-radius:3px 3px 0 0;background:var(--v-cosa)}
@@ -599,7 +599,7 @@ html[data-tema=oscuro]{--m-muro:#1d2530;--m-muro-2:#18202a;--m-muro-lado:#141b24
   .js .mz-puerta:focus-visible .mz-vano{outline:3px solid var(--m-acento);outline-offset:3px}
 
   /* La mesa a lo ancho: ventanilla | papel | carpeta y credencial. */
-  .js .mz-mesa{grid-row:2;--cols:minmax(15em,1fr) minmax(21em,1.3fr) minmax(11em,.62fr);display:grid;grid-template-columns:var(--cols);grid-template-rows:2.6em auto 1fr;grid-template-areas:"mo mo mo" "dl pa ca" "dl co ca";column-gap:2em;margin:2.2em 1.2% 0;padding:0 2.2em 1.8em;border-radius:0;background:none;box-shadow:none;overflow:visible;translate:calc(var(--px,0) * 5px) calc(var(--py,0) * 3px);transition:translate .6s cubic-bezier(.2,.7,.2,1);will-change:translate}
+  .js .mz-mesa{grid-row:2;--cols:minmax(15em,1fr) minmax(21em,1.3fr) minmax(11em,.62fr);display:grid;grid-template-columns:var(--cols);grid-template-rows:2.6em auto 1fr;grid-template-areas:"mo mo mo" "dl pa ca" "dl co ca";column-gap:2em;margin:2.2em 1.2% 0;padding:0 2.2em 1.8em;border-radius:0;background:none;box-shadow:none;overflow:visible;transition:translate .6s cubic-bezier(.2,.7,.2,1);will-change:translate}
   .js .mz[data-sala=hall] .mz-mesa{--h:210}
   /* La madera parte justo bajo los bordes del mostrador (margen -1em sobre el relleno de 2.2em) y se abre hacia adelante. */
   .js .mz-mesa::before{inset:2.6em 0 0;opacity:1;--bg:linear-gradient(175deg,var(--m-mesa),var(--m-mesa-2));--lx:var(--mlx);--ly:var(--mly);clip-path:polygon(1.2em 0,calc(100% - 1.2em) 0,100% calc(100% - 1.1em),100% 100%,0 100%,0 calc(100% - 1.1em));box-shadow:var(--m-sombra);transition:none;will-change:transform}
@@ -659,10 +659,8 @@ html[data-tema=oscuro]{--m-muro:#1d2530;--m-muro-2:#18202a;--m-muro-lado:#141b24
   html:active-view-transition-type(entra) .mz-cartel,html:active-view-transition-type(sale) .mz-cartel{animation:mz-aparece .45s .3s backwards}
   html:active-view-transition-type(entra) .mz-panel li,html:active-view-transition-type(sale) .mz-panel li{animation:mz-aparece .4s calc(.35s + var(--i,0) * 45ms) backwards}
 }
-/* La profundidad (lugar.ts) se pone solo en el muro, la mesa y la vista de la
-   puerta, y no se hereda: mover el mouse no recalcula toda la escena. */
-@property --px{syntax:"<number>";inherits:false;initial-value:0}
-@property --py{syntax:"<number>";inherits:false;initial-value:0}
+/* La profundidad (lugar.ts) escribe "translate" directo en el muro, la mesa y la
+   vista de la puerta: mover el mouse no recalcula los estilos de la escena. */
 @keyframes mz-cruza{55%{opacity:1}to{transform:scale(2.4);opacity:0}}
 @keyframes mz-llega-lugar{from{transform:scale(.86);opacity:0}}
 @media (prefers-reduced-motion:reduce){
