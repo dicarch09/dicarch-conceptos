@@ -1,17 +1,16 @@
 <!doctype html>
 <!--
-  Carrusel de Fonasa para Instagram: 11 láminas de 1080×1350.
-  Guion: docs/instagram/carrusel-fonasa.md. Se convierten en PNG con
-  `node scripts/carrusel-fonasa.mjs`.
+  Carrusel de Fonasa en formato mesa para Instagram: 11 láminas de 1080×1350.
+  Guion aprobado por el dueño el 12 de diciembre de 2026 (docs/instagram/carrusel-fonasa.md).
+  Se generan con `npm run build && npm run carrusel` (capturas del concepto + PNG).
 
-  Cifras del 9 de diciembre de 2026 (docs/mediciones/2026-12-09/).
-  Capturas del sitio real (recursos/fonasa-real-*.webp): las mandó el dueño
-  el 10 de diciembre de 2026, desde su PC. Ahí sí aparece el logo oficial:
-  es la captura del "antes" (regla 3).
-  HAY QUE VOLVER A MEDIR EL DÍA QUE SE PUBLIQUE y cambiar aquí los números
-  y la fecha (busca "data-dato").
-  Reglas: solo cifras medidas, con fecha y "en una simulación de teléfono
-  móvil"; nunca "X veces más rápido"; se critica el sitio, no a las personas.
+  Cifras: PageSpeed Insights vía binker.dicarch.com, 12 de diciembre de 2026
+  (docs/mediciones/2026-12-12/). HAY QUE VOLVER A MEDIR SI SE PUBLICA OTRO DÍA
+  y cambiar aquí los números y la fecha (busca "data-dato").
+  Capturas del sitio real (recursos/fonasa-real-*.webp): las mandó el dueño el
+  10 de diciembre de 2026. Ahí sí aparece el logo oficial: es el "antes" (regla 3).
+  Reglas: solo cifras medidas, con fecha y "en una simulación de teléfono móvil";
+  nunca "X veces más rápido"; se critica el sitio, no a las personas.
 -->
 <html lang="es-CL">
 <head>
@@ -141,6 +140,19 @@ h2{font-size:92px}
 .l11 .cuerpo{align-items:flex-start}
 .logo{width:220px;height:220px}
 .boton{display:inline-block;font-family:"Chillax",sans-serif;font-size:52px;color:var(--void);background:var(--cyan);padding:28px 48px;border-radius:999px}
+
+/* 4 a 8: capturas del concepto */
+.cap{border-radius:22px;overflow:hidden;border:2px solid var(--borde);box-shadow:0 40px 100px rgb(0 0 0 / .55);background:#1a1e2c}
+.cap img{display:block;width:100%}
+.cap.plano{width:640px;align-self:center}
+.mesa-l .cuerpo{gap:40px}
+.mesa-l h2{font-size:84px}
+.mesa-l .texto{font-size:44px}
+.pie-c{font-size:24px;line-height:1.4;color:var(--ink);border-top:1px solid var(--borde);padding-top:26px}
+.pie-c strong{font-weight:400;color:var(--star)}
+.fila-tel.dos-tel .telefono img{aspect-ratio:1082/1450;object-fit:cover;object-position:top}
+#l10 .fila-tel.dos-tel{padding-inline:170px}
+#l10 .cuerpo{gap:30px}
 </style>
 </head>
 <body>
@@ -164,10 +176,10 @@ h2{font-size:92px}
         <p class="num display"><span data-dato>8,4</span><small> s</small></p>
       </div>
     </div>
-    <h1>8,4 segundos.</h1>
-    <p class="texto">Eso tardó la portada de Fonasa en mostrar su contenido principal, <em>en una simulación de teléfono móvil.</em></p>
+    <h1><span data-dato>8,4</span> segundos.</h1>
+    <p class="texto">Eso tarda la portada de Fonasa en mostrar lo importante, <em>en una simulación de teléfono móvil.</em></p>
   </div>
-  <p class="pie mono">Medición independiente del <strong data-dato>9 de diciembre de 2026</strong> con PageSpeed Insights. <span class="desliza">Desliza →</span></p>
+  <p class="pie mono">Medición independiente del <strong data-dato>12 de diciembre de 2026</strong> con PageSpeed Insights. <span class="desliza">Desliza →</span></p>
 </section>
 
 <!-- 2. ¿Es mucho? -->
@@ -178,12 +190,11 @@ h2{font-size:92px}
     <div class="barras">
       <div class="barra mala"><p class="fila"><span>Fonasa</span><b data-dato>8,4 s</b></p><p class="riel"><i style="width:100%"></i></p></div>
       <div class="barra meta"><p class="fila"><span>Lo recomendado</span><b>2,5 s o menos</b></p><p class="riel"><i style="width:29.8%"></i></p></div>
-      <div class="barra"><p class="fila"><span>ClaveÚnica</span><b data-dato>1,7 s</b></p><p class="riel"><i style="width:20.2%"></i></p></div>
-      <div class="barra"><p class="fila"><span>ChileAtiende</span><b data-dato>1,5 s</b></p><p class="riel"><i style="width:17.9%"></i></p></div>
+      <div class="barra"><p class="fila"><span>ChileAtiende</span><b data-dato>2,3 s</b></p><p class="riel"><i style="width:27.4%"></i></p></div>
     </div>
-    <p class="texto">Fonasa tarda <em>más del triple</em> de lo recomendado. Y se puede: ChileAtiende tarda 1,5 s y ClaveÚnica 1,7 s.</p>
+    <p class="texto">Fonasa tarda <em>más del triple</em> de lo recomendado. Y se puede: ChileAtiende tarda <span data-dato>2,3</span> s.</p>
   </div>
-  <p class="pie mono">Tiempo hasta mostrar el contenido principal, en una simulación de teléfono móvil. PageSpeed Insights, <strong data-dato>9 dic 2026</strong>. Una medición por sitio.</p>
+  <p class="pie mono">Tiempo hasta mostrar el contenido principal, en una simulación de teléfono móvil. PageSpeed Insights, <strong data-dato>12 dic 2026</strong>. Una medición por sitio.</p>
 </section>
 
 <!-- 3. ¿Por qué tarda? -->
@@ -191,60 +202,73 @@ h2{font-size:92px}
   <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>3/11</span></p>
   <div class="cuerpo">
     <h2>¿Por qué tarda?</h2>
-    <p class="texto">La portada pesa <em>casi 3 MB.</em> ChileAtiende pesa 1 MB.</p>
+    <p class="texto">La portada pesa <em>casi 3 MB.</em> Y quien vuelve a entrar descarga de nuevo <em data-dato>1,7 MB</em> que el celular podría haber guardado.</p>
     <div class="pesos">
       <div class="peso mala"><p class="cifra" data-dato>2,9 MB</p><div class="caja" style="height:420px"></div><p class="quien">Fonasa</p></div>
-      <div class="peso"><p class="cifra" data-dato>1,0 MB</p><div class="caja" style="height:143px"></div><p class="quien">ChileAtiende</p></div>
+      <div class="peso"><p class="cifra" data-dato>0,9 MB</p><div class="caja" style="height:134px"></div><p class="quien">ChileAtiende</p></div>
     </div>
   </div>
-  <p class="pie mono">Peso total de la portada, en una simulación de teléfono móvil. PageSpeed Insights, <strong data-dato>9 dic 2026</strong>.</p>
+  <p class="pie mono">Peso total de la portada y estimación de PageSpeed Insights, en una simulación de teléfono móvil, <strong data-dato>12 dic 2026</strong>.</p>
 </section>
 
-<!-- 4. Las fotos -->
-<section class="lamina" id="l4">
+<!-- 4. La idea -->
+<section class="lamina mesa-l" id="l4">
   <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>4/11</span></p>
   <div class="cuerpo">
-    <p class="etiqueta mono">Las fotos</p>
-    <p class="enorme display chica" data-dato>506<small> KB</small></p>
-    <p class="texto">Las imágenes podrían pesar <em>506 KB menos</em> sin que se note la diferencia.</p>
-    <figure class="foto">
-      <img src="recursos/fonasa-real-foto.webp" alt="La foto grande de la portada de fonasa.cl">
-      <figcaption class="mono">La portada abre con una foto a todo el ancho · sitio real, captura del 10 dic 2026</figcaption>
-    </figure>
-    <p class="suave">Un formato más liviano las achica sin perder calidad a la vista.</p>
+    <h2>¿Y si Fonasa fuera una oficina de verdad?</h2>
+    <figure class="cap"><img src="recursos/mesa-hall.webp" alt="El hall del concepto: ventanillas arriba, una mesa abajo y la puerta a las salas"></figure>
+    <p class="texto">Entras al hall y te preguntan <em>qué vienes a hacer.</em></p>
   </div>
-  <p class="pie mono">Estimación de PageSpeed Insights, en una simulación de teléfono móvil, <strong data-dato>9 dic 2026</strong>.</p>
+  <p class="pie mono"><strong>Concepto no oficial de Dicarch.</strong> No tiene relación con Fonasa. Es una maqueta: no hace trámites ni recibe datos.</p>
 </section>
 
-<!-- 5. El código -->
-<section class="lamina" id="l5">
+<!-- 5. Ventanillas -->
+<section class="lamina mesa-l" id="l5">
   <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>5/11</span></p>
   <div class="cuerpo">
-    <p class="etiqueta mono">El código</p>
-    <p class="enorme display" data-dato>467<small> KB</small></p>
-    <p class="texto">El celular descarga <em>467 KB de código</em> que la portada no usa.</p>
-    <p class="suave">Igual tiene que bajarlo y leerlo antes de terminar de cargar.</p>
+    <h2>Cada trámite tiene su ventanilla</h2>
+    <figure class="cap"><img src="recursos/mesa-ventanillas.webp" alt="Cartel de categorías y ventanillas del hall"></figure>
+    <p class="texto">Ordenadas por categoría, <em>como en una oficina.</em> Tocas una y el papel llega a tu mesa.</p>
   </div>
-  <p class="pie mono">Estimación de PageSpeed Insights, en una simulación de teléfono móvil, <strong data-dato>9 dic 2026</strong>.</p>
+  <p class="pie mono"><strong>Concepto no oficial de Dicarch.</strong> No tiene relación con Fonasa.</p>
 </section>
 
-<!-- 6. La espera -->
-<section class="lamina" id="l6">
+<!-- 6. Plano -->
+<section class="lamina mesa-l" id="l6">
   <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>6/11</span></p>
   <div class="cuerpo">
-    <p class="etiqueta mono">La espera</p>
-    <h2>Dos esperas que se pueden evitar</h2>
-    <div class="dos">
-      <div><p class="display" data-dato>1,8 s</p><p>Hay archivos que frenan la primera vista. Sin ellos, la página podría mostrarse hasta 1,8 s antes.</p></div>
-      <div><p class="display" data-dato>1,7 MB</p><p>Quien vuelve a entrar descarga de nuevo 1,7 MB que el celular podría haber guardado.</p></div>
-    </div>
+    <h2>¿Buscas una sucursal?</h2>
+    <figure class="cap plano"><img src="recursos/mesa-plano.webp" alt="Plano de Santiago con Ñuñoa levantada"></figure>
+    <p class="texto">Tocas tu comuna en <em>el plano de Santiago.</em></p>
   </div>
-  <p class="pie mono">Estimaciones de PageSpeed Insights, en una simulación de teléfono móvil, <strong data-dato>9 dic 2026</strong>.</p>
+  <p class="pie mono"><strong>Concepto no oficial de Dicarch.</strong> No tiene relación con Fonasa. El plano es un dibujo para orientarse; las sucursales son de ejemplo.</p>
 </section>
 
-<!-- 7. Antes y después -->
-<section class="lamina l7" id="l7">
+<!-- 7. Papel y carpeta -->
+<section class="lamina mesa-l" id="l7">
   <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>7/11</span></p>
+  <div class="cuerpo">
+    <h2>El papel llega listo a tu mesa</h2>
+    <figure class="cap"><img src="recursos/mesa-papel.webp" alt="El papel de la sucursal sobre la mesa, junto a la carpeta"></figure>
+    <p class="texto">Y lo guardas en tu carpeta <em>como PDF.</em></p>
+  </div>
+  <p class="pie mono"><strong>Concepto no oficial de Dicarch.</strong> No tiene relación con Fonasa. Los datos del papel son de ejemplo.</p>
+</section>
+
+<!-- 8. Sala -->
+<section class="lamina mesa-l" id="l8">
+  <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>8/11</span></p>
+  <div class="cuerpo">
+    <h2>Lo tuyo, en tu sala</h2>
+    <figure class="cap"><img src="recursos/mesa-sala.webp" alt="La sala de beneficiarios con su credencial"></figure>
+    <p class="texto">Entras con tu credencial. <em>Es de demostración:</em> aquí no se pide ningún dato.</p>
+  </div>
+  <p class="pie mono"><strong>Concepto no oficial de Dicarch.</strong> No tiene relación con Fonasa. La persona de la credencial es inventada.</p>
+</section>
+
+<!-- 9. Antes y después -->
+<section class="lamina l7" id="l9">
+  <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>9/11</span></p>
   <div class="cuerpo">
     <h2>Antes y después</h2>
     <div class="ad">
@@ -253,7 +277,7 @@ h2{font-size:92px}
         <figcaption class="pildora mono">Antes · sitio oficial de Fonasa</figcaption>
       </figure>
       <figure class="marco despues-pc">
-        <img src="../../../public/capturas/fonasa-despues.webp" alt="Portada del concepto de Fonasa hecho por Dicarch">
+        <img src="../../../public/capturas/fonasa-despues.webp" alt="El hall del concepto de Fonasa hecho por Dicarch">
         <figcaption class="pildora mono">Después · concepto de Dicarch</figcaption>
       </figure>
     </div>
@@ -261,69 +285,24 @@ h2{font-size:92px}
   <p class="pie mono"><strong>Concepto no oficial de Dicarch.</strong> No tiene relación con Fonasa. Captura del sitio oficial: 10 dic 2026.</p>
 </section>
 
-<!-- 8. Cómo lo haría yo -->
-<section class="lamina l8" id="l8">
-  <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>8/11</span></p>
-  <div class="cuerpo">
-    <h2>Cómo lo haría yo</h2>
-    <div class="junto">
-      <div class="telefono">
-        <img src="recursos/concepto-fonasa.png" alt="Captura del concepto de Fonasa hecho por Dicarch">
-        <p class="sello mono">Concepto no oficial</p>
-      </div>
-      <ol class="lista">
-        <li><span>1</span>Mostrar primero lo importante: los trámites más buscados.</li>
-        <li><span>2</span>Un plan B a la vista cuando el sistema falla.</li>
-        <li><span>3</span>Sin fotos pesadas: íconos dibujados con pocas líneas.</li>
-        <li><span>4</span>Cargar solo el código que se usa.</li>
-      </ol>
-    </div>
-    <p class="url mono">conceptos.dicarch.com/fonasa</p>
-  </div>
-  <p class="pie mono"><strong>Concepto no oficial de Dicarch.</strong> No tiene relación con Fonasa. Es una maqueta: no hace trámites ni recibe datos.</p>
-</section>
-
-<!-- 9. Por dentro -->
-<section class="lamina l9" id="l9">
-  <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>9/11</span></p>
-  <div class="cuerpo">
-    <h2>Y por dentro, todo a mano</h2>
-    <div class="fila-tel tres">
-      <figure>
-        <div class="telefono"><img src="recursos/concepto-tramites.png" alt="Trámites ordenados por tema"></div>
-        <figcaption><b>Trámites</b>Ordenados por tema, sin buscar en una lista larga.</figcaption>
-      </figure>
-      <figure>
-        <div class="telefono"><img src="recursos/concepto-asistente.png" alt="Asistente con preguntas simples"></div>
-        <figcaption><b>¿Cuál era?</b>Preguntas simples para quien no sabe qué trámite necesita.</figcaption>
-      </figure>
-      <figure>
-        <div class="telefono"><img src="recursos/concepto-sucursales.png" alt="Sucursales con horario"></div>
-        <figcaption><b>Sucursales</b>Por región y comuna, con su horario y si está abierta ahora.</figcaption>
-      </figure>
-    </div>
-  </div>
-  <p class="pie mono"><strong>Concepto no oficial de Dicarch.</strong> Las sucursales de la maqueta son datos de ejemplo.</p>
-</section>
-
-<!-- 10. Para todos -->
+<!-- 10. Celular -->
 <section class="lamina l10" id="l10">
   <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>10/11</span></p>
   <div class="cuerpo">
-    <h2>Que se lea bien</h2>
+    <h2>También en el celular</h2>
     <div class="fila-tel dos-tel">
       <figure>
-        <div class="telefono"><img src="recursos/concepto-letra.png" alt="Ficha de trámite con la letra más grande"></div>
-        <figcaption><b>Letra A++</b>Tres tamaños de letra, a un toque.</figcaption>
+        <div class="telefono"><img src="recursos/mesa-cel-claro.webp" alt="El hall del concepto en el celular, modo claro"></div>
+        <figcaption><b>Modo claro</b>La misma oficina, a una mano.</figcaption>
       </figure>
       <figure>
-        <div class="telefono"><img src="recursos/concepto-oscuro.png" alt="Portada del concepto en modo oscuro"></div>
+        <div class="telefono"><img src="recursos/mesa-cel-oscuro.webp" alt="El hall del concepto en el celular, modo oscuro"></div>
         <figcaption><b>Modo oscuro</b>Se recuerda para la próxima visita.</figcaption>
       </figure>
     </div>
     <div class="medida">
-      <p><strong data-dato>0,8 s · 33 KB</strong></p>
-      <p>Lo que tardó y pesó la portada de esta maqueta, en una simulación de teléfono móvil (PageSpeed Insights, <span data-dato>10 dic 2026</span>). No la comparo con el sitio real: la maqueta no tiene el sistema de Fonasa detrás.</p>
+      <p><strong data-dato>0,9 s · 53 KB</strong></p>
+      <p>Lo que tardó y pesó el hall de esta maqueta, en una simulación de teléfono móvil (PageSpeed Insights, <span data-dato>12 dic 2026</span>). No la comparo con el sitio real: la maqueta no tiene el sistema de Fonasa detrás.</p>
     </div>
   </div>
   <p class="pie mono"><strong>Concepto no oficial de Dicarch.</strong> No tiene relación con Fonasa.</p>
@@ -334,11 +313,11 @@ h2{font-size:92px}
   <p class="tope mono"><span><b>Dicarch</b> · Fonasa</span><span>11/11</span></p>
   <div class="cuerpo">
     <img class="logo" src="recursos/logo-dicarch.webp" alt="Logo de Dicarch">
-    <h2>¿Tu tienda online también tarda en cargar?</h2>
-    <p class="texto">Mídela gratis, con la misma herramienta que usé para Fonasa.</p>
-    <p class="boton">binker.dicarch.com</p>
+    <h2>Ve el concepto completo</h2>
+    <p class="boton">conceptos.dicarch.com/fonasa</p>
+    <p class="texto">¿Tu página también tarda? Mídela gratis en <em>binker.dicarch.com</em>.</p>
   </div>
-  <p class="pie mono">Dicarch mejora la velocidad y el diseño de sitios web. <strong>dicarch.com</strong></p>
+  <p class="pie mono">Software de acceso universal. <strong>dicarch.com</strong></p>
 </section>
 
 </body>

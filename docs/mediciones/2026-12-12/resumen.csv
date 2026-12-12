@@ -1,0 +1,4 @@
+dominio,woocommerce_detectado,puntaje,lcp_s,tbt_ms,cls,peso_total_kb,peso_js_kb,hallazgo_principal,error
+fonasa.cl,no se pudo revisar,49,8.4,380,0.003,2991,1187,"Los clientes que vuelven descargan todo de nuevo: Hay 1,7 MB que el teléfono podría guardar desde la primera visita, pero tu tienda le pide descargarlos otra vez.",
+chileatiende.gob.cl,no se pudo revisar,95,2.3,79,0.063,952,579,"Los clientes que vuelven descargan todo de nuevo: Hay 357 KB que el teléfono podría guardar desde la primera visita, pero tu tienda le pide descargarlos otra vez.",
+conceptos.dicarch.com/fonasa,,100,0.9,0,0,53,12,"Maqueta del concepto (hall). Medida con binker.dicarch.com /api/audit, 2026-12-12T21:20:47Z",

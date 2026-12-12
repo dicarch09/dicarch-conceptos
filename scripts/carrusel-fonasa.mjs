@@ -1,34 +1,34 @@
-// OJO (11 dic 2026): este script captura rutas del concepto anterior, que se
-// reemplazó por el formato mesa (docs/fonasa-mesa.md). Hay que actualizarlo
-// antes de volver a generar el carrusel.
-//
-// Genera las láminas del carrusel de Fonasa (1080×1350, PNG) en
+// Genera el carrusel de Fonasa en formato mesa (1080×1350, PNG) en
 // docs/instagram/fonasa/. Uso, después de `npm run build`:
 //
 //   node scripts/carrusel-fonasa.mjs
 //
-// 1. Saca capturas del concepto desde dist/, en tamaño de celular, y las
-//    guarda en docs/instagram/fonasa/recursos/concepto-*.png:
-//    portada, trámites por tema, asistente, sucursales, letra A++ y modo oscuro.
-// 2. Convierte cada <section class="lamina"> de laminas.html en lamina-N.png.
+// 1. Saca capturas del concepto desde dist/ y las guarda en
+//    docs/instagram/fonasa/recursos/mesa-*.webp: el hall, el cartel de las
+//    ventanillas, el plano de Santiago con una comuna levantada, el papel en la
+//    mesa con la carpeta, la sala del beneficiario y el celular claro y oscuro.
+// 2. Convierte cada <section class="lamina"> de laminas.html en lamina-N.png
+//    (scripts/laminas.mjs).
 //
-// Las capturas del sitio real (recursos/fonasa-real-*.webp) las mandó el dueño:
-// la red del entorno no abre fonasa.cl. La del "antes y después" de PC sale de
-// public/capturas/ (`npm run capturas`).
+// Las capturas del sitio real (recursos/fonasa-real-*.webp) las mandó el dueño
+// el 10 de diciembre de 2026: la red del entorno no abre www.fonasa.gob.cl.
+// El "antes y después" sale de public/capturas/ (`npm run capturas`).
 //
-// Necesita Playwright con Chromium (no es dependencia del sitio, para no
-// sumarlo al build de Railway).
+// Necesita Playwright con Chromium y Pillow (python3) para pasar a WebP; no son
+// dependencias del sitio, para no sumarlas al build de Railway.
 import { createRequire } from 'node:module';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { crearServidor } from '../server.mjs';
 
 const require = createRequire(import.meta.url);
-const { chromium } = require('playwright');
+const { chromium, devices } = require('playwright');
 
 const raiz = fileURLToPath(new URL('..', import.meta.url));
 const carpeta = path.join(raiz, 'docs/instagram/fonasa');
+const recursos = path.join(carpeta, 'recursos');
 if (!fs.existsSync(path.join(raiz, 'dist/fonasa/index.html'))) {
   console.error('Falta dist/: corre primero `npm run build`.');
   process.exit(1);
@@ -38,61 +38,78 @@ const servidor = crearServidor();
 await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok));
 const base = `http://127.0.0.1:${servidor.address().port}`;
 const navegador = await chromium.launch();
+const tmp = fs.mkdtempSync(path.join(fs.realpathSync('/tmp'), 'carrusel-'));
+
+/** Guarda una captura PNG como WebP en recursos/. */
+const webp = (png, nombre) =>
+  execFileSync('python3', ['-c', 'import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2],quality=88)', png, path.join(recursos, `${nombre}.webp`)]);
+
+const credencial = (ctx) =>
+  ctx.addInitScript(() => {
+    try {
+      sessionStorage.setItem('mz-ident', JSON.stringify({ rol: 'beneficiario', tramo: 'B' }));
+    } catch {}
+  });
+
+async function escritorio({ ruta, nombre, cred = false, antes, elemento }) {
+  const ctx = await navegador.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
+  if (cred) await credencial(ctx);
+  const p = await ctx.newPage();
+  await p.goto(base + ruta, { waitUntil: 'networkidle' });
+  await p.evaluate(() => document.fonts.ready);
+  if (antes) await antes(p);
+  await p.waitForTimeout(400);
+  const png = path.join(tmp, `${nombre}.png`);
+  if (elemento) await (await p.$(elemento)).screenshot({ path: png });
+  else await p.screenshot({ path: png });
+  webp(png, nombre);
+  await ctx.close();
+}
+
+async function celular({ ruta, nombre, tema }) {
+  const ctx = await navegador.newContext({ ...devices['Pixel 7'], reducedMotion: 'reduce', colorScheme: tema === 'oscuro' ? 'dark' : 'light' });
+  const p = await ctx.newPage();
+  await p.goto(base + ruta, { waitUntil: 'networkidle' });
+  await p.evaluate(() => document.fonts.ready);
+  await p.waitForTimeout(400);
+  const png = path.join(tmp, `${nombre}.png`);
+  await p.screenshot({ path: png });
+  webp(png, nombre);
+  await ctx.close();
+}
 
 try {
-  // 1. Capturas del concepto, como se ven en un celular, con la franja arriba.
-  // El reloj queda fijo un martes a las 11:00 (hora de Chile) para que la
-  // sucursal de ejemplo salga "Abierta ahora" siempre igual.
-  const capturas = [
-    { nombre: 'concepto-fonasa', ruta: '/fonasa' },
-    { nombre: 'concepto-tramites', ruta: '/fonasa/tramites' },
-    { nombre: 'concepto-asistente', ruta: '/fonasa/asistente' },
-    { nombre: 'concepto-sucursales', ruta: '/fonasa/sucursales/metropolitana/santiago' },
-    { nombre: 'concepto-letra', ruta: '/fonasa/tramite/licencia', letra: '2', bajar: '.tr-volver' },
-    { nombre: 'concepto-oscuro', ruta: '/fonasa', tema: 'oscuro' },
-  ];
-  for (const c of capturas) {
-    const cel = await navegador.newContext({
-      viewport: { width: 390, height: 690 },
-      deviceScaleFactor: 3,
-      isMobile: true,
-      hasTouch: true,
-      reducedMotion: 'reduce',
-      colorScheme: 'light',
-      timezoneId: 'America/Santiago',
-    });
-    await cel.addInitScript(({ tema, letra }) => {
-      localStorage.setItem('tema', tema);
-      if (letra) localStorage.setItem('letra', letra);
-    }, { tema: c.tema ?? 'claro', letra: c.letra });
-    const p = await cel.newPage();
-    await p.clock.setFixedTime(new Date('2026-12-15T11:00:00-03:00'));
-    await p.goto(`${base}${c.ruta}`, { waitUntil: 'networkidle' });
-    await p.evaluate(() => document.fonts.ready);
-    // Con letra A++ la cabecera llena la pantalla: se baja hasta el contenido.
-    if (c.bajar) await p.evaluate((sel) => window.scrollTo(0, document.querySelector(sel).getBoundingClientRect().top + scrollY - document.querySelector('.franja').offsetHeight - 12), c.bajar);
-    await p.waitForTimeout(300);
-    await p.screenshot({ path: path.join(carpeta, `recursos/${c.nombre}.png`) });
-    await cel.close();
-  }
-
-  // 2. Láminas.
-  const ctx = await navegador.newContext({ viewport: { width: 1160, height: 1430 }, deviceScaleFactor: 1 });
-  const hoja = await ctx.newPage();
-  await hoja.goto(pathToFileURL(path.join(carpeta, 'laminas.html')).href, { waitUntil: 'load' });
-  await hoja.evaluate(() => document.fonts.ready);
-  const faltan = await hoja.evaluate(() =>
-    ['500 20px Chillax', '400 20px Satoshi', '400 20px "JetBrains Mono"'].filter((f) => !document.fonts.check(f)),
-  );
-  if (faltan.length) throw new Error(`No cargaron las fuentes: ${faltan.join(', ')}`);
-  const laminas = await hoja.locator('section.lamina').all();
-  for (const [i, l] of laminas.entries()) {
-    const salida = path.join(carpeta, `lamina-${i + 1}.png`);
-    await l.screenshot({ path: salida });
-    console.log('ok', path.relative(raiz, salida));
-  }
-  await ctx.close();
+  await escritorio({ ruta: '/fonasa', nombre: 'mesa-hall' });
+  await escritorio({ ruta: '/fonasa', nombre: 'mesa-ventanillas', elemento: '.mz-muro' });
+  await escritorio({
+    ruta: '/fonasa/atencion/sucursales',
+    nombre: 'mesa-plano',
+    elemento: '.mz-plano',
+    // El mouse sobre Ñuñoa: la comuna se levanta y dice su nombre.
+    antes: async (p) => {
+      const c = await p.$('#cont .mz-cm[aria-label="Ñuñoa"]');
+      await c.scrollIntoViewIfNeeded();
+      await p.waitForTimeout(200);
+      await c.hover();
+    },
+  });
+  await escritorio({
+    ruta: '/fonasa/atencion/sucursales',
+    nombre: 'mesa-papel',
+    elemento: '#mesa',
+    antes: async (p) => {
+      await p.click('#cont .mz-cm[aria-label="Ñuñoa"]');
+      await p.waitForSelector('#cont [data-pdf]');
+      await p.mouse.move(0, 0);
+    },
+  });
+  await escritorio({ ruta: '/fonasa/sala/beneficiario', nombre: 'mesa-sala', cred: true });
+  await celular({ ruta: '/fonasa', nombre: 'mesa-cel-claro', tema: 'claro' });
+  await celular({ ruta: '/fonasa', nombre: 'mesa-cel-oscuro', tema: 'oscuro' });
 } finally {
   await navegador.close();
   servidor.close();
+  fs.rmSync(tmp, { recursive: true, force: true });
 }
+
+execFileSync(process.execPath, [path.join(raiz, 'scripts/laminas.mjs'), carpeta], { stdio: 'inherit' });
