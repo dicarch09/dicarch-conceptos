@@ -1,0 +1,316 @@
+<!doctype html>
+<!--
+  Carrusel de presentación de Dicarch para Instagram y TikTok: 10 láminas de
+  1080×1350. Texto aprobado por el dueño el 12 de diciembre de 2026 (salió de
+  una entrevista con él). Se convierten en PNG con:
+
+    node scripts/laminas.mjs docs/instagram/dicarch
+
+  Recursos: la foto con Tony la mandó el dueño (va movida a propósito, él la
+  eligió para la portada); el logo de Dicarch lo dibujó Cadita; la captura de
+  la mesa sale de /fonasa y trae la franja de concepto no oficial.
+  Reglas: primera persona ("soy"), sin dar a entender equipo ni clientes que no
+  existen, sin cifras.
+-->
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>Presentación de Dicarch</title>
+<style>
+@font-face{font-family:"Chillax";src:url("../../../public/fonts/chillax-500.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"Satoshi";src:url("../../../public/fonts/satoshi-400.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"JetBrains Mono";src:url("../../../public/fonts/jetbrains-mono-400.woff2") format("woff2");font-weight:400}
+:root{--void:#05060b;--deep:#0b0e1a;--cyan:#6fe3ff;--rose:#ff5fa8;--violet:#8b6bff;--star:#fff;--muted:#7a8199;
+  --ink:color-mix(in oklab,var(--muted) 45%,var(--star));--borde:color-mix(in oklab,var(--star) 14%,transparent)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:"Satoshi",sans-serif;color:var(--ink);display:grid;gap:40px;padding:40px;justify-content:center}
+h1,h2,.display{font-family:"Chillax",sans-serif;font-weight:500;color:var(--star);letter-spacing:-.02em;line-height:1.04}
+.mono{font-family:"JetBrains Mono",monospace}
+
+.lamina{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--void);display:flex;flex-direction:column;padding:72px 84px 64px}
+.lamina::before{content:"";position:absolute;inset:-10%;z-index:0;background:
+  radial-gradient(42% 30% at 18% 12%,color-mix(in oklab,var(--cyan) 15%,transparent),transparent 70%),
+  radial-gradient(40% 32% at 88% 40%,color-mix(in oklab,var(--violet) 18%,transparent),transparent 68%),
+  radial-gradient(46% 30% at 40% 96%,color-mix(in oklab,var(--rose) 13%,transparent),transparent 66%)}
+.lamina::after{content:"";position:absolute;inset:0;z-index:0;opacity:.6;background-image:
+  radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 68% 12%,#fff,transparent),
+  radial-gradient(2px 2px at 84% 58%,#fff,transparent),radial-gradient(1.5px 1.5px at 32% 74%,#fff,transparent),
+  radial-gradient(1.5px 1.5px at 52% 38%,#fff,transparent),radial-gradient(2px 2px at 22% 92%,#fff,transparent),
+  radial-gradient(1.5px 1.5px at 92% 86%,#fff,transparent),radial-gradient(1.5px 1.5px at 6% 52%,#fff,transparent);background-size:540px 540px}
+.lamina>*{position:relative;z-index:1}
+
+.tope{display:flex;justify-content:space-between;align-items:center;font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.marca{display:flex;align-items:center;gap:14px;color:var(--star)}
+.marca img{width:44px;height:44px}
+.cuerpo{flex:1;display:flex;flex-direction:column;justify-content:center;gap:44px}
+.pie{font-size:24px;line-height:1.4;color:var(--ink);border-top:1px solid var(--borde);padding-top:26px;display:flex;justify-content:space-between}
+.desliza{color:var(--cyan);letter-spacing:.06em}
+
+.etiqueta{font-size:28px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:118px}
+h2{font-size:88px}
+.brillo{background:linear-gradient(90deg,var(--cyan),var(--violet) 50%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.texto{font-size:46px;line-height:1.32;color:var(--star)}
+.texto em{font-style:normal;color:var(--rose)}
+.suave{font-size:38px;line-height:1.38;color:var(--ink)}
+
+/* 1: portada con la foto */
+.l1 .cuerpo{gap:56px;justify-content:center}
+.l1 .fila{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.polaroid{flex:none;width:460px;padding:22px 22px 18px;background:#f4f1ea;border-radius:6px;transform:rotate(3deg);box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
+.polaroid p{font-family:"JetBrains Mono",monospace;font-size:26px;color:#3a3d48;text-align:center;padding-top:14px}
+.l1 .hola{padding-bottom:30px}
+.l1 .hola em{font-style:normal}
+.gancho{font-size:100px}
+
+/* 2: galería de recuerdos */
+.l2 .cuerpo{gap:32px}
+.l2 .texto{font-size:38px}
+.l2 .suave{font-size:36px}
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.foto{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid var(--borde);background:var(--deep)}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto span{position:absolute;left:14px;bottom:12px;font-family:"JetBrains Mono",monospace;font-size:22px;color:var(--star);background:rgba(5,6,11,.7);padding:4px 12px;border-radius:999px}
+.foto.blanca{background:#fff}
+.foto.blanca img{object-fit:contain}
+.foto.blanca span{top:12px;bottom:auto}
+.foto img.abajo{object-fit:cover;object-position:center bottom}
+.foto.falta{border:2px dashed color-mix(in oklab,var(--cyan) 50%,transparent);display:grid;place-items:center}
+.foto.falta span{position:static;background:none;color:var(--cyan)}
+.rosa{font-weight:400;color:var(--rose)}
+
+/* 3: ejemplo */
+.l3 .cuerpo{gap:34px}
+.ejemplo{display:grid;grid-template-columns:380px 1fr;gap:32px;align-items:center}
+.ejemplo .suave{font-size:30px}
+.rosa-em{font-style:normal;color:var(--rose)}
+.l3 .cita{font-size:88px}
+
+/* 2 y 3 */
+.grande{font-size:96px;color:var(--rose)}
+.cita{font-size:100px;line-height:1.06}
+.raya{width:120px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--rose))}
+
+/* 4: para quién */
+.quienes{display:grid;gap:22px}
+.quien{display:flex;align-items:center;gap:28px;padding:30px 34px;border:1px solid var(--borde);border-radius:24px;background:color-mix(in oklab,var(--deep) 80%,transparent);font-size:40px;color:var(--star)}
+.quien .ico{flex:none;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:color-mix(in oklab,var(--cyan) 16%,transparent);color:var(--cyan)}
+.quien:nth-child(2) .ico{background:color-mix(in oklab,var(--violet) 20%,transparent);color:#b9a8ff}
+.quien:nth-child(3) .ico{background:color-mix(in oklab,var(--rose) 18%,transparent);color:var(--rose)}
+.quien svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* 5: la mesa */
+.l5 .cuerpo{gap:36px}
+.captura{border-radius:22px;overflow:hidden;border:1px solid var(--borde);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.captura img{display:block;width:100%}
+.nota{font-size:24px;line-height:1.4;color:var(--ink)}
+
+.h2-chica{font-size:80px}
+
+/* 6: pasos */
+.pasos{display:grid;gap:26px;list-style:none;counter-reset:p}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:84px 1fr;align-items:center;gap:30px;font-size:42px;line-height:1.28;color:var(--star)}
+.pasos li::before{content:counter(p);font-family:"Chillax",sans-serif;font-size:44px;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--cyan);color:var(--cyan)}
+.pasos li:last-child::before{border-color:var(--rose);color:var(--rose)}
+
+/* 7 */
+.caja{padding:36px 40px;border-radius:24px;border:1px solid color-mix(in oklab,var(--rose) 40%,transparent);background:color-mix(in oklab,var(--rose) 8%,transparent);font-size:38px;line-height:1.36;color:var(--star)}
+.caja b{font-weight:400;color:var(--rose)}
+
+/* 8: proyectos */
+.proyectos{display:grid;gap:18px}
+.l8 .cuerpo{gap:34px}
+.l8 h2{font-size:80px}
+.proyecto{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;padding:16px 28px 16px 16px;border:1px solid var(--borde);border-radius:24px;background:color-mix(in oklab,var(--deep) 80%,transparent)}
+.proyecto h3{font-family:"Chillax",sans-serif;font-weight:500;font-size:46px;color:var(--star);display:flex;align-items:center;gap:18px}
+.proyecto p{font-size:31px;line-height:1.32;color:var(--ink);margin-top:6px}
+.chip{font-family:"JetBrains Mono",monospace;font-size:20px;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px;border:1px solid currentColor;color:var(--cyan)}
+.chip.prueba{color:var(--rose)}
+
+.proyecto>img,.foto.mini{width:240px;aspect-ratio:16/10;object-fit:cover;border-radius:14px;border:1px solid var(--borde)}
+.proyecto>img.cadi{object-position:center 35%}
+
+/* 9: el nombre */
+.nombre{font-size:200px;line-height:1;letter-spacing:-.03em}
+.nombre .dic{color:var(--rose)}
+.nombre .arch{color:var(--cyan)}
+.partes{display:grid;gap:34px}
+.parte{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:start;font-size:40px;line-height:1.34;color:var(--star)}
+.parte b{font-family:"Chillax",sans-serif;font-weight:500;font-size:56px;line-height:1.1}
+.parte:first-child b{color:var(--rose)}
+.parte:last-child b{color:var(--cyan)}
+.logo-firma{display:flex;align-items:center;gap:26px;font-size:28px;color:var(--ink)}
+.logo-firma img{width:120px;height:120px}
+
+.amor{position:absolute;top:70px;right:0;width:280px;height:128px;filter:drop-shadow(0 0 22px color-mix(in oklab,var(--rose) 40%,transparent))}
+.l9 .cuerpo{position:relative}
+
+/* 10: cierre */
+.l10 .cuerpo{align-items:flex-start}
+.l10 .logo{width:200px;height:200px}
+.enlaces{display:grid;gap:14px;font-size:34px;color:var(--cyan)}
+.boton{display:inline-flex;align-items:center;gap:18px;padding:26px 40px;border-radius:999px;background:var(--cyan);color:var(--void);font-size:40px}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="lamina l1">
+  <div class="tope"><span class="marca"><img src="recursos/logo-dicarch.webp" alt="">Dicarch</span><span>1 / 10</span></div>
+  <div class="cuerpo">
+    <h1 class="gancho">Tu teléfono no está viejo.<br><span class="brillo">Las páginas están pesadas.</span></h1>
+    <div class="fila">
+      <p class="texto hola">Buenas, soy Ricardo. Hago <em class="brillo">software de acceso universal.</em></p>
+      <figure class="polaroid">
+        <img src="recursos/ricardo-y-tony.webp" alt="Ricardo con su gato Tony">
+        <p>Tony y yo</p>
+      </figure>
+    </div>
+  </div>
+  <div class="pie"><span>dicarch.com</span><span class="desliza">Desliza →</span></div>
+</section>
+
+<!-- 2 -->
+<section class="lamina l2">
+  <div class="tope"><span class="marca"><img src="recursos/logo-dicarch.webp" alt="">Dicarch</span><span>2 / 10</span></div>
+  <div class="cuerpo">
+    <p class="etiqueta">Cuando era chico</p>
+    <p class="texto"><em>Mario Party DS</em> metía minijuegos en 3D en una consola de bolsillo con muy poca potencia. <em>RollerCoaster Tycoon</em> simulaba parques enteros llenos de gente, programado casi todo en ensamblador. Y <em>Spore</em> y <em>Portal 2</em> corrían en computadores modestos.</p>
+    <div class="galeria">
+      <figure class="foto"><img src="recursos/mario-party-ds.webp" alt="Minijuego de fútbol de Mario Party DS"><span>Mario Party DS</span></figure>
+      <figure class="foto"><img src="recursos/spore.webp" alt="Galaxia de Spore"><span>Spore</span></figure>
+      <figure class="foto"><img src="recursos/rollercoaster-tycoon.webp" alt="Parque de diversiones en RollerCoaster Tycoon"><span>RollerCoaster Tycoon</span></figure>
+      <figure class="foto"><img src="recursos/portal-2.webp" alt="Escena de Portal 2"><span>Portal 2</span></figure>
+    </div>
+    <p class="suave">Hoy, a veces necesitas un teléfono caro solo para abrir una página. <b class="rosa">¿Qué pasó?</b></p>
+  </div>
+  <div class="pie"><span>dicarch.com</span><span class="desliza">→</span></div>
+</section>
+
+<!-- 3 -->
+<section class="lamina l3">
+  <div class="tope"><span class="marca"><img src="recursos/logo-dicarch.webp" alt="">Dicarch</span><span>3 / 10</span></div>
+  <div class="cuerpo">
+    <h2>Se soltó la mano.</h2>
+    <p class="suave">Se hace software sin preguntarse si hay una forma más liviana. Y el que no tiene un equipo caro, queda fuera.</p>
+    <div class="ejemplo">
+      <figure class="foto"><img src="recursos/league-of-legends.webp" alt="Arte de League of Legends"></figure>
+      <p class="suave">Hasta <em class="rosa-em">League of Legends</em>: su cliente, el menú donde eliges partida, es una página web por dentro. En 2021, Riot reconoció que se iba comiendo la memoria, y casi la mitad de esos cierres pasaban en PCs antiguos.</p>
+    </div>
+    <div class="raya"></div>
+    <p class="display cita">La segregación no tiene por qué llegar a <span class="brillo">lo digital.</span></p>
+  </div>
+  <div class="pie"><span>dicarch.com</span><span class="desliza">→</span></div>
+</section>
+
+<!-- 4 -->
+<section class="lamina l4">
+  <div class="tope"><span class="marca"><img src="recursos/logo-dicarch.webp" alt="">Dicarch</span><span>4 / 10</span></div>
+  <div class="cuerpo">
+    <p class="etiqueta">Dicarch es la alternativa</p>
+    <h2>Cosas increíbles, en el teléfono que <span class="brillo">de verdad tienes.</span></h2>
+    <div class="quienes">
+      <div class="quien"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20v-3M9 20v-7M14 20v-11M19 20V4" opacity=".35"/><path d="M4 20v-3M9 20v-7"/></svg></span>Para quien tiene mala señal.</div>
+      <div class="quien"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V4.5a1.5 1.5 0 0 1 3 0v6m0-1a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7l-2.6-4a1.5 1.5 0 0 1 2.4-1.8L9 15"/></svg></span>Para quien recién está aprendiendo a usar internet.</div>
+      <div class="quien"><span class="ico"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></span>Y para quien sabe tanto que quiere hacerlo todo en menos clics.</div>
+    </div>
+  </div>
+  <div class="pie"><span>dicarch.com</span><span class="desliza">→</span></div>
+</section>
+
+<!-- 5 -->
+<section class="lamina l5">
+  <div class="tope"><span class="marca"><img src="recursos/logo-dicarch.webp" alt="">Dicarch</span><span>5 / 10</span></div>
+  <div class="cuerpo">
+    <h2 class="h2-chica">Que la página se adapte a ti,<br><span class="brillo">no tú a ella.</span></h2>
+    <p class="suave">Por eso hago páginas que se usan como el mundo real: una oficina, una mesa, un papel.</p>
+    <figure class="captura"><img src="recursos/fonasa-mesa.webp" alt="Concepto de Fonasa como una oficina con ventanillas y una mesa"></figure>
+    <p class="nota">Fonasa en una mesa: concepto no oficial de Dicarch. No tiene relación con Fonasa.</p>
+  </div>
+  <div class="pie"><span>conceptos.dicarch.com</span><span class="desliza">→</span></div>
+</section>
+
+<!-- 6 -->
+<section class="lamina l6">
+  <div class="tope"><span class="marca"><img src="recursos/logo-dicarch.webp" alt="">Dicarch</span><span>6 / 10</span></div>
+  <div class="cuerpo">
+    <h2>Cómo trabajo</h2>
+    <ol class="pasos">
+      <li>Mides tu página, gratis.</li>
+      <li>Te muestro un prototipo de tu página nueva.</li>
+      <li>Lo pulimos juntos, prototipo a prototipo.</li>
+      <li>Entrego por fases: no pasamos a la siguiente hasta que apruebes la anterior.</li>
+    </ol>
+  </div>
+  <div class="pie"><span>dicarch.com</span><span class="desliza">→</span></div>
+</section>
+
+<!-- 7 -->
+<section class="lamina l7">
+  <div class="tope"><span class="marca"><img src="recursos/logo-dicarch.webp" alt="">Dicarch</span><span>7 / 10</span></div>
+  <div class="cuerpo">
+    <h2>No te digo <span class="brillo">que no.</span></h2>
+    <p class="texto">¿Tu video pesa mucho? Busco cómo hacerlo liviano: más chico, o recreado en un formato que cargue al tiro.</p>
+    <p class="caja"><b>Lo que sí rechazo:</b> lo ilegal, y nada que engañe a quien usa la página.</p>
+  </div>
+  <div class="pie"><span>dicarch.com</span><span class="desliza">→</span></div>
+</section>
+
+<!-- 8 -->
+<section class="lamina l8">
+  <div class="tope"><span class="marca"><img src="recursos/logo-dicarch.webp" alt="">Dicarch</span><span>8 / 10</span></div>
+  <div class="cuerpo">
+    <h2>Lo que estoy construyendo</h2>
+    <div class="proyectos">
+      <div class="proyecto"><img src="recursos/binker-banner.webp" alt=""><div><h3>Binker</h3><p>Mide gratis qué tan rápido carga tu sitio.</p></div></div>
+      <div class="proyecto"><img src="recursos/conceptos-banner.webp" alt=""><div><h3>Conceptos</h3><p>Sitios del Estado rediseñados (no oficiales).</p></div></div>
+      <div class="proyecto"><img src="recursos/grs-banner.webp" alt=""><div><h3>GRS</h3><p>Una liga de duelos de Geometry Dash.</p></div></div>
+      <div class="proyecto"><img class="cadi" src="recursos/caditask.webp" alt=""><div><h3>Caditask <span class="chip prueba">en prueba</span></h3><p>Cuidas una llama con misiones diarias, junto a tu mascota y tus amigos.</p></div></div>
+    </div>
+  </div>
+  <div class="pie"><span>dicarch.com</span><span class="desliza">→</span></div>
+</section>
+
+<!-- 9 -->
+<section class="lamina l9">
+  <div class="tope"><span class="marca"><img src="recursos/logo-dicarch.webp" alt="">Dicarch</span><span>9 / 10</span></div>
+  <div class="cuerpo">
+    <svg class="amor" viewBox="0 0 240 110" aria-hidden="true">
+      <path d="M14 24 L22 50 Q16 62 17 72 Q21 98 46 99 Q71 98 75 72 Q76 62 70 50 L78 24 L59 42 Q46 38 33 42 Z" fill="#fff"/>
+      <g fill="#fff">
+        <ellipse cx="176" cy="44" rx="8.5" ry="17" transform="rotate(-8 176 44)"/>
+        <ellipse cx="162" cy="26" rx="8" ry="15" transform="rotate(-62 162 26)"/>
+        <ellipse cx="202" cy="30" rx="9" ry="30" transform="rotate(16 202 30)"/>
+        <ellipse cx="188" cy="76" rx="29" ry="25"/>
+      </g>
+      <path d="M120 82 C102 69 106 54 115 55 Q120 56 120 61 Q120 56 125 55 C134 54 138 69 120 82 Z" fill="var(--rose)"/>
+      <g fill="#2a1b20"><circle cx="34" cy="72" r="6.5"/><circle cx="58" cy="72" r="6.5"/><circle cx="177" cy="76" r="6.5"/><circle cx="199" cy="76" r="6.5"/></g>
+      <g fill="#fff"><circle cx="36" cy="70" r="2.1"/><circle cx="60" cy="70" r="2.1"/><circle cx="179" cy="74" r="2.1"/><circle cx="201" cy="74" r="2.1"/></g>
+    </svg>
+    <p class="etiqueta">¿Por qué “Dicarch”?</p>
+    <p class="display nombre"><span class="dic">Dic</span><span class="arch">arch</span></p>
+    <div class="partes">
+      <p class="parte"><b>Dic</b><span>de Dicado, como me dice Cadita, mi pareja.</span></p>
+      <p class="parte"><b>arch</b><span>de arquitectura: pensar los programas desde sus cimientos.</span></p>
+    </div>
+    <p class="logo-firma"><img src="recursos/logo-dicarch.webp" alt="Logo de Dicarch">El logo lo dibujó Cadita.</p>
+  </div>
+  <div class="pie"><span>dicarch.com</span><span class="desliza">→</span></div>
+</section>
+
+<!-- 10 -->
+<section class="lamina l10">
+  <div class="tope"><span class="marca"><img src="recursos/logo-dicarch.webp" alt="">Dicarch</span><span>10 / 10</span></div>
+  <div class="cuerpo">
+    <img class="logo" src="recursos/logo-dicarch.webp" alt="Logo de Dicarch">
+    <h2>¿Quieres que tu página llegue a <span class="brillo">más gente?</span></h2>
+    <p class="texto">Mídela gratis y escríbeme por mensaje directo.</p>
+    <span class="boton mono">binker.dicarch.com</span>
+    <div class="enlaces mono"><span>dicarch.com</span><span>conceptos.dicarch.com</span></div>
+  </div>
+  <div class="pie"><span>Software de acceso universal</span><span>Dicarch</span></div>
+</section>
+
+</body>
+</html>

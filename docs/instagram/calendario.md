@@ -2,7 +2,8 @@
 
 Una publicación por semana. Por cada dos publicaciones del Estado va una de comercio.
 
-1. **Semana del 15 de diciembre de 2026:** Fonasa, carrusel ("8,4 segundos"). Guion en `carrusel-fonasa.md`.
+0. **Primera publicación: presentación de Dicarch**, carrusel de 10 láminas, que se fija arriba del perfil. Texto, pie y guion del video en `presentacion-dicarch.md`; láminas en `dicarch/`.
+1. **Semana del 15 de diciembre de 2026, dos o tres días después de la presentación:** Fonasa, carrusel. Hay que rehacerlo con la mesa (el actual muestra el concepto anterior). Guion antiguo en `carrusel-fonasa.md`.
 2. **Semana del 22 de diciembre:** SII, reel. Grabación de la portada moviéndose al cargar, más el concepto de portada por tareas.
 3. **Semana del 29 de diciembre:** comercio, carrusel. Medición de una tienda online chilena **sin nombrarla**: qué le pasa a un cliente que espera 8 s.
 4. **Primera semana de enero de 2027:** DEMRE, carrusel educativo: "Rápido no es lo mismo que aguantar a todos al mismo tiempo". Va cerca de la entrega de resultados de la PAES; falta confirmar esa fecha.
