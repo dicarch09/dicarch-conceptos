@@ -601,13 +601,15 @@ html[data-tema=oscuro]{--m-muro:#1d2530;--m-muro-2:#18202a;--m-muro-lado:#141b24
   /* La mesa a lo ancho: ventanilla | papel | carpeta y credencial. */
   .js .mz-mesa{grid-row:2;--cols:minmax(15em,1fr) minmax(21em,1.3fr) minmax(11em,.62fr);display:grid;grid-template-columns:var(--cols);grid-template-rows:2.6em auto 1fr;grid-template-areas:"mo mo mo" "dl pa ca" "dl co ca";column-gap:2em;margin:2.2em 1.2% 0;padding:0 2.2em 1.8em;border-radius:0;background:none;box-shadow:none;overflow:visible;translate:calc(var(--px,0) * 5px) calc(var(--py,0) * 3px);transition:translate .6s cubic-bezier(.2,.7,.2,1);will-change:translate}
   .js .mz[data-sala=hall] .mz-mesa{--h:210}
-  .js .mz-mesa::before{inset:2.6em 0 0;opacity:1;--bg:linear-gradient(175deg,var(--m-mesa),var(--m-mesa-2));--lx:var(--mlx);--ly:var(--mly);clip-path:polygon(2.2% 0,97.8% 0,100% calc(100% - 1.1em),100% 100%,0 100%,0 calc(100% - 1.1em));box-shadow:var(--m-sombra);transition:none;will-change:transform}
+  /* La madera parte justo bajo los bordes del mostrador (margen -1em sobre el relleno de 2.2em) y se abre hacia adelante. */
+  .js .mz-mesa::before{inset:2.6em 0 0;opacity:1;--bg:linear-gradient(175deg,var(--m-mesa),var(--m-mesa-2));--lx:var(--mlx);--ly:var(--mly);clip-path:polygon(1.2em 0,calc(100% - 1.2em) 0,100% calc(100% - 1.1em),100% 100%,0 100%,0 calc(100% - 1.1em));box-shadow:var(--m-sombra);transition:none;will-change:transform}
   .js .mz-mesa::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:-1;height:1.1em;background:var(--m-mesa-borde)}
   .js .mz-mostrador{grid-area:mo;display:grid;grid-template-columns:var(--cols);column-gap:2em;align-items:end;height:auto;margin:0 -1em;padding:0 1em;border-radius:.6em .6em 0 0;--bg:linear-gradient(var(--m-mostrador),var(--m-mostrador-2))}
   .js .mz .mz-ranura{justify-self:center;width:78%;max-width:none;height:1.9em;padding:0 .5em;border-radius:9px 9px 0 0;background:hsl(var(--h) 92% 72%);color:#111;font-size:.8em;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:inset 0 -3px 0 rgb(0 0 0/.12),0 0 24px hsl(var(--h) 95% 62%/.6)}
   /* Oficinas: la mesa invertida, con la ventanilla abajo. */
   .js .mz-oficina{grid-template-rows:auto 1fr 2.6em;grid-template-areas:"dl pa ca" "dl co ca" "mo mo mo";padding-top:1em;padding-bottom:1.4em}
-  .js .mz-oficina::before{inset:0 0 4em;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  /* En la oficina el mostrador queda abajo: el escritorio llega justo a su borde y se angosta hacia el fondo. */
+  .js .mz-oficina::before{inset:0 0 2.8em;clip-path:polygon(2.2em 0,calc(100% - 2.2em) 0,calc(100% - 1.2em) 100%,1.2em 100%)}
   .js .mz-oficina::after{display:none}
   .js .mz-oficina .mz-mostrador{align-items:start;margin-top:1.2em;border-radius:0 0 .6em .6em}
   .js .mz-oficina .mz .mz-ranura,.js .mz .mz-oficina .mz-ranura{border-radius:0 0 9px 9px}

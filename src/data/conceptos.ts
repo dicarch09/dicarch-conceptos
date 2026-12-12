@@ -24,7 +24,7 @@ export const conceptos: Concepto[] = [
     nombre: 'Fonasa',
     institucion: 'Fonasa',
     sitioReal: 'https://www.fonasa.gob.cl/',
-    propuesta: 'Los trámites más buscados a la vista y un plan B claro cuando el sistema falla.',
+    propuesta: 'Una oficina en la pantalla: cada trámite tiene su ventanilla y el papel llega listo para llevarlo en PDF.',
     medido: 'Medido: 8,4 s · 2,9 MB',
     publicado: true,
   },
