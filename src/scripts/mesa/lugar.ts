@@ -389,21 +389,38 @@ ANCHO.addEventListener('change', alumbrar);
 
 // Profundidad: el muro y la mesa se corren unos pocos píxeles con el mouse, en
 // sentidos contrarios; por la puerta, el otro lugar se corre más.
-// Las variables no se heredan (mesa.css): se ponen en cada pieza que se mueve.
+// Se escribe "translate" directo en cada pieza (y no una variable CSS): así el
+// navegador no recalcula los estilos de todo lo que hay dentro de la mesa, y el
+// movimiento lo hace la tarjeta de video (mesa.css deja la transición).
 const escena = $('.mz-escena');
-const piezas = $$('.mz-muro, #mesa, .mz-vista');
+/** Pieza y cuántos píxeles se corre en x e y por cada extremo de la pantalla. */
+const piezas = (
+  [
+    ['.mz-muro', -5, 0],
+    ['#mesa', 5, 3],
+    ['.mz-vista', -12, -5],
+  ] as const
+).flatMap(([s, kx, ky]) => $$(s).map((e) => [e, kx, ky] as const));
 let cuadro = 0;
+// Correr la mesa le cuesta al navegador: mientras se apunta a algo que se puede
+// tocar, y justo después de tocar, la escena se queda quieta para que la
+// respuesta al toque llegue primero.
+const TOCABLE = 'a,button,input,select,textarea,summary,label,[role=tab],[tabindex],[data-a]';
+let quietaHasta = 0;
+escena?.addEventListener('pointerdown', () => void (quietaHasta = performance.now() + 700), { capture: true });
 escena?.addEventListener('pointermove', (ev) => {
   if (ev.pointerType !== 'mouse' || RM.matches || !ANCHO.matches || cuadro) return;
+  if (performance.now() < quietaHasta || (ev.target as Element).closest?.(TOCABLE)) return;
   cuadro = requestAnimationFrame(() => {
     cuadro = 0;
-    const px = ((ev.clientX / innerWidth) * 2 - 1).toFixed(2);
-    const py = ((ev.clientY / innerHeight) * 2 - 1).toFixed(2);
-    for (const e of piezas) {
-      e.style.setProperty('--px', px);
-      e.style.setProperty('--py', py);
-    }
+    const px = (ev.clientX / innerWidth) * 2 - 1;
+    const py = (ev.clientY / innerHeight) * 2 - 1;
+    for (const [e, kx, ky] of piezas) e.style.translate = `${(px * kx).toFixed(1)}px ${(py * ky).toFixed(1)}px`;
   });
+});
+// Al pasar a la vista de celular, las piezas vuelven a su lugar.
+ANCHO.addEventListener('change', () => {
+  if (!ANCHO.matches) for (const [e] of piezas) e.style.translate = '';
 });
 
 // Cuando cambian las respuestas, entran de nuevo (todas juntas: una sola animación).
