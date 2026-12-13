@@ -5,3 +5,6 @@ dist/
 .env.*
 *.log
 .DS_Store
+
+# Scripts temporales de pruebas y grabación local
+tests/.tmp/
