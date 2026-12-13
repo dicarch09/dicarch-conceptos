@@ -109,7 +109,7 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
 
   /* ---- consulta en el hall: sin nombre, con la comuna ---- */
   await ir(U.sucursales);
-  revisar((await globo(p)).includes('¿En qué comuna le queda mejor?'), donde('sucursales: no pregunta la comuna'));
+  revisar((await globo(p)).includes('¿Qué comuna le acomoda más?'), donde('sucursales: no pregunta la comuna'));
   revisar(!(await papel()).includes('Ana Rojas'), donde('sucursales: el hall no debería saber quién es'));
   await accesible('sucursales, pregunta');
   // El plano de Santiago: 37 comunas que se levantan con su nombre y se eligen tocándolas.
@@ -134,7 +134,7 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
   revisar(vecina === 'Ñuñoa' || vecina === 'Providencia', donde(`sucursales: la flecha derecha desde Santiago lleva a ${vecina}`));
   await p.click('#cont .mz-cm[aria-label="Ñuñoa"]');
   await esperaGlobo(p, 'Aquí tiene'); // el papel cambia en el cuadro siguiente al toque
-  revisar((await globo(p)).startsWith('Aquí tiene la sucursal más cerca'), donde('sucursales: no responde'));
+  revisar((await globo(p)).startsWith('Esta es la sucursal más cercana'), donde('sucursales: no responde'));
   revisar((await papel()).includes('Sucursal de ejemplo en Ñuñoa'), donde('sucursales: la comuna no llega al papel'));
   revisar((await foco(p)).includes('carpeta'), donde('sucursales: el foco no va a la pestaña'));
   await accesible('sucursales, papel');
@@ -158,12 +158,12 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
 
   /* ---- solicitud con dos preguntas, en el hall ---- */
   await ir(U.agendar);
-  revisar((await globo(p)).includes('¿Para qué trámite quiere la hora?'), donde('agendar: no pregunta el trámite'));
+  revisar((await globo(p)).includes('¿Para qué trámite desea la hora?'), donde('agendar: no pregunta el trámite'));
   await p.click('#resp [data-a=gres][data-v="para:1"]');
   revisar((await globo(p)) === '¿En qué comuna?', donde(`agendar: segunda pregunta: ${await globo(p)}`));
   revisar((await foco(p)).startsWith('Ñuñoa'), donde('agendar: el foco no va a la respuesta siguiente'));
   await p.click('#resp [data-a=gres][data-v="comuna:3"]');
-  revisar((await globo(p)).includes('Revise sus datos'), donde('agendar: no pide revisar'));
+  revisar((await globo(p)).includes('revise sus datos'), donde('agendar: no pide revisar'));
   revisar(await p.isVisible('#cont .mz-pestana.arriba[data-a=entregar]'), donde('agendar: la pestaña de entregar no va hacia la ventanilla'));
   await accesible('agendar, borrador');
   // Cambiar una respuesta tocándola en el papel.
@@ -174,7 +174,7 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
   revisar((await papel()).includes('Cotizaciones') && (await papel()).includes('Providencia'), donde('agendar: el papel no tiene las respuestas'));
   await p.click('#resp [data-a=entregar]');
   await esperaGlobo(p, 'su hora quedó tomada');
-  revisar((await globo(p)).startsWith('Listo, su hora quedó tomada'), donde(`agendar: ${await globo(p)}`));
+  revisar((await globo(p)).startsWith('Su hora quedó reservada'), donde(`agendar: ${await globo(p)}`));
   revisar((await p.textContent('#cont .mz-sello')).includes('Recibida'), donde('agendar: no queda recibida'));
   revisar((await p.$$eval('#cont .mz-timbre.hoy', (l) => l.length)) === 1, donde('agendar: no está el timbre de hoy'));
   await accesible('agendar, recibida');
@@ -188,14 +188,14 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
   await ir(U.pagar);
   revisar((await papel()).includes('Ana Rojas Soto'), donde('pagar: el papel no trae el nombre'));
   await p.click('#resp [data-a=gres][data-v="mes:0"]');
-  revisar((await globo(p)).includes('Acerque su tarjeta'), donde('pagar: no pide la tarjeta'));
+  revisar((await globo(p)).includes('acerque su tarjeta'), donde('pagar: no pide la tarjeta'));
   await foco(p);
   revisar(await p.evaluate(() => document.activeElement?.id === 'lector'), donde('pagar: el foco no va al lector'));
   revisar((await p.textContent('#lector')).includes('$42.000'), donde('pagar: el lector no muestra el monto'));
   await accesible('pagar, lector');
   await p.click('#lector');
   await esperaGlobo(p, 'quedó pagado');
-  revisar((await globo(p)).startsWith('Listo, quedó pagado'), donde(`pagar: ${await globo(p)}`));
+  revisar((await globo(p)).startsWith('El pago quedó registrado. Puede guardar'), donde(`pagar: ${await globo(p)}`));
   await accesible('pagar, comprobante');
   const pg = await bajar(p, () => p.click('#cont .mz-pestana[data-a=llevar]'), donde('pagar'));
   revisar(/^pagar-P-\d{5}\.pdf$/.test(pg.nombre), donde(`el comprobante de pago se llama ${pg.nombre}`));
@@ -203,22 +203,22 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
 
   /* ---- talonario: arrastrar la tarjeta corta el cupón ---- */
   await ir(U.cuotas);
-  revisar((await globo(p)).includes('Le toca la cuota 3'), donde(`cuotas: ${await globo(p)}`));
+  revisar((await globo(p)).includes('Corresponde pagar la cuota 3'), donde(`cuotas: ${await globo(p)}`));
   revisar((await p.$$eval('#cont .mz-cup.pagada', (l) => l.length)) === 2, donde('cuotas: no hay 2 pagadas'));
   await accesible('cuotas, talonario');
   await arrastrarA(p, '#tarjeta', '#lector');
   await esperaGlobo(p, 'cupón cortado');
-  revisar((await globo(p)).startsWith('Listo, ahí tiene el cupón cortado'), donde(`cuotas: ${await globo(p)}`));
+  revisar((await globo(p)).startsWith('El pago quedó registrado. Aquí tiene el cupón'), donde(`cuotas: ${await globo(p)}`));
   revisar((await p.$$eval('#cont .mz-cup.pagada', (l) => l.length)) === 3, donde('cuotas: no quedan 3 pagadas'));
   revisar((await papel()).includes('cuota 3 de 12'), donde('cuotas: el cupón no dice qué cuota es'));
   await accesible('cuotas, cupón');
   await bajar(p, () => p.click('#cont .mz-pestana[data-a=llevar]'), donde('cupón'));
   await ir(U.cuotas);
-  revisar((await globo(p)).includes('Le toca la cuota 4'), donde('cuotas: al volver no recuerda la cuota pagada'));
+  revisar((await globo(p)).includes('Corresponde pagar la cuota 4'), donde('cuotas: al volver no recuerda la cuota pagada'));
 
   /* ---- consulta con timbres ---- */
   await ir(U.ges);
-  revisar((await globo(p)).startsWith('Su garantía va dentro del plazo'), donde('GES: no responde'));
+  revisar((await globo(p)).startsWith('Su garantía está dentro del plazo'), donde('GES: no responde'));
   revisar(
     (await p.$$eval('#cont .mz-timbre', (l) => l.map((t) => t.className.replace('mz-timbre', '').trim()).join(','))) === 'hecho,hoy,',
     donde('GES: los timbres no van en el paso 2'),
@@ -244,7 +244,7 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
   await accesible('convenio, recibida');
 
   await ir(U.cuotasEmp);
-  revisar((await globo(p)).includes('Le toca la cuota 6'), donde(`cuotas del empleador: ${await globo(p)}`));
+  revisar((await globo(p)).includes('Corresponde pagar la cuota 6'), donde(`cuotas del empleador: ${await globo(p)}`));
   revisar((await papel()).includes('5 de 12'), donde('cuotas del empleador: no hay 5 pagadas'));
 
   /* ---- flujos propios ---- */
@@ -252,7 +252,7 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
   revisar((await globo(p)) === '¿Para quién es el certificado?', donde('certificado: no pregunta para quién'));
   await accesible('certificado, pregunta');
   await p.click('#resp [data-a=cert][data-v=tomas]');
-  revisar((await globo(p)).startsWith('Aquí tiene. Está vigente'), donde('certificado: no responde'));
+  revisar((await globo(p)).startsWith('Aquí tiene su certificado. Está vigente'), donde('certificado: no responde'));
   revisar((await papel()).includes('Tomás Rojas Pérez') && (await papel()).includes('C-71096'), donde('certificado: no es el de Tomás'));
   await accesible('certificado de Tomás');
   const ce = await bajar(p, () => p.click('#cont .mz-pestana[data-a=llevar]'), donde('certificado'));
@@ -263,7 +263,7 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
   await ir(U.cotizaciones);
   await p.click('#resp [data-a=cot][data-v="12"]');
   revisar((await p.$$eval('#cont tbody tr', (l) => l.length)) === 12, donde('cotizaciones: no son 12 meses'));
-  revisar((await globo(p)).includes('Las cargas no cotizan'), donde('cotizaciones: no responde'));
+  revisar((await globo(p)).includes('las cargas no cotizan'), donde('cotizaciones: no responde'));
   await accesible('cotizaciones, 12 meses');
   const co = await bajar(p, () => p.click('#cont .mz-pestana[data-a=llevar]'), donde('cotizaciones'));
   revisar(co.nombre === 'certificado-cotizaciones-12-meses.pdf', donde(`el de cotizaciones se llama ${co.nombre}`));
@@ -271,11 +271,11 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
   revisar(!!(await p.$('#resp [data-a=cot]')), donde('cotizaciones: cambiar el período no vuelve a preguntar'));
 
   await ir(U.cargas);
-  revisar((await globo(p)).startsWith('Tiene una carga inscrita, Tomás'), donde('cargas: no responde'));
+  revisar((await globo(p)).startsWith('Usted tiene una carga inscrita: Tomás'), donde('cargas: no responde'));
   await accesible('cargas');
 
   await ir(U.afiliarse);
-  revisar((await globo(p)).startsWith('Según su credencial, usted ya está en Fonasa'), donde('afiliarse: no responde'));
+  revisar((await globo(p)).startsWith('Según su credencial, usted ya pertenece a Fonasa'), donde('afiliarse: no responde'));
   revisar((await p.$$eval('#cont .mz-triptico section', (l) => l.length)) === 4, donde('afiliarse: el folleto no tiene 4 partes'));
   await accesible('afiliarse');
   const af = await bajar(p, () => p.click('#cont .mz-pestana[data-a=llevar]'), donde('afiliarse'));

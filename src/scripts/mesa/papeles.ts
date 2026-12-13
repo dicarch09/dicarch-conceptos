@@ -85,7 +85,7 @@ export function papelBorrador(c: Compra, hoy: string, listo: boolean) {
       ${filaBtn('prof', 'Profesional y lugar', pr && profYLugar(pr), ed === 'entrada')}
     </dl>
     <p class="mz-mini">El código y los montos los pone la ventanilla. Usted no necesita saber el código.</p>
-    ${listo ? pestana('entregar', 'Toque o arrastre hacia la ventanilla para entregar') : ''}
+    ${listo ? pestana('entregar', 'Toque aquí o arrastre hacia la ventanilla para entregar') : ''}
   </article>`;
 }
 
@@ -140,7 +140,7 @@ export function bonoPapel(b: Bono, hoy: string, { copia = false, clase = '', ofi
     </dl>
     <p class="mz-mini">"Fonasa pone" es la bonificación y "usted paga" es el valor a pagar. La fecha de atención y las firmas se completan en la consulta.</p>
     <div class="mz-firmas" aria-hidden="true"><span>Firma persona beneficiaria</span><span>Firma profesional o institución</span></div>
-    ${pestana('llevar', 'Toque o arrastre a su carpeta para llevarlo en PDF', oficina)}
+    ${pestana('llevar', 'Toque aquí o arrastre a su carpeta para llevarlo en PDF', oficina)}
   </article>`;
 }
 
@@ -282,7 +282,7 @@ export function solicitudDev(b: Bono, ok: boolean, oficina = false) {
       ${fila('Se le devuelve', pesos(m.usted), true)}
     </dl>
     <p class="mz-mini">Demostración. En el sitio real se pide una cuenta para el depósito. Aquí no se pide nada.</p>
-    ${ok ? '' : pestana('entregar', 'Toque o arrastre hacia la ventanilla para entregar', oficina)}
+    ${ok ? '' : pestana('entregar', 'Toque aquí o arrastre hacia la ventanilla para entregar', oficina)}
   </article>`;
 }
 
@@ -355,7 +355,7 @@ export function cheque(monto: number, folio: string, hoy: string, oficina = fals
     </dl>
     <p class="mz-cheque-linea" aria-hidden="true">0000 1234 · DEMOSTRACIÓN</p>
     <p class="mz-mini">No es un cheque real y el monto es de ejemplo. En el sitio real la devolución se deposita en su cuenta.</p>
-    ${pestana('llevar', 'Toque o arrastre a su carpeta para llevar el cheque', oficina)}
+    ${pestana('llevar', 'Toque aquí o arrastre a su carpeta para llevar el cheque', oficina)}
   </article>`;
 }
 

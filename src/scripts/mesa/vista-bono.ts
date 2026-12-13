@@ -37,19 +37,19 @@ function lineaComprar(c: Compra) {
   const f = falta(c);
   if (c.paso === 1) {
     if (f === 'quien') return '¿Para quién es el bono?';
-    if (f === 'prest') return 'Le paso el papel del bono, ya va con sus datos. ¿Qué le pidió el médico?';
-    if (f === 'entrada') return '¿Ya tiene hora con alguien, o está viendo precios?';
+    if (f === 'prest') return 'Aquí tiene el bono, ya completado con sus datos. ¿Qué atención le indicó su médico?';
+    if (f === 'entrada') return '¿Ya tiene una hora reservada o desea comparar precios?';
     if (f === 'prof')
-      return c.entrada === 'hora' ? '¿Con quién tiene hora?' : 'Le paso las tarjetas de quienes atienden eso. Deje en la mesa las que quiera comparar.';
-    return '¿Me lo pasa? Lo reviso y le digo cuánto es.';
+      return c.entrada === 'hora' ? '¿Con qué profesional tiene su hora?' : 'Aquí tiene las tarjetas de quienes realizan esa atención. Deje en la mesa las que desee comparar.';
+    return 'Cuando esté listo, entrégueme el bono y le informaré el valor.';
   }
   const m = montos(c.prest!, prof(c.prof!).nivel);
   if (c.paso === 2)
     return c.editando
-      ? 'Sin problema. ¿Qué le pongo?'
-      : `Fonasa pone ${pesos(m.fonasa)} y usted pondría ${pesos(m.usted)}. En total son ${pesos(m.total)}. ¿Está de acuerdo?`;
-  if (!c.pagado) return 'Acerque su tarjeta al lector cuando quiera.';
-  return 'Listo, aquí tiene su bono. Tiene 30 días para usarlo. También le llega por correo y por mensaje. En la consulta avise que lo compró por la web.';
+      ? 'Por supuesto. ¿Qué dato desea cambiar?'
+      : `De un total de ${pesos(m.total)}, Fonasa cubre ${pesos(m.fonasa)} y a usted le corresponde pagar ${pesos(m.usted)}. ¿Está de acuerdo?`;
+  if (!c.pagado) return 'Cuando lo desee, acerque su tarjeta al lector.';
+  return 'Aquí tiene su bono, con 30 días de vigencia. También lo recibirá por correo y por mensaje de texto. En la consulta, indique que lo compró por la web.';
 }
 
 function opciones(c: Compra, f: Falta) {
@@ -62,7 +62,7 @@ function opciones(c: Compra, f: Falta) {
     return (
       PROFS.filter((p) => p.prest === c.prest)
         .map((p) => P.chip('prof', p.id, p.nombre, { sub: `${p.centro}, ${p.comuna}`, on: c.prof === p.id }))
-        .join('') + P.chip('entrada', 'cotizar', 'No está aquí, mejor cotizo')
+        .join('') + P.chip('entrada', 'cotizar', 'No aparece; prefiero cotizar')
     );
   return '';
 }
@@ -74,7 +74,7 @@ export function vistaComprar(e: Estado, hoy: string, lectorTexto?: string, tramo
   // Con tramo A no se compran bonos: la credencial lo avisa antes de perder tiempo.
   if (tramo === 'A')
     return {
-      dice: 'Con tramo A no necesita bono. Lo atienden en la red pública y ahí no paga.',
+      dice: 'En el tramo A no necesita bono: se atiende en la red pública sin costo.',
       resp: P.chip('tramo', '', 'Volver a tramo B'),
       cont: `<article class="mz-papel" aria-labelledby="papel-tramo"><div class="mz-papel-cab"><h2 id="papel-tramo">Su tramo es A</h2></div>
         <p>Con tramo A no se compran bonos de libre elección. Su atención es en la red pública, en el consultorio o el hospital, y ahí no paga.</p>
@@ -91,7 +91,7 @@ export function vistaComprar(e: Estado, hoy: string, lectorTexto?: string, tramo
   } else if (c.paso === 2) {
     resp = c.editando
       ? opciones(c, c.editando)
-      : P.chip('aceptar', '', 'Sí, de acuerdo', { voz: true }) + P.chip('corregir', '', 'Quiero corregir algo', { voz: true });
+      : P.chip('aceptar', '', 'Sí, de acuerdo', { voz: true }) + P.chip('corregir', '', 'Deseo corregir un dato', { voz: true });
     cont = P.papelValores(c) + (c.editando ? '' : P.chancho(c.prest, prof(c.prof!).nivel));
   } else if (!c.pagado) {
     resp = P.chip('volver2', '', 'Espere, quiero revisar', { voz: true });
@@ -104,7 +104,7 @@ export function vistaComprar(e: Estado, hoy: string, lectorTexto?: string, tramo
     cont = P.bonoPapel(b, hoy, { clase: 'mz-imprimiendo' });
   }
   return {
-    dice: lectorTexto === 'Procesando…' ? 'Un momento…' : lineaComprar(c),
+    dice: lectorTexto === 'Procesando…' ? 'Un momento, por favor…' : lineaComprar(c),
     resp,
     cont,
     pasos: P.pasos(c),
@@ -117,7 +117,7 @@ export function vistaComprar(e: Estado, hoy: string, lectorTexto?: string, tramo
 export function vistaCopia(e: Estado, hoy: string, folio: string | null, urlComprar: string): Vista {
   if (!folio) {
     return {
-      dice: e.bonos.length ? 'Aquí están sus bonos, cada uno con los días que le quedan. ¿De cuál necesita copia?' : 'Todavía no tiene bonos.',
+      dice: e.bonos.length ? 'Aquí están sus bonos, cada uno con los días de vigencia que le quedan. ¿De cuál necesita una copia?' : 'Por ahora no registra bonos.',
       resp: '',
       cont: P.pila(e.bonos, hoy, 'copiar', { comprar: urlComprar }),
       luz: LUZ_TRAMITE,
@@ -127,7 +127,7 @@ export function vistaCopia(e: Estado, hoy: string, folio: string | null, urlComp
   const v = P.vigencia(b, hoy);
   const cuando = !b.devuelto && v.quedan > 0 ? `${v.txt} para usarlo.` : `${v.txt}.`;
   return {
-    dice: `Aquí tiene la copia. ${cuando} Si la necesita en PDF, llévesela a su carpeta.`,
+    dice: `Aquí tiene la copia. ${cuando} Si la necesita en PDF, puede guardarla en su carpeta.`,
     resp: '',
     cont:
       P.bonoPapel(b, hoy, { copia: true, clase: 'mz-llegando' }) +
@@ -147,7 +147,7 @@ export interface Devolucion {
 export function vistaDevolucion(e: Estado, hoy: string, dev: Devolucion | null, urlComprar: string): Vista {
   if (!dev) {
     return {
-      dice: e.bonos.length ? '¿Qué bono no alcanzó a usar? Tiene cinco años para pedir la devolución.' : 'Todavía no tiene bonos.',
+      dice: e.bonos.length ? '¿Qué bono no alcanzó a utilizar? Tiene un plazo de cinco años para solicitar la devolución.' : 'Por ahora no registra bonos.',
       resp: '',
       cont: P.pila(e.bonos, hoy, 'devolver', { soloVigentes: true, comprar: urlComprar }),
       luz: LUZ_TRAMITE,
@@ -158,8 +158,8 @@ export function vistaDevolucion(e: Estado, hoy: string, dev: Devolucion | null, 
   return {
     dice: dev.ok
       ? `Recibido. Se le devuelven ${pesos(vuelve)}. Aquí tiene un cheque de demostración para su carpeta.`
-      : 'Revise sus datos y dígame, ¿todo bien con la solicitud?',
-    resp: dev.ok ? '' : P.chip('entregar', '', 'Sí, todo bien', { voz: true }) + P.chip('otradev', '', 'Mejor otro bono', { voz: true }),
+      : 'Por favor, revise sus datos. ¿Está todo correcto en la solicitud?',
+    resp: dev.ok ? '' : P.chip('entregar', '', 'Sí, está correcto', { voz: true }) + P.chip('otradev', '', 'Prefiero otro bono', { voz: true }),
     // Fase 5: al recibirse, el lector dice cuánto vuelve y un cheque cae por la ranura.
     cont: dev.ok
       ? P.solicitudDev(b, true) + P.lectorDevuelve(vuelve) + P.cheque(vuelve, `CH-${b.folio.replace(/\D/g, '')}`, hoy)

@@ -77,35 +77,35 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
 
   /* ---- comprar con hora ---- */
   await p.goto(base + COMPRAR, { waitUntil: 'networkidle' });
-  revisar((await globo(p)).includes('¿Qué le pidió el médico?'), donde('no pregunta qué pidió el médico'));
+  revisar((await globo(p)).includes('¿Qué atención le indicó su médico?'), donde('no pregunta qué pidió el médico'));
   revisar((await pasoActual(p)) === 1 && (await luz(p)) === '212', donde('el paso 1 no está encendido en azul'));
   revisar((await p.textContent('#papel-bono')).includes('Bono de atención de salud'), donde('no está el papel del bono'));
   await p.click('#resp [data-a=prest][data-v=mg]');
-  revisar((await globo(p)).includes('¿Ya tiene hora'), donde('no pregunta si tiene hora'));
+  revisar((await globo(p)).includes('¿Ya tiene una hora reservada'), donde('no pregunta si tiene hora'));
   revisar((await foco(p)).startsWith('Sí, ya tengo hora'), donde('el foco no va a la respuesta siguiente'));
   await p.click('#resp [data-a=entrada][data-v=hora]');
-  revisar((await globo(p)).includes('¿Con quién tiene hora?'), donde('no pregunta con quién'));
+  revisar((await globo(p)).includes('¿Con qué profesional tiene su hora?'), donde('no pregunta con quién'));
   await p.click('#resp [data-a=prof][data-v="1"]');
-  revisar((await globo(p)).includes('¿Me lo pasa?'), donde('no pide el papel'));
+  revisar((await globo(p)).includes('entrégueme el bono'), donde('no pide el papel'));
   revisar(await p.isVisible('#cont .mz-pestana[data-a=entregar]'), donde('el papel no tiene pestaña para entregar'));
   await p.click('#resp [data-a=entregar]');
-  await p.waitForFunction(() => document.querySelector('#globo')?.textContent?.includes('Fonasa pone'), null, { timeout: 4000 });
+  await p.waitForFunction(() => document.querySelector('#globo')?.textContent?.includes('Fonasa cubre'), null, { timeout: 4000 });
   const g2 = await globo(p);
-  revisar(g2.includes('Fonasa pone $6.830 y usted pondría $7.440. En total son $14.270.'), donde(`montos del paso 2: ${g2}`));
+  revisar(g2.includes('De un total de $14.270, Fonasa cubre $6.830 y a usted le corresponde pagar $7.440.'), donde(`montos del paso 2: ${g2}`));
   revisar((await pasoActual(p)) === 2 && (await luz(p)) === '150', donde('el paso 2 no está encendido en verde'));
   revisar(!!(await p.$('.mz-chancho svg[role=img]')), donde('no está el chanchito'));
   await accesible('paso 2');
 
   // El botón atrás vuelve al paso 1 y no pierde lo contestado.
   await p.goBack();
-  await p.waitForFunction(() => document.querySelector('#globo')?.textContent?.includes('¿Me lo pasa?'), null, { timeout: 3000 }).catch(() => {});
+  await p.waitForFunction(() => document.querySelector('#globo')?.textContent?.includes('entrégueme el bono'), null, { timeout: 3000 }).catch(() => {});
   revisar((await pasoActual(p)) === 1, donde('atrás no vuelve al paso 1'));
   revisar(p.url().endsWith(COMPRAR), donde('atrás salió de la ventanilla'));
   await p.click('#cont .mz-pestana[data-a=entregar]');
   await p.waitForSelector('[data-a=aceptar]', { timeout: 4000 });
   await p.click('[data-a=aceptar]');
   revisar((await pasoActual(p)) === 3 && (await luz(p)) === '42', donde('el paso 3 no está encendido en amarillo'));
-  revisar((await globo(p)).includes('Acerque su tarjeta'), donde('no pide la tarjeta'));
+  revisar((await globo(p)).includes('acerque su tarjeta'), donde('no pide la tarjeta'));
   await foco(p);
   revisar(await p.evaluate(() => document.activeElement?.id === 'lector'), donde('el foco no va al lector'));
   revisar((await p.textContent('#lector')).includes('$7.440'), donde('el lector no muestra lo que usted paga'));
@@ -123,7 +123,7 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
   for (let i = 1; i <= 8; i++) await p.mouse.move(t.x + t.width / 2 + ((l.x + l.width / 2 - t.x - t.width / 2) * i) / 8, t.y + t.height / 2 + ((l.y + l.height / 2 - t.y - t.height / 2) * i) / 8);
   await p.mouse.up();
   await p.waitForSelector('#cont .mz-bono', { timeout: 4000 }).catch(() => {});
-  revisar((await globo(p)).startsWith('Listo, aquí tiene su bono. Tiene 30 días'), donde('no entrega el bono'));
+  revisar((await globo(p)).startsWith('Aquí tiene su bono, con 30 días de vigencia'), donde('no entrega el bono'));
   revisar(await p.$$eval('#pasos li.hecho', (l) => l.length === 3), donde('los tres pasos no quedan listos'));
   await accesible('bono pagado');
   const folio = (await p.getAttribute('#cont .mz-bono', 'data-pdf')).replace('bono-', '');
@@ -151,7 +151,7 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
   /* ---- devolución ---- */
   await p.goto(base + DEVOLUCION, { waitUntil: 'networkidle' });
   await p.click(`#cont [data-a=devolver][data-v="${folio}"]`);
-  revisar((await globo(p)).includes('¿todo bien con la solicitud?'), donde('no pide revisar la solicitud'));
+  revisar((await globo(p)).includes('¿Está todo correcto en la solicitud?'), donde('no pide revisar la solicitud'));
   await accesible('devolución, borrador');
   await p.click('#resp [data-a=entregar]');
   await p.waitForFunction(() => document.querySelector('#globo')?.textContent?.startsWith('Recibido'), null, { timeout: 4000 }).catch(() => {});
@@ -170,7 +170,7 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
   await p.goto(base + COMPRAR, { waitUntil: 'networkidle' });
   await p.click('#resp [data-a=prest][data-v=mg]');
   await p.click('#resp [data-a=entrada][data-v=cotizar]');
-  revisar((await globo(p)).includes('Le paso las tarjetas'), donde('no pasa las tarjetas'));
+  revisar((await globo(p)).includes('Aquí tiene las tarjetas'), donde('no pasa las tarjetas'));
   const cuenta = () => p.textContent('#prof-cuenta');
   revisar((await cuenta()).startsWith('Tarjeta 1 de 3'), donde('el mazo no tiene 3 tarjetas'));
   // Deslizar la tarjeta de arriba la pasa.
@@ -189,13 +189,13 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
   await p.click('#cont .mz-filtro [data-v="Ñuñoa"]');
   revisar((await cuenta()).startsWith('Tarjeta 1 de 1'), donde('el filtro por comuna no filtra'));
   await p.click('#cont .mz-comparar [data-a=prof] >> nth=0');
-  revisar((await globo(p)).includes('¿Me lo pasa?'), donde('elegir desde la mesa no completa el papel'));
+  revisar((await globo(p)).includes('entrégueme el bono'), donde('elegir desde la mesa no completa el papel'));
   await p.click('#resp [data-a=entregar]');
   await p.waitForSelector('[data-a=corregir]', { timeout: 4000 });
   // Corregir la prestación desde el paso 2 vuelve al paso 1.
   await p.click('[data-a=corregir]');
   await p.click('#resp [data-a=prest][data-v=oft]');
-  revisar((await pasoActual(p)) === 1 && (await globo(p)).includes('Le paso las tarjetas'), donde('cambiar la prestación no vuelve a elegir profesional'));
+  revisar((await pasoActual(p)) === 1 && (await globo(p)).includes('Aquí tiene las tarjetas'), donde('cambiar la prestación no vuelve a elegir profesional'));
 
   revisar(errores.length === 0, donde(`errores: ${errores.join(' | ')}`));
   await ctx.close();

@@ -133,22 +133,22 @@ const filaLector = (monto: number | null, texto: string | undefined, nota: strin
 
 function lineaMolde(t: Tramite, m: Momento, e: Estado) {
   const g = t.molde!;
-  if (m.lector === 'Procesando…') return 'Un momento…';
+  if (m.lector === 'Procesando…') return 'Un momento, por favor…';
   const pend = pendiente(t, m);
   if (pend) return (g.intro && !Object.keys(m.r).length ? g.intro + ' ' : '') + pend.q;
   if (g.tipo === 'sol') {
-    if (!m.ok) return 'Revise sus datos y dígame, ¿todo bien?';
+    if (!m.ok) return 'Por favor, revise sus datos. ¿Está todo correcto?';
     const vuelve = devuelve(t, m);
     if (vuelve) return `Recibido. Se le devuelven ${pesos(vuelve)}. Aquí tiene un cheque de demostración para su carpeta.`;
-    return g.cierre || 'Recibido. Quedó ingresada con su folio. Llévese el comprobante a su carpeta.';
+    return g.cierre || 'Recibido. Su solicitud quedó ingresada con su folio. Puede guardar el comprobante en su carpeta.';
   }
   if (g.tipo === 'pago' && g.talonario) {
-    if (m.pagado) return 'Listo, ahí tiene el cupón cortado. Guárdelo en su carpeta.';
+    if (m.pagado) return 'El pago quedó registrado. Aquí tiene el cupón; puede guardarlo en su carpeta.';
     const pag = e.cuotas[t.id] ?? 0;
-    return pag >= g.talonario ? 'Ya pagó todas las cuotas de este préstamo.' : `Le toca la cuota ${pag + 1}. Acerque su tarjeta al lector cuando quiera.`;
+    return pag >= g.talonario ? 'Usted ya pagó todas las cuotas de este préstamo.' : `Corresponde pagar la cuota ${pag + 1}. Cuando lo desee, acerque su tarjeta al lector.`;
   }
-  if (g.tipo === 'pago') return m.pagado ? 'Listo, quedó pagado. Llévese el comprobante a su carpeta.' : 'Acerque su tarjeta al lector cuando quiera.';
-  return g.dice || 'Aquí tiene. Si lo necesita en PDF, lléveselo a su carpeta.';
+  if (g.tipo === 'pago') return m.pagado ? 'El pago quedó registrado. Puede guardar el comprobante en su carpeta.' : 'Cuando lo desee, acerque su tarjeta al lector.';
+  return g.dice || 'Aquí tiene su documento. Si lo necesita en PDF, puede guardarlo en su carpeta.';
 }
 
 /** Monto que el lector cobra ahora, si hay algo que pagar. */
@@ -178,7 +178,7 @@ function contMolde(t: Tramite, m: Momento, e: Estado, hoy: string) {
       <dl>${filas(id)}${filasPreg(t, m)}${filas(g.campos ?? [], sub)}${fecha}${m.ok ? fila('Folio', esc(m.folio!)) : ''}</dl>
       ${m.ok ? timbres(['Ingresada', 'En revisión', 'Resuelta'], 0) : ''}
       <p class="mz-mini">${m.ok ? 'Quedó ingresada. Demostración: no se envió nada.' : 'Demostración. Nada de esto se envía.'}</p>
-      ${lleva ? pestana('llevar', 'Toque o arrastre a su carpeta para llevar el comprobante', of) : m.ok ? '' : listo ? pestana('entregar', 'Toque o arrastre hacia la ventanilla para entregar', of) : ''}
+      ${lleva ? pestana('llevar', 'Toque aquí o arrastre a su carpeta para llevar el comprobante', of) : m.ok ? '' : listo ? pestana('entregar', 'Toque aquí o arrastre hacia la ventanilla para entregar', of) : ''}
     </article>`;
     return vuelve ? papel + lectorDevuelve(vuelve) + cheque(vuelve, `CH-${m.folio!.replace(/\D/g, '')}`, hoy, of) : papel;
   }
@@ -197,7 +197,7 @@ function contMolde(t: Tramite, m: Momento, e: Estado, hoy: string) {
       <article class="mz-papel mz-movible mz-cupon mz-llegando" aria-labelledby="papel-molde" data-pdf="${esc(pdf)}">${marca}
         ${cab('papel-molde', `Cupón pagado · cuota ${pag} de ${n}`, 'Pagado', 'ok')}
         <dl>${filas(id)}${fila('Concepto', esc(g.concepto!))}${fila('Pagó', pesos(g.monto!), true)}${fila('Folio', esc(m.folio!))}${fecha}</dl>
-        ${pestana('llevar', 'Toque o arrastre a su carpeta para llevar el cupón', of)}
+        ${pestana('llevar', 'Toque aquí o arrastre a su carpeta para llevar el cupón', of)}
       </article>`;
   }
 
@@ -211,7 +211,7 @@ function contMolde(t: Tramite, m: Momento, e: Estado, hoy: string) {
     return `<article class="mz-papel mz-movible mz-llegando" aria-labelledby="papel-molde" data-pdf="${esc(pdf)}">${marca}
       ${cab('papel-molde', `Comprobante · ${t.nombre}`, 'Pagado', 'ok')}
       <dl>${filas(id)}${filasPreg(t, m)}${fila('Concepto', esc(g.concepto!))}${fila('Pagó', pesos(g.monto!), true)}${fila('Folio', esc(m.folio!))}${fecha}</dl>
-      ${pestana('llevar', 'Toque o arrastre a su carpeta para llevar el comprobante', of)}
+      ${pestana('llevar', 'Toque aquí o arrastre a su carpeta para llevar el comprobante', of)}
     </article>`;
   }
 
@@ -224,7 +224,7 @@ function contMolde(t: Tramite, m: Momento, e: Estado, hoy: string) {
     ${g.seg ? timbres(g.seg, g.at ?? 0) : ''}
     <dl>${filas(id)}${filasPreg(t, m)}${filas(g.campos ?? [], sub)}${fecha}</dl>
     ${g.tipo === 'cert' ? pieCertificado(hoy) : '<p class="mz-mini">Datos de ejemplo.</p>'}
-    ${pestana('llevar', 'Toque o arrastre a su carpeta para llevarlo en PDF', of)}
+    ${pestana('llevar', 'Toque aquí o arrastre a su carpeta para llevarlo en PDF', of)}
   </article>`;
 }
 
@@ -232,7 +232,7 @@ function respMolde(t: Tramite, m: Momento) {
   const pend = pendiente(t, m);
   if (pend?.mapa) return listaComunas(pend);
   if (pend) return pend.ops.map((o, i) => chip('gres', `${pend.k}:${i}`, mayus(o))).join('');
-  if (t.molde!.tipo === 'sol' && !m.ok) return chip('entregar', '', 'Sí, todo bien', true);
+  if (t.molde!.tipo === 'sol' && !m.ok) return chip('entregar', '', 'Sí, está correcto', true);
   return '';
 }
 
@@ -264,14 +264,14 @@ function propio(t: Tramite, m: Momento, hoy: string, tramo: Tramo): { dice: stri
       };
     const per = PERSONAS[quien];
     return {
-      dice: 'Aquí tiene. Está vigente y dice su tramo.',
+      dice: 'Aquí tiene su certificado. Está vigente e indica su tramo.',
       resp: '',
       cont: `<article class="mz-papel mz-movible mz-llegando" aria-labelledby="papel-molde" data-pdf="certificado-${quien}">${marca}
         ${cab('papel-molde', 'Certificado de afiliación', 'Vigente', 'ok')}
         <dl>${fila('Nombre', `<button type="button" class="mz-enlace" data-a="otrocert">${esc(per.nombre)}<span class="mz-sr">. Pedirlo para otra persona</span></button>`)}
         ${fila('Calidad', esc(per.tipo))}${fila('Tramo', tramo)}${fila('Estado', 'Afiliado vigente')}${fila('Fecha de emisión', fechaCorta(hoy))}${fila('Folio', FOLIO_CERT[quien])}</dl>
         ${pieCertificado(hoy)}
-        ${pestana('llevar', 'Toque o arrastre a su carpeta para llevarlo en PDF')}
+        ${pestana('llevar', 'Toque aquí o arrastre a su carpeta para llevarlo en PDF')}
       </article>`,
     };
   }
@@ -279,12 +279,12 @@ function propio(t: Tramite, m: Momento, hoy: string, tramo: Tramo): { dice: stri
     const n = Number(m.elegido);
     if (!n)
       return {
-        dice: '¿De cuántos meses lo necesita?',
+        dice: '¿De cuántos meses necesita el certificado?',
         resp: chip('cot', '6', 'Los últimos 6 meses', true) + chip('cot', '12', 'Los últimos 12', true) + chip('cot', '24', 'Los últimos 24', true),
         cont: '',
       };
     return {
-      dice: 'Aquí tiene. Las cargas no cotizan, así que este certificado es solo suyo.',
+      dice: 'Aquí tiene su certificado. Como las cargas no cotizan, incluye solo sus cotizaciones.',
       resp: '',
       cont: `<article class="mz-papel mz-movible mz-llegando" aria-labelledby="papel-molde" data-pdf="certificado-cotizaciones-${n}-meses">${marca}
         ${cab('papel-molde', 'Certificado de cotizaciones', `${n} meses`, 'ok')}
@@ -294,26 +294,26 @@ function propio(t: Tramite, m: Momento, hoy: string, tramo: Tramo): { dice: stri
           .map((mes) => `<tr><td>${esc(mayus(mes))}</td><td>Empleador de ejemplo</td><td>Registrada</td></tr>`)
           .join('')}</tbody></table></div>
         ${pieCertificado(hoy, 'Cada cotización es el 7% de su sueldo. En el certificado real aparece el monto de cada mes.')}
-        ${pestana('llevar', 'Toque o arrastre a su carpeta para llevarlo en PDF')}
+        ${pestana('llevar', 'Toque aquí o arrastre a su carpeta para llevarlo en PDF')}
       </article>`,
     };
   }
   if (t.id === 'cargas') {
     const tomas = PERSONAS.tomas;
     return {
-      dice: 'Tiene una carga inscrita, Tomás.',
+      dice: 'Usted tiene una carga inscrita: Tomás.',
       resp: '',
       cont: `<article class="mz-papel mz-movible mz-llegando" aria-labelledby="papel-molde" data-pdf="cargas">
         ${cab('papel-molde', 'Sus cargas', 'Vigente', 'ok')}
         <dl>${fila(tomas.nombre, `Hijo, ${tomas.edad} años`)}${fila('Estado', 'Vigente')}</dl>
         <p class="mz-mini">Con su carga inscrita, puede comprarle bonos y pedirle certificados en las otras ventanillas. Inscribir una carga nueva no está en este concepto.</p>
-        ${pestana('llevar', 'Toque o arrastre a su carpeta para llevarlo en PDF')}
+        ${pestana('llevar', 'Toque aquí o arrastre a su carpeta para llevarlo en PDF')}
       </article>`,
     };
   }
   // afiliarse
   return {
-    dice: 'Según su credencial, usted ya está en Fonasa. Le dejo cómo se afilia otra persona, por si le sirve.',
+    dice: 'Según su credencial, usted ya pertenece a Fonasa. Le dejo la información para afiliar a otra persona, por si la necesita.',
     resp: '',
     cont: `<article class="mz-papel mz-llegando" aria-labelledby="papel-afiliacion">
         ${cab('papel-afiliacion', 'Su afiliación', 'Vigente', 'ok')}
@@ -328,7 +328,7 @@ function propio(t: Tramite, m: Momento, hoy: string, tramo: Tramo): { dice: stri
           <section><h3>Sin ingresos</h3><p>Quien no recibe ingresos lo acredita en el consultorio de su domicilio o en el sitio de Fonasa.</p></section>
           <section><h3>Cargas</h3><p>Sus cargas también quedan cubiertas, en la red pública y en la privada.</p></section>
         </div>
-        ${pestana('llevar', 'Toque o arrastre a su carpeta para llevarlo en PDF')}
+        ${pestana('llevar', 'Toque aquí o arrastre a su carpeta para llevarlo en PDF')}
       </article>`,
   };
 }

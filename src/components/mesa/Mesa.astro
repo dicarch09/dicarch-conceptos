@@ -49,7 +49,7 @@ const hs = sala === 'hall' ? 210 : s.oficina ? 205 : 40;
 const pc = { hall: '212 58% 35%', beneficiario: '145 45% 31%', prestador: '190 60% 27%', empleador: '24 62% 32%' }[sala];
 const rol = sala === 'hall' ? 'beneficiario' : sala;
 const cm = mini(rol, 'B');
-const diceLlave = `${tramite ? 'Antes de partir' : 'Para abrir su sala'} necesito saber quién es. Entre con su ClaveÚnica. Se lo pido una sola vez.`;
+const diceLlave = `${tramite ? 'Antes de comenzar' : 'Para abrir su sala'}, necesito verificar su identidad. Por favor, ingrese con su ClaveÚnica. Se lo solicitaré una sola vez.`;
 const ranura =
   Astro.props.ranura ?? (tramite ? (tramite.folleto ? 'Folletos' : tramite.id === 'totem' ? 'Tótem' : tramite.nombre) : 'Atención');
 const tituloPagina = [tramite?.nombre ?? titulo, sala === 'hall' && !tramite && !titulo ? undefined : s.nombre]

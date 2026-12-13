@@ -186,7 +186,7 @@ async function llevar() {
     pintarCuenta(n);
     avisar(`Guardado en su carpeta: ${nombre}.pdf`);
   } catch {
-    avisar('No se pudo armar el PDF. Pruebe de nuevo.');
+    avisar('No se pudo generar el PDF. Por favor, inténtelo nuevamente.');
   }
   carpeta.classList.remove('lista');
   p.classList.remove('mz-baja');
@@ -203,7 +203,7 @@ async function entregar(pe: HTMLElement) {
   const p = pe.closest<HTMLElement>('.mz-movible');
   if (!p || ocupado) return;
   ocupado = true;
-  if (pe.dataset.a === 'entregar') decir('Déjeme revisar…');
+  if (pe.dataset.a === 'entregar') decir('Permítame revisar…');
   if (!RM.matches) {
     p.classList.add('mz-sube');
     await espera(800);
@@ -291,15 +291,41 @@ mesa?.addEventListener('click', (e) => {
   else void entregar(pe);
 });
 
-mesa?.addEventListener('pointerdown', (e) => {
+/**
+ * El papel se arrastra tomándolo de cualquier parte, no solo de la pestaña:
+ * en una prueba con una persona mayor, tomarlo del texto seleccionaba el
+ * texto y lo arrastraba a él en vez de la hoja, y no sabía cómo soltarlo.
+ * Con el dedo sigue siendo solo la pestaña, porque en el celular el resto de
+ * la hoja tiene que dejar desplazar la página.
+ */
+function hojaTomada(e: PointerEvent): { pe: HTMLElement; mov: HTMLElement } | null {
   const pe = pestanaDe(e);
-  const mov = pe?.closest<HTMLElement>('.mz-movible');
-  if (!pe || !mov || !carpeta) return;
+  if (pe) {
+    const mov = pe.closest<HTMLElement>('.mz-movible');
+    return mov ? { pe, mov } : null;
+  }
+  if (e.pointerType === 'touch') return null;
+  const t = e.target as Element;
+  // Lo que dentro del papel se toca por sí mismo (TOCABLE, más abajo) no arrastra.
+  if (t.closest(TOCABLE)) return null;
+  const mov = t.closest<HTMLElement>('.mz-cont .mz-movible');
+  const suya = mov && [...mov.querySelectorAll<HTMLElement>('.mz-pestana')].find((p) => p.closest('.mz-movible') === mov);
+  return mov && suya ? { pe: suya, mov } : null;
+}
+
+mesa?.addEventListener('pointerdown', (e) => {
+  const tomada = hojaTomada(e);
+  if (!tomada || !carpeta) return;
+  const { pe, mov } = tomada;
+  // Tomada del cuerpo: que no empiece a seleccionar texto, y que el puntero lo
+  // capture la hoja, así un toque simple sobre ella no cuenta como tocar la pestaña.
+  const delCuerpo = e.target !== pe && !pe.contains(e.target as Node);
+  if (delCuerpo) e.preventDefault();
   const lleva = pe.dataset.a === 'llevar';
   // Hacia dónde va: la carpeta queda abajo y la ventanilla arriba; en las oficinas, al revés.
   const hacia = (lleva ? 1 : -1) * (enOficina ? -1 : 1);
   arrastrar(
-    pe,
+    delCuerpo ? mov : pe,
     e,
     (dx, dy, ev) => {
       // En escritorio la carpeta está al lado: el papel sigue al puntero.
@@ -437,3 +463,38 @@ for (const resp of $$('#resp, #resp-c'))
 
 // Al cruzar la puerta, sus hojas se corren antes de que la cámara entre.
 for (const p of $$<HTMLAnchorElement>('.mz-puerta')) p.addEventListener('click', () => p.classList.add('abierta'));
+
+/* ---------- lo que conviene tocar ahora ---------- */
+// En una prueba con una persona con poca práctica, se quedó detenida sin saber
+// qué tocar para seguir. Lo siguiente que conviene tocar lleva data-sugerido y
+// el CSS lo enciende. Se prueba en orden; el primero que se vea gana.
+// Con varias respuestas a la vista, se sugiere la primera solo si son cosas
+// que uno dice ("Sí, de acuerdo" / "Deseo corregir…"); si son opciones a
+// elegir (para quién, qué comuna), no se sugiere ninguna: elegir es de ella.
+const SUGERIBLES = ['#resp-c .mz-chip', '#llave .mz-pestana', '#resp .mz-chip', '#lector[data-a]', '#cont .mz-pestana'];
+const seVe = (e: HTMLElement) => (e.checkVisibility ? e.checkVisibility() : e.offsetParent !== null);
+let sugerido: HTMLElement | null = null;
+let pedido = 0;
+
+function sugerir() {
+  pedido = 0;
+  let nuevo: HTMLElement | null = null;
+  for (const sel of SUGERIBLES) {
+    const vis = [...document.querySelectorAll<HTMLElement>(sel)].filter(seVe);
+    if (!vis.length) continue;
+    if (sel.endsWith('.mz-chip') && vis.length > 1 && !vis.every((c) => c.classList.contains('voz'))) break;
+    nuevo = vis[0] ?? null;
+    break;
+  }
+  if (nuevo === sugerido) return;
+  sugerido?.removeAttribute('data-sugerido');
+  nuevo?.setAttribute('data-sugerido', '');
+  sugerido = nuevo;
+}
+const pedirSugerencia = () => void (pedido ||= requestAnimationFrame(sugerir));
+if (mesa) {
+  new MutationObserver(pedirSugerencia).observe(mesa, { childList: true, subtree: true });
+  // La llave se ve u oculta según si ya entró: eso vive en atributos de <html>.
+  new MutationObserver(pedirSugerencia).observe(document.documentElement, { attributes: true });
+  pedirSugerencia();
+}

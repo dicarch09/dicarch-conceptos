@@ -20,7 +20,7 @@ const oficina = SALAS[t.sala].oficina;
   sala={t.sala}
   tramite={t}
   description={`Concepto no oficial de Dicarch: el folleto "${f.titulo}" de Fonasa, en formato mesa.`}
-  dice={`Aquí tiene el folleto de ${t.nombre}. Para leerlo no necesita entrar con ClaveÚnica.`}
+  dice={`Aquí tiene el folleto de ${t.nombre}. Para leerlo no necesita ingresar con ClaveÚnica.`}
   llevable
 >
   <article class="mz-papel mz-movible mz-folleto mz-llegando" style={`--fh:${t.folleto!.tono}`} data-pdf={f.pdf} aria-labelledby="papel-folleto">
@@ -37,6 +37,6 @@ const oficina = SALAS[t.sala].oficina;
       ))}
     </div>
     <p class="mz-mini">Resumen hecho por Dicarch a partir de información pública. Revise siempre el sitio oficial.</p>
-    <Fragment set:html={pestana('llevar', 'Toque o arrastre a su carpeta para llevarlo en PDF', oficina)} />
+    <Fragment set:html={pestana('llevar', 'Toque aquí o arrastre a su carpeta para llevarlo en PDF', oficina)} />
   </article>
 </Mesa>

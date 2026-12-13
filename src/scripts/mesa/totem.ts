@@ -42,7 +42,7 @@ cont?.addEventListener('click', (e) => {
   } else if (b.dataset.a === 'otronum') {
     guardar(null);
     pintar(null);
-    decir('Saque su número en el tótem.');
+    decir('Por favor, saque su número en el tótem.');
     enfocarSiguiente('#cont .mz-op');
   }
 });
