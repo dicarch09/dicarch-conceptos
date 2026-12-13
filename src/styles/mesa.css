@@ -705,3 +705,28 @@ html[data-tema=oscuro]{--m-muro:#1d2530;--m-muro-2:#18202a;--m-muro-lado:#141b24
   /* En escritorio la lista cabe en la ventanilla y se recorre por dentro. */
   .js .mz-lista-com[open]{max-height:min(24em,calc(100dvh - 18em));overflow:auto;overscroll-behavior:contain;padding-right:.25em}
 }
+
+/* ---- Prueba con personas (13 dic 2026): qué tocar para seguir ----
+   Una persona con poca práctica se quedó detenida en la llave de ClaveÚnica:
+   la pestaña parecía un título y "Ya entré" una casilla para escribir. Lo que
+   conviene tocar ahora lleva data-sugerido (lugar.ts): se enciende en ámbar y
+   late suave. Con "reducir movimiento" queda encendido, sin latir. */
+@media (hover:hover) and (pointer:fine){
+  .js .mz-cont .mz-movible:has(.mz-pestana){cursor:grab;-webkit-user-select:none;user-select:none}
+  .js .mz-cont .mz-movible:has(.mz-pestana):active{cursor:grabbing}
+}
+.mz .mz-chip{box-shadow:0 1px 2px rgb(0 0 0/.14);font-weight:500}
+.mz .mz-chip[data-sugerido]{background:var(--m-acento);color:var(--m-acento-tinta);border-color:var(--m-acento);font-weight:600;animation:mz-latido 1.8s ease-out infinite}
+.mz .mz-chip[data-sugerido] small{color:inherit;opacity:.85}
+.mz #lector[data-sugerido]{animation:mz-latido 1.8s ease-out infinite}
+.mz .mz-pestana[data-sugerido]{background:#f5c04a;color:#33250a;animation:mz-pestana-latido 1.8s ease-in-out infinite}
+.mz .mz-pestana[data-sugerido]>span[aria-hidden]{display:inline-block;font-size:1.1em;animation:mz-flecha-arriba 1s ease-in-out infinite}
+.mz .mz-pestana.abajo[data-sugerido]>span[aria-hidden]{animation-name:mz-flecha-abajo}
+@keyframes mz-latido{0%{box-shadow:0 0 0 0 hsl(40 95% 55%/.75)}70%,100%{box-shadow:0 0 0 14px hsl(40 95% 55%/0)}}
+@keyframes mz-pestana-latido{50%{background:#ffdc84}}
+@keyframes mz-flecha-arriba{50%{transform:translateY(-4px)}}
+@keyframes mz-flecha-abajo{50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){
+  .mz [data-sugerido],.mz [data-sugerido]>span[aria-hidden]{animation:none}
+  .mz .mz-chip[data-sugerido],.mz #lector[data-sugerido]{box-shadow:0 0 0 4px hsl(40 95% 55%/.7)}
+}

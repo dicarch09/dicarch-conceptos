@@ -194,7 +194,7 @@ export const TRAMITES: Tramite[] = [
         {
           "k": "comuna",
           "l": "Comuna",
-          "q": "¿En qué comuna le queda mejor? Tóquela en el plano.",
+          "q": "¿Qué comuna le acomoda más? Puede tocarla en el plano.",
           "mapa": true,
           "ops": COMUNAS_RM
         }
@@ -213,7 +213,7 @@ export const TRAMITES: Tramite[] = [
           "Su cédula de identidad"
         ]
       ],
-      "dice": "Aquí tiene la sucursal más cerca. Si va en persona, lleve su cédula."
+      "dice": "Esta es la sucursal más cercana. Si asiste en persona, recuerde llevar su cédula de identidad."
     }
   },
   {
@@ -230,7 +230,7 @@ export const TRAMITES: Tramite[] = [
         {
           "k": "comuna",
           "l": "Comuna",
-          "q": "¿En qué comuna vive? Tóquela en el plano.",
+          "q": "¿En qué comuna vive? Puede tocarla en el plano.",
           "mapa": true,
           "ops": COMUNAS_RM
         }
@@ -245,7 +245,7 @@ export const TRAMITES: Tramite[] = [
           "Trámites de Fonasa sin ir a una sucursal"
         ]
       ],
-      "dice": "Fonasa en terreno pasa por su comuna. Le dejo la próxima visita."
+      "dice": "Fonasa en terreno visita su comuna. Aquí tiene la fecha de la próxima visita."
     }
   },
   {
@@ -261,7 +261,7 @@ export const TRAMITES: Tramite[] = [
         {
           "k": "para",
           "l": "Trámite",
-          "q": "¿Para qué trámite quiere la hora?",
+          "q": "¿Para qué trámite desea la hora?",
           "ops": [
             "Bonos",
             "Certificados",
@@ -287,7 +287,7 @@ export const TRAMITES: Tramite[] = [
           "Martes a las 10:30 (ejemplo)"
         ]
       ],
-      "cierre": "Listo, su hora quedó tomada. Llévese el comprobante a su carpeta."
+      "cierre": "Su hora quedó reservada. Puede guardar el comprobante en su carpeta."
     }
   },
   {
@@ -303,7 +303,7 @@ export const TRAMITES: Tramite[] = [
         {
           "k": "tipo",
           "l": "Tipo",
-          "q": "¿Qué quiere hacer?",
+          "q": "¿Qué desea hacer?",
           "ops": [
             "Hacer una consulta",
             "Dar una sugerencia",
@@ -348,7 +348,7 @@ export const TRAMITES: Tramite[] = [
           "Programa de atención de ejemplo"
         ]
       ],
-      "cierre": "Recibido. Le avisamos cuánto paga usted y con el folio lo puede pagar."
+      "cierre": "Recibido. Le informaremos el monto que le corresponde pagar, y podrá pagarlo con este folio."
     }
   },
   {
@@ -418,7 +418,7 @@ export const TRAMITES: Tramite[] = [
         {
           "k": "cesfam",
           "l": "Consultorio",
-          "q": "¿En qué consultorio se quiere inscribir?",
+          "q": "¿En qué consultorio desea inscribirse?",
           "ops": [
             "Cesfam de ejemplo, Ñuñoa",
             "Cesfam de ejemplo, La Florida",
@@ -426,7 +426,7 @@ export const TRAMITES: Tramite[] = [
           ]
         }
       ],
-      "cierre": "Listo, quedó su solicitud. El consultorio le confirma la inscripción."
+      "cierre": "Su solicitud quedó ingresada. El consultorio le confirmará la inscripción."
     }
   },
   {
@@ -463,7 +463,7 @@ export const TRAMITES: Tramite[] = [
         {
           "k": "mes",
           "l": "Mes",
-          "q": "¿Qué mes quiere pagar?",
+          "q": "¿Qué mes desea pagar?",
           "ops": [
             "el mes pasado",
             "hace dos meses",
@@ -517,7 +517,7 @@ export const TRAMITES: Tramite[] = [
         {
           "k": "mes",
           "l": "Mes",
-          "q": "¿Qué mes quiere regularizar?",
+          "q": "¿Qué mes desea regularizar?",
           "ops": [
             "el mes pasado",
             "hace dos meses",
@@ -687,7 +687,7 @@ export const TRAMITES: Tramite[] = [
           "12 días (ejemplo)"
         ]
       ],
-      "dice": "Su garantía va dentro del plazo. Si se atrasa, puede pedirle a Fonasa un segundo prestador."
+      "dice": "Su garantía está dentro del plazo. Si hubiera un atraso, puede solicitar a Fonasa un segundo prestador."
     }
   },
   {
@@ -780,7 +780,7 @@ export const TRAMITES: Tramite[] = [
         {
           "k": "que",
           "l": "Cambia",
-          "q": "¿Qué quiere cambiar?",
+          "q": "¿Qué desea cambiar?",
           "ops": [
             "La cuenta bancaria",
             "La modalidad de pago"
@@ -820,7 +820,7 @@ export const TRAMITES: Tramite[] = [
           "14 (ejemplo)"
         ]
       ],
-      "dice": "Su último pago ya está hecho. Le dejo el detalle."
+      "dice": "Su último pago ya fue realizado. Aquí tiene el detalle."
     }
   },
   {
@@ -885,7 +885,7 @@ export const TRAMITES: Tramite[] = [
         {
           "k": "bono",
           "l": "Bono",
-          "q": "¿Qué bono quiere que revisemos?",
+          "q": "¿Qué bono desea que revisemos?",
           "ops": [
             "Bono D-51002",
             "Bono D-51017",
@@ -960,7 +960,7 @@ export const TRAMITES: Tramite[] = [
         {
           "k": "mes",
           "l": "Mes",
-          "q": "¿Qué mes quiere pagar?",
+          "q": "¿Qué mes desea pagar?",
           "ops": [
             "el mes pasado",
             "hace dos meses",
@@ -1034,7 +1034,7 @@ export const TRAMITES: Tramite[] = [
           "Pagarlo o aclarar por qué no corresponde"
         ]
       ],
-      "dice": "Tiene un mes con mora presunta. Lo puede pagar o aclarar."
+      "dice": "Registra un mes con mora presunta. Puede pagarlo o aclararlo."
     }
   },
   {
@@ -1051,7 +1051,7 @@ export const TRAMITES: Tramite[] = [
         {
           "k": "que",
           "l": "Pide",
-          "q": "¿Qué quiere que le condonen?",
+          "q": "¿Qué deuda desea que se condone?",
           "ops": [
             "Las multas",
             "Los intereses",
@@ -1097,7 +1097,7 @@ export const TRAMITES: Tramite[] = [
         {
           "k": "mes",
           "l": "Mes",
-          "q": "¿Qué mes quiere regularizar?",
+          "q": "¿Qué mes desea regularizar?",
           "ops": [
             "el mes pasado",
             "hace dos meses",

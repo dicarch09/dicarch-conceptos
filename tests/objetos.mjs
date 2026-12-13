@@ -82,7 +82,7 @@ async function recorrido(nombre, opciones, { axe = false } = {}) {
   /* ---- folletos del hall ---- */
   for (const [fin, pdf] of FOLLETOS) {
     await ir(url(fin));
-    revisar((await globo(p)).includes('no necesita entrar con ClaveÚnica'), donde(`${fin}: ${await globo(p)}`));
+    revisar((await globo(p)).includes('no necesita ingresar con ClaveÚnica'), donde(`${fin}: ${await globo(p)}`));
     revisar((await p.$$eval('#cont .mz-triptico section', (l) => l.length)) >= 3, donde(`${fin}: el folleto tiene menos de 3 partes`));
     revisar(!(await p.textContent('#cont')).includes('Fase'), donde(`${fin}: todavía es un papel de muestra`));
     if (fin.endsWith('/ges')) await accesible('folleto GES');

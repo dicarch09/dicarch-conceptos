@@ -246,6 +246,7 @@ El bono copia los campos y el orden del bono real, no su cara: sin logo, sin fir
 
 Reglas:
 1. **De usted y en voz alta.** Frases cortas, como en el mesón. Si no lo diría un ejecutivo, no va.
+   Con la cortesía de un ejecutivo: "por favor", "desea", "puede", "le informaré". Nada tan directo como "dígame", "le paso", "¿me lo pasa?", "listo" o "sin problema": en la prueba con personas del 13 de diciembre de 2026 se notó que ese tono le resta credibilidad. Sin palabras difíciles: formal no es rebuscado.
 2. **Preguntar en vez de mandar.** "¿Para quién es el bono?" en vez de "Seleccione beneficiario".
 3. **La plata con números.** "Fonasa pone $6.830" dice más que "bonificación". El término oficial puede ir al lado, nunca solo.
 4. **Nada de marcas de IA.** Sin listas de tres, frases en espejo, dos puntos para anunciar, guiones largos, punto y coma, "sin vueltas", "a la vista", "rápido y sencillo".
@@ -255,11 +256,11 @@ Ejemplos:
 
 | Antes | Después |
 |---|---|
-| "Ingrese código o nombre de la prestación" (sitio actual) | "¿Qué le pidió el médico?" |
-| "Se han encontrado 910 registro(s)" (sitio actual) | "Le paso las tarjetas de quienes atienden eso. Deje en la mesa las que quiera comparar." |
-| "Valor bonificación 6.830 · Valor a pagar 7.440" (bono real) | "Fonasa pone $6.830 y usted pondría $7.440. En total son $14.270. ¿Está de acuerdo?" |
-| "Con eso le armo su credencial: su nombre, su tramo y su carga." | "Gracias. Ahora le armo su credencial." |
-| "Compra tu bono de forma rápida, simple y segura." | "Listo, aquí tiene su bono. Tiene 30 días para usarlo." |
+| "Ingrese código o nombre de la prestación" (sitio actual) | "¿Qué atención le indicó su médico?" |
+| "Se han encontrado 910 registro(s)" (sitio actual) | "Aquí tiene las tarjetas de quienes realizan esa atención. Deje en la mesa las que desee comparar." |
+| "Valor bonificación 6.830 · Valor a pagar 7.440" (bono real) | "De un total de $14.270, Fonasa cubre $6.830 y a usted le corresponde pagar $7.440. ¿Está de acuerdo?" |
+| "Con eso le armo su credencial: su nombre, su tramo y su carga." | "Muchas gracias. Ahora prepararé su credencial." |
+| "Compra tu bono de forma rápida, simple y segura." | "Aquí tiene su bono, con 30 días de vigencia." |
 
 Los textos del prototipo ya pasaron esta guía. Todo texto nuevo pasa por ella antes de entrar.
 
@@ -275,6 +276,10 @@ Al final de cada fase: detenerse, mostrar capturas en celular y escritorio, clar
 5. **Objetos nuevos.** Timbre en certificados, cheque y lector en las devoluciones, folletos.
 6. **Cierre.** Escritorio, reducir movimiento, letra al 200 %, contraste, prueba en el equipo de referencia, cifras con fecha.
 7. **Plano de Santiago.** En "Sucursales" y "Fonasa en terreno" la comuna se elige en un plano de las 37 comunas del Gran Santiago (`src/data/mesa/plano.ts`, el mismo dibujo que `docs/referencia/santiago-comunas.svg`; prototipo en `docs/referencia/fonasa-mapa-v1.html`). Al pasar el mouse o llegar con las flechas, la comuna se levanta con su sombra y su nombre; al tocarla se marca con la luz del lugar y el papel cambia en el cuadro siguiente. Las 52 comunas de la región también están en una lista, que en el celular sirve para las comunas chicas. El dibujo es una simplificación de Dicarch, no un mapa oficial: lo arma el servidor y no viaja en el JavaScript. "Agendar una visita" sigue con sus botones.
+8. **Prueba con personas (13 dic 2026).** El dueño probó el concepto con una persona con poca práctica en computación. Tres cambios:
+   - **La hoja se toma de cualquier parte.** Antes solo de la pestaña: tomarla del texto seleccionaba el texto y arrastraba eso, y no sabía cómo soltarlo. Ahora, con mouse, la hoja entera se arrastra y su texto no se selecciona; un toque suelto sobre ella no hace nada. Con el dedo sigue siendo la pestaña, porque el resto de la hoja tiene que dejar desplazar la página.
+   - **Tono de ejecutivo.** Diálogos y papeles reescritos según la regla 1 de la guía de voz.
+   - **Qué tocar para seguir.** Se quedó detenida en la llave de ClaveÚnica: la pestaña parecía un título y "Ya entré" una casilla para escribir. Lo que conviene tocar ahora lleva `data-sugerido` (`lugar.ts`) y se enciende en ámbar y late suave: la pestaña del papel (con su flecha moviéndose hacia donde va), la respuesta única o la primera de las que uno dice, y el lector de pago. Si hay opciones para elegir (para quién, qué comuna), no se sugiere ninguna. Las pestañas dicen "Toque aquí o arrastre…" y la respuesta es "Ya ingresé". Con "reducir movimiento" queda encendido sin latir.
 
 ## Preguntas abiertas
 
@@ -284,5 +289,5 @@ Al final de cada fase: detenerse, mostrar capturas en celular y escritorio, clar
 - Bonos PAD: que sea para los tramos B, C y D está deducido, no confirmado.
 - Exámenes con orden médica: el bono del concepto solo cubre consultas.
 - ~~¿Se activa la capa WebGL decorativa o se deja fuera?~~ Fuera por ahora.
-- Falta una prueba con personas que compran bonos: si nombran los pasos por color, si entienden el chanchito y si encuentran la pestaña sin explicación.
+- Falta una prueba con personas que compran bonos: si nombran los pasos por color y si entienden el chanchito. La primera prueba (fase 8) mostró que la pestaña no se encontraba sola; repetirla con el cambio.
 - Para Instagram: ¿capturas, video corto del recorrido o ambos?

@@ -157,7 +157,7 @@ const A: Record<string, Accion> = {
   corregir() {
     c().editando = 'prest';
     pintar(false);
-    decir('Sin problema. Toque en el papel la línea que quiera cambiar, o dígame la prestación.');
+    decir('Por supuesto. Toque en el papel la línea que desea cambiar o indíqueme la prestación.');
     enfocarSiguiente('#resp .mz-chip');
   },
   volver2() {
