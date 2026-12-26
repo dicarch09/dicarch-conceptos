@@ -58,6 +58,54 @@ await prueba('el hero y el aviso se leen desde el primer pintado', async () => {
   await cerrarCtx();
 });
 
+// Las secciones que aparecen al hacer scroll (.revelar) son una mejora: sin
+// JavaScript, o si el script no puede vigilar el scroll, todo se ve.
+const revelarVisibles = async (p) => {
+  const ocultas = await p.evaluate(() =>
+    [...document.querySelectorAll('.revelar')].filter((e) => getComputedStyle(e).opacity !== '1').map((e) => e.className),
+  );
+  if (ocultas.length) throw new Error(`${ocultas.length} sección(es) ocultas: ${ocultas.slice(0, 3).join(' · ')}`);
+};
+
+await prueba('sin JavaScript, todas las secciones se ven', async () => {
+  const { p, cerrarCtx } = await abrir({ javaScriptEnabled: false });
+  await revelarVisibles(p);
+  await cerrarCtx();
+});
+
+await prueba('sin IntersectionObserver, todas las secciones se ven', async () => {
+  const { p, cerrarCtx } = await abrir({}, () => delete window.IntersectionObserver);
+  await p.waitForTimeout(1000);
+  await revelarVisibles(p);
+  await cerrarCtx();
+});
+
+await prueba('si el script falla al vigilar el scroll, todas las secciones se ven', async () => {
+  const { p, cerrarCtx } = await abrir({}, () => {
+    window.IntersectionObserver = class {
+      constructor() {
+        throw new Error('falla de prueba');
+      }
+    };
+  });
+  await p.waitForTimeout(1000);
+  await revelarVisibles(p);
+  await cerrarCtx();
+});
+
+await prueba('al bajar, las secciones aparecen', async () => {
+  const { p, cerrarCtx } = await abrir();
+  await p.evaluate(async () => {
+    for (let y = 0; y <= document.body.scrollHeight; y += 300) {
+      scrollTo(0, y);
+      await new Promise((ok) => setTimeout(ok, 60));
+    }
+  });
+  await p.waitForTimeout(1500);
+  await revelarVisibles(p);
+  await cerrarCtx();
+});
+
 await nav.close();
 await cerrar();
 console.log(fallas ? `\n${fallas} prueba(s) de la portada fallaron` : 'Portada: todo bien');

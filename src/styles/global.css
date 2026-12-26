@@ -131,8 +131,8 @@ main{flex:1}
 @keyframes flotar{50%{transform:translateY(-10px)}}
 @keyframes deriva{0%{transform:translate3d(-3%,-2%,0) scale(1)}100%{transform:translate3d(3%,2%,0) scale(1.08)}}
 @keyframes titilar{50%{opacity:.35}}
-.js .revelar{opacity:.01;transform:translateY(24px);transition:opacity .8s var(--out-quint),transform .8s var(--out-quint);transition-delay:calc(var(--i,0) * 80ms)}
-.js .revelar.visible{opacity:1;transform:none}
+.revela .revelar{opacity:.01;transform:translateY(24px);transition:opacity .8s var(--out-quint),transform .8s var(--out-quint);transition-delay:calc(var(--i,0) * 80ms)}
+.revela .revelar.visible{opacity:1;transform:none}
 
 /* Fondo vivo: capa fija, solo transform (no repinta ni mueve nada). */
 .fondo{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--void)}
@@ -150,7 +150,7 @@ main{flex:1}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .revelar{opacity:1;transform:none}
+  .revela .revelar{opacity:1;transform:none}
 }
 
 /* ===== Portada (prototipo A) ===== */
