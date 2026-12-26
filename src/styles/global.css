@@ -125,13 +125,12 @@ main{flex:1}
 .mini.m-fonasa .m-grid span::before{background:#1b6b78;opacity:.25}
 
 /* ===== Animaciones ===== */
-/* Parte en .01 y no en 0: Chrome no registra el contenido principal (LCP)
-   de un elemento con opacidad 0, y PageSpeed puede fallar sin ese dato. */
-@keyframes subir{from{opacity:.01;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* El encabezado, el hero y el aviso no se animan: se leen desde el primer
+   pintado. Solo los teléfonos (decorativos) aparecen, en 300 ms. */
+@keyframes aparecer{from{opacity:0}}
 @keyframes flotar{50%{transform:translateY(-10px)}}
 @keyframes deriva{0%{transform:translate3d(-3%,-2%,0) scale(1)}100%{transform:translate3d(3%,2%,0) scale(1.08)}}
 @keyframes titilar{50%{opacity:.35}}
-.entrada{animation:subir .9s var(--out-quint) both;animation-delay:calc(var(--i,0) * 90ms)}
 .js .revelar{opacity:.01;transform:translateY(24px);transition:opacity .8s var(--out-quint),transform .8s var(--out-quint);transition-delay:calc(var(--i,0) * 80ms)}
 .js .revelar.visible{opacity:1;transform:none}
 
@@ -164,7 +163,7 @@ main{flex:1}
 .bajada{font-size:clamp(1.0625rem,1rem + .4vw,1.3125rem);color:var(--star);opacity:.85}
 .acciones{display:flex;flex-wrap:wrap;gap:12px}
 
-.escena{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center;animation:subir 1.2s var(--out-quint) .3s both}
+.escena{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center;animation:aparecer .3s var(--out-quint) both}
 .orbita{position:absolute;inset:6%;border-radius:50%;border:1px solid color-mix(in oklab,var(--cyan) 22%,transparent);transform:rotate(-18deg) scaleY(.42)}
 .orbita.o2{inset:-2%;border-color:color-mix(in oklab,var(--rose) 18%,transparent);transform:rotate(14deg) scaleY(.36)}
 .tel{position:absolute;width:42%;animation:flotar 7s ease-in-out infinite}

@@ -1,0 +1,64 @@
+// Pruebas de la portada: lo que se ve al cargar, con y sin JavaScript.
+//   node tests/portada.mjs
+import { lanzar, servidor, VISTAS } from './comun.mjs';
+
+const { base, cerrar } = await servidor();
+const nav = await lanzar();
+let fallas = 0;
+
+async function prueba(nombre, fn) {
+  try {
+    await fn();
+    console.log(`ok   ${nombre}`);
+  } catch (err) {
+    fallas++;
+    console.log(`FALLA ${nombre}\n     ${err.message}`);
+  }
+}
+
+/** Abre la portada y devuelve la página, ya cargada. */
+async function abrir(opciones = {}, antes) {
+  const ctx = await nav.newContext({ ...VISTAS.pc, ...opciones });
+  const p = await ctx.newPage();
+  if (antes) await p.addInitScript(antes);
+  await p.goto(base + '/', { waitUntil: 'load' });
+  return { p, cerrarCtx: () => ctx.close() };
+}
+
+// El encabezado, el hero y el aviso de "no oficial" se leen desde el primer
+// pintado: sin opacidad baja ni desplazamiento, ni al principio ni después.
+// Lo único que puede animarse son los teléfonos, que son decorativos, y en
+// 300 ms o menos.
+await prueba('el hero y el aviso se leen desde el primer pintado', async () => {
+  const { p, cerrarCtx } = await abrir({}, () => {
+    // Se mide en DOMContentLoaded, antes del primer pintado.
+    window.__estado = () =>
+      [...document.querySelectorAll('.tope, .heroe-texto > *')].map((e) => {
+        const cs = getComputedStyle(e);
+        return { el: e.className || e.tagName, opacidad: cs.opacity, transform: cs.transform, animaciones: e.getAnimations().length };
+      });
+    addEventListener('DOMContentLoaded', () => (window.__alCargar = window.__estado()));
+  });
+  const alCargar = await p.evaluate(() => window.__alCargar);
+  await p.waitForTimeout(1500);
+  const despues = await p.evaluate(() => window.__estado());
+  if (alCargar.length < 6) throw new Error(`faltan piezas del hero: ${alCargar.length}`);
+  alCargar.forEach((x, i) => {
+    // La bajada tiene opacidad .85 por diseño: lo que importa es que ya parta así.
+    if (x.opacidad !== despues[i].opacidad || x.transform !== 'none' || x.animaciones)
+      throw new Error(`"${x.el}" parte con opacidad ${x.opacidad} (termina en ${despues[i].opacidad}), transform ${x.transform} y ${x.animaciones} animación(es)`);
+  });
+  const escena = await p.evaluate(() =>
+    document.querySelector('.escena').getAnimations().map((a) => {
+      const t = a.effect.getComputedTiming();
+      return { nombre: a.animationName, fin: t.delay + t.activeDuration };
+    }),
+  );
+  for (const a of escena) if (a.fin > 300) throw new Error(`la escena anima "${a.nombre}" por ${a.fin} ms (máximo 300)`);
+  await cerrarCtx();
+});
+
+await nav.close();
+await cerrar();
+console.log(fallas ? `\n${fallas} prueba(s) de la portada fallaron` : 'Portada: todo bien');
+process.exit(fallas ? 1 : 0);
