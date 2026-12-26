@@ -137,6 +137,20 @@ for (const [v, vista] of Object.entries(VISTAS)) {
   });
 }
 
+// Las capturas del antes y el después llevan su huella en el nombre: si
+// cambian, cambia la dirección, así que pueden quedar un año en caché.
+await prueba('las capturas tienen nombre con huella y caché de un año', async () => {
+  const { p, cerrarCtx } = await abrir();
+  const srcs = await p.evaluate(() => [...document.querySelectorAll('.ad img')].map((i) => i.getAttribute('src')));
+  if (!srcs.length) throw new Error('no hay capturas en la portada');
+  for (const src of srcs) {
+    if (!/^\/_astro\/[\w-]+\.[\w-]{8}\.webp$/.test(src)) throw new Error(`"${src}" no lleva huella en el nombre`);
+    const cc = (await fetch(base + src)).headers.get('cache-control');
+    if (cc !== 'public, max-age=31536000, immutable') throw new Error(`"${src}" se guarda con "${cc}"`);
+  }
+  await cerrarCtx();
+});
+
 await nav.close();
 await cerrar();
 console.log(fallas ? `\n${fallas} prueba(s) de la portada fallaron` : 'Portada: todo bien');

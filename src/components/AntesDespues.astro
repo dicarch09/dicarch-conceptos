@@ -6,15 +6,25 @@
 // en la captura del antes (regla 3). Capturas: npm run capturas.
 // Es decorativo: la tarjeta ya dice todo en texto, así que va oculto para
 // lectores de pantalla.
+// Las capturas viven en src/assets/capturas y se importan: Astro las copia a
+// /_astro/ con su huella en el nombre, y server.mjs las guarda un año.
+import type { ImageMetadata } from 'astro';
+
 interface Props {
   slug: string;
   institucion: string;
 }
 const { slug, institucion } = Astro.props;
+const capturas = import.meta.glob<{ default: ImageMetadata }>('../assets/capturas/*.webp', { eager: true });
+const captura = (cual: 'antes' | 'despues') => {
+  const archivo = capturas[`../assets/capturas/${slug}-${cual}.webp`];
+  if (!archivo) throw new Error(`Falta src/assets/capturas/${slug}-${cual}.webp (npm run capturas)`);
+  return archivo.default.src;
+};
 ---
 <div class="ad" aria-hidden="true">
-  <img class="ad-antes" src={`/capturas/${slug}-antes.webp`} alt="" width="1040" height="580" loading="lazy" decoding="async" />
-  <img class="ad-despues" src={`/capturas/${slug}-despues.webp`} alt="" width="1040" height="580" loading="lazy" decoding="async" />
+  <img class="ad-antes" src={captura('antes')} alt="" width="1040" height="580" loading="lazy" decoding="async" />
+  <img class="ad-despues" src={captura('despues')} alt="" width="1040" height="580" loading="lazy" decoding="async" />
   <p class="ad-etq">
     <span class="e-antes">Antes · sitio oficial de {institucion}</span>
     <span class="e-despues">Después · concepto de Dicarch</span>
