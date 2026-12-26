@@ -106,6 +106,37 @@ await prueba('al bajar, las secciones aparecen', async () => {
   await cerrarCtx();
 });
 
+// Con "reducir movimiento" nada se anima ni se desplaza: ni el fondo, ni los
+// teléfonos, ni las secciones, ni las cifras, en escritorio ni en celular.
+for (const [v, vista] of Object.entries(VISTAS)) {
+  await prueba(`con "reducir movimiento" nada se mueve (${v})`, async () => {
+    const { p, cerrarCtx } = await abrir({ ...vista, reducedMotion: 'reduce' });
+    const revisar = async (momento) => {
+      const mov = await p.evaluate(() =>
+        document
+          .getAnimations()
+          .filter((a) => a.playState === 'running')
+          .map((a) => `${a.animationName || a.transitionProperty} en ${a.effect.target?.className || '?'}`),
+      );
+      if (mov.length) throw new Error(`${momento}: ${mov.length} animación(es): ${mov.slice(0, 3).join(' · ')}`);
+    };
+    await revisar('al cargar');
+    await revelarVisibles(p);
+    const cifras = await p.evaluate(() =>
+      [...document.querySelectorAll('[data-contar]')].map((e) => {
+        const d = +(e.dataset.dec || 0);
+        const fin = (+e.dataset.contar).toLocaleString('es-CL', { minimumFractionDigits: d, maximumFractionDigits: d });
+        return [fin, e.textContent.trim()];
+      }),
+    );
+    for (const [fin, texto] of cifras) if (texto !== fin) throw new Error(`la cifra ${fin} muestra "${texto}"`);
+    await p.evaluate(() => scrollTo(0, document.body.scrollHeight));
+    await p.waitForTimeout(300);
+    await revisar('al bajar');
+    await cerrarCtx();
+  });
+}
+
 await nav.close();
 await cerrar();
 console.log(fallas ? `\n${fallas} prueba(s) de la portada fallaron` : 'Portada: todo bien');
