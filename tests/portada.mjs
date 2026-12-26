@@ -1,6 +1,10 @@
 // Pruebas de la portada: lo que se ve al cargar, con y sin JavaScript.
 //   node tests/portada.mjs
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import { lanzar, servidor, VISTAS } from './comun.mjs';
+
+const axe = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 
 const { base, cerrar } = await servidor();
 const nav = await lanzar();
@@ -163,6 +167,34 @@ await prueba('la capa de la nebulosa mide 1,1 veces la pantalla o menos', async 
   if (r.ancho > 1.101 || r.alto > 1.101) throw new Error(`mide ${r.ancho.toFixed(2)} × ${r.alto.toFixed(2)} la pantalla`);
   await cerrarCtx();
 });
+
+// Contraste con la animación activa, como lo mide Lighthouse: al cargar
+// (sin scroll) y con todas las secciones ya a la vista. Una sección que
+// todavía no aparece no debe contar como texto casi invisible.
+for (const [v, vista] of Object.entries(VISTAS)) {
+  await prueba(`el contraste se cumple al cargar y al bajar (${v})`, async () => {
+    // bypassCSP: la política del sitio no deja correr scripts inyectados.
+    const { p, cerrarCtx } = await abrir({ ...vista, bypassCSP: true });
+    await p.addScriptTag({ content: axe });
+    const contraste = () =>
+      p.evaluate(async () => {
+        const r = await window.axe.run(document, { runOnly: ['color-contrast'] });
+        return r.violations.flatMap((x) => x.nodes.map((n) => n.target.join(' ')));
+      });
+    const alCargar = await contraste();
+    if (alCargar.length) throw new Error(`al cargar, ${alCargar.length} falla(s): ${alCargar.slice(0, 3).join(' · ')}`);
+    await p.evaluate(async () => {
+      for (let y = 0; y <= document.body.scrollHeight; y += 300) {
+        scrollTo(0, y);
+        await new Promise((ok) => setTimeout(ok, 60));
+      }
+    });
+    await p.waitForTimeout(1500);
+    const alBajar = await contraste();
+    if (alBajar.length) throw new Error(`al bajar, ${alBajar.length} falla(s): ${alBajar.slice(0, 3).join(' · ')}`);
+    await cerrarCtx();
+  });
+}
 
 await nav.close();
 await cerrar();

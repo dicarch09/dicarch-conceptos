@@ -131,7 +131,10 @@ main{flex:1}
 @keyframes flotar{50%{transform:translateY(-10px)}}
 @keyframes deriva{0%{transform:translate3d(-3.818%,-2.545%,0) scale(1)}100%{transform:translate3d(3.818%,2.545%,0) scale(1.08)}}
 @keyframes titilar{50%{opacity:.35}}
-.revela .revelar{opacity:.01;transform:translateY(24px);transition:opacity .8s var(--out-quint),transform .8s var(--out-quint);transition-delay:calc(var(--i,0) * 80ms)}
+/* Las secciones que esperan el scroll parten en opacidad 0 y no en .01: con
+   .01 la revisión de contraste (axe, Lighthouse) las lee como texto casi
+   invisible. Ninguna es el contenido principal, así que el LCP no cambia. */
+.revela .revelar{opacity:0;transform:translateY(24px);transition:opacity .8s var(--out-quint),transform .8s var(--out-quint);transition-delay:calc(var(--i,0) * 80ms)}
 .revela .revelar.visible{opacity:1;transform:none}
 
 /* Fondo vivo: capa fija, solo transform (no repinta ni mueve nada).
