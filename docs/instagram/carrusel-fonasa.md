@@ -13,7 +13,7 @@ Guion aprobado por el dueño el 12 de diciembre de 2026. El 13 de diciembre pidi
 | 7 | El papel llega listo a tu mesa, y lo guardas en tu carpeta como PDF. | Papel y carpeta |
 | 8 | Lo tuyo, en tu sala. Entras con tu credencial, de demostración: aquí no se pide ningún dato. | Sala de beneficiarios |
 | 9 | Esqueumorfismo: cosas que ya sabes usar. Que lo digital se parezca a lo de verdad; no tienes que aprender la página, ya sabes moverte en una oficina. Ventanilla → un trámite, papel → la respuesta, carpeta → tus documentos, plano → las sucursales, credencial → tu sesión. Todo dibujado con código, sin fotos: por eso pesa poco. | Lista de equivalencias |
-| 10 | Antes y después. | `public/capturas/fonasa-antes.webp` y `-despues.webp` |
+| 10 | Antes y después. | `src/assets/capturas/fonasa-antes.webp` y `-despues.webp` |
 | 11 | También en el celular. La maqueta: 0,9 s y 53 KB, en una simulación de teléfono móvil (12 dic 2026), sin compararla con el sitio real. | Celular claro y oscuro |
 | 12 | Ve el concepto completo en conceptos.dicarch.com/fonasa. ¿Tu página también tarda? Mídela gratis en binker.dicarch.com. | Logo |
 

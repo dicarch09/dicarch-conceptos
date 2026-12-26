@@ -12,7 +12,7 @@
 //
 // Las capturas del sitio real (recursos/fonasa-real-*.webp) las mandó el dueño
 // el 10 de diciembre de 2026: la red del entorno no abre www.fonasa.gob.cl.
-// El "antes y después" sale de public/capturas/ (`npm run capturas`).
+// El "antes y después" sale de src/assets/capturas/ (`npm run capturas`).
 //
 // Necesita Playwright con Chromium y Pillow (python3) para pasar a WebP; no son
 // dependencias del sitio, para no sumarlas al build de Railway.

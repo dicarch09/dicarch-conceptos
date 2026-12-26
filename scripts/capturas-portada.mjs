@@ -4,7 +4,7 @@
 //            docs/instagram/<slug>/recursos/<slug>-real-pc.webp.
 //   después: nuestro concepto, sacado del sitio con el mismo encuadre de PC.
 // Uso: npm run build && npm run capturas
-// Guarda public/capturas/<slug>-antes.webp y <slug>-despues.webp.
+// Guarda src/assets/capturas/<slug>-antes.webp y <slug>-despues.webp.
 // Necesita Python con Pillow para el webp.
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
@@ -45,7 +45,7 @@ im.resize((W, H), Image.LANCZOS).save(sys.argv[2], "WEBP", quality=76, method=6)
 const servidor = crearServidor().listen(0);
 await new Promise((r) => servidor.once('listening', r));
 const base = `http://localhost:${servidor.address().port}`;
-const dir = path.join(raiz, 'public/capturas');
+const dir = path.join(raiz, 'src/assets/capturas');
 fs.mkdirSync(dir, { recursive: true });
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'capturas-'));
 

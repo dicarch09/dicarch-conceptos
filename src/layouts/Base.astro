@@ -7,8 +7,6 @@ interface Props {
   description: string;
   /** true en conceptos y en la 404. La portada sí se indexa. */
   noindex?: boolean;
-  /** Animación de entrada del encabezado (solo en la portada). */
-  animarEntrada?: boolean;
   /**
    * true en los conceptos: la página toma la identidad (inspirada) de la
    * institución, con modo claro y oscuro. Sin el fondo espacial ni el
@@ -17,7 +15,7 @@ interface Props {
   concepto?: boolean;
 }
 
-const { title, description, noindex = false, animarEntrada = false, concepto = false } = Astro.props;
+const { title, description, noindex = false, concepto = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const anio = new Date().getFullYear();
 ---
@@ -44,13 +42,19 @@ const anio = new Date().getFullYear();
     <!--
       Animaciones: revela secciones al entrar en pantalla y hace correr las
       cifras. Va dentro del HTML (sin petición extra) y antes del contenido,
-      para marcar <html class="js"> antes del primer pintado. server.mjs
-      calcula su hash y lo permite en la política de seguridad.
-      Sin JS, todo se ve completo y con sus valores finales.
+      para marcar <html class="js"> (lo usa la mesa de Fonasa) y "revela"
+      antes del primer pintado. server.mjs calcula su hash y lo permite en la
+      política de seguridad.
+      Revelar es una mejora: sin JS, sin IntersectionObserver o si algo falla
+      al prepararlo, "revela" no se marca (o se quita) y todo se ve completo,
+      con sus valores finales.
     -->
     <script is:inline>
       (() => {
-        document.documentElement.classList.add('js');
+        const raiz = document.documentElement;
+        raiz.classList.add('js');
+        if (!('IntersectionObserver' in window)) return;
+        raiz.classList.add('revela');
         const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const fmt = (v, d) => v.toLocaleString('es-CL', { minimumFractionDigits: d, maximumFractionDigits: d });
         const contar = (el) => {
@@ -66,15 +70,19 @@ const anio = new Date().getFullYear();
           requestAnimationFrame(paso);
         };
         addEventListener('DOMContentLoaded', () => {
-          const io = new IntersectionObserver((entradas) => {
-            for (const e of entradas) {
-              if (!e.isIntersecting) continue;
-              io.unobserve(e.target);
-              e.target.classList.add('visible');
-              if (!quieto) e.target.querySelectorAll('[data-contar]').forEach(contar);
-            }
-          }, { threshold: 0.15 });
-          document.querySelectorAll('.revelar').forEach((el) => io.observe(el));
+          try {
+            const io = new IntersectionObserver((entradas) => {
+              for (const e of entradas) {
+                if (!e.isIntersecting) continue;
+                io.unobserve(e.target);
+                e.target.classList.add('visible');
+                if (!quieto) e.target.querySelectorAll('[data-contar]').forEach(contar);
+              }
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.revelar').forEach((el) => io.observe(el));
+          } catch {
+            raiz.classList.remove('revela');
+          }
         });
       })();
     </script>
@@ -86,7 +94,7 @@ const anio = new Date().getFullYear();
     <slot name="franja" />
     {
       !concepto && (
-        <header class:list={['shell tope', { entrada: animarEntrada }]} style="--i:0">
+        <header class="shell tope">
           <a class="marca" href="/">Dicarch <span>Conceptos</span></a>
           <nav class="nav" aria-label="Secciones">
             <a href="/#conceptos">Conceptos</a>
