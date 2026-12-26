@@ -129,17 +129,22 @@ main{flex:1}
    pintado. Solo los teléfonos (decorativos) aparecen, en 300 ms. */
 @keyframes aparecer{from{opacity:0}}
 @keyframes flotar{50%{transform:translateY(-10px)}}
-@keyframes deriva{0%{transform:translate3d(-3%,-2%,0) scale(1)}100%{transform:translate3d(3%,2%,0) scale(1.08)}}
+@keyframes deriva{0%{transform:translate3d(-3.818%,-2.545%,0) scale(1)}100%{transform:translate3d(3.818%,2.545%,0) scale(1.08)}}
 @keyframes titilar{50%{opacity:.35}}
 .revela .revelar{opacity:.01;transform:translateY(24px);transition:opacity .8s var(--out-quint),transform .8s var(--out-quint);transition-delay:calc(var(--i,0) * 80ms)}
 .revela .revelar.visible{opacity:1;transform:none}
 
-/* Fondo vivo: capa fija, solo transform (no repinta ni mueve nada). */
+/* Fondo vivo: capa fija, solo transform (no repinta ni mueve nada).
+   La nebulosa es lo más caro de pintar en el primer cuadro, y el costo crece
+   con el área de su capa. Mide 1,1 veces la pantalla por lado (antes 1,4):
+   alcanza para la deriva (±4,2 % y zoom 1,08). Tamaños, posiciones y
+   desplazamientos están convertidos a la capa nueva, así que en pantalla se
+   ve igual (diferencia máxima de 2/255 por píxel, medida). */
 .fondo{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--void)}
-.fondo::before{content:"";position:absolute;inset:-20%;background:
-  radial-gradient(40% 32% at 22% 18%,color-mix(in oklab,var(--cyan) 16%,transparent),transparent 70%),
-  radial-gradient(36% 30% at 78% 34%,color-mix(in oklab,var(--violet) 18%,transparent),transparent 68%),
-  radial-gradient(40% 30% at 58% 82%,color-mix(in oklab,var(--rose) 12%,transparent),transparent 66%);
+.fondo::before{content:"";position:absolute;inset:-5%;background:
+  radial-gradient(50.909% 40.727% at 14.364% 9.273%,color-mix(in oklab,var(--cyan) 16%,transparent),transparent 70%),
+  radial-gradient(45.818% 38.182% at 85.636% 29.636%,color-mix(in oklab,var(--violet) 18%,transparent),transparent 68%),
+  radial-gradient(50.909% 38.182% at 60.182% 90.727%,color-mix(in oklab,var(--rose) 12%,transparent),transparent 66%);
   animation:deriva 38s ease-in-out infinite alternate;will-change:transform}
 .fondo::after{content:"";position:absolute;inset:0;opacity:.7;animation:titilar 6s ease-in-out infinite;background-image:
   radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 68% 12%,#fff,transparent),

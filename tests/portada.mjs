@@ -151,6 +151,19 @@ await prueba('las capturas tienen nombre con huella y caché de un año', async 
   await cerrarCtx();
 });
 
+// La nebulosa del fondo era el pintado más caro del primer cuadro: su capa
+// medía 1,4 veces la pantalla por lado. Basta con 1,1 para cubrir la deriva
+// (±4,2 % y zoom de 1,08) y el dibujo se ve igual.
+await prueba('la capa de la nebulosa mide 1,1 veces la pantalla o menos', async () => {
+  const { p, cerrarCtx } = await abrir();
+  const r = await p.evaluate(() => {
+    const cs = getComputedStyle(document.querySelector('.fondo'), '::before');
+    return { ancho: parseFloat(cs.width) / innerWidth, alto: parseFloat(cs.height) / innerHeight };
+  });
+  if (r.ancho > 1.101 || r.alto > 1.101) throw new Error(`mide ${r.ancho.toFixed(2)} × ${r.alto.toFixed(2)} la pantalla`);
+  await cerrarCtx();
+});
+
 await nav.close();
 await cerrar();
 console.log(fallas ? `\n${fallas} prueba(s) de la portada fallaron` : 'Portada: todo bien');
